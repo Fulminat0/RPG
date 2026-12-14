@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.1
+@version      1.7.2
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -761,5 +761,100 @@ button.customize-button:not(:disabled):hover {
     .sheet-tab button, .skills-table .roll-button::after,
     .skills-table tbody td:nth-child(2)::before,
     .skills-table .naked-button.left { transition: none !important; }
+}
+
+/* 15 — LIMPEZA DAS CORES DAS PERÍCIAS + FILTROS */
+:root {
+    --vivi-filter-text: #F6E7FF;
+    --vivi-filter-placeholder: #D7A7FF;
+    --vivi-filter-border: #C248FF99;
+
+    --vivi-skill-name-text: #F7EAFF;
+    --vivi-skill-data-text: #F2E6FF;
+    --vivi-skill-bonus-text: #FFD8FA;
+    --vivi-skill-training-text: #44FF72;
+    --vivi-skill-other-text: #6FD0FF;
+}
+
+/* FILTROS: "Filtrar itens" e "Filtrar ataques" */
+:is(.filter-input, input[placeholder*="Filtrar"], input[placeholder*="filtrar"]) {
+    color: var(--vivi-filter-text) !important;
+    border-bottom-color: var(--vivi-filter-border) !important;
+    caret-color: var(--vivi-filter-placeholder) !important;
+    text-shadow: 0 0 6px #C248FF33;
+}
+:is(.filter-input, input[placeholder*="Filtrar"], input[placeholder*="filtrar"])::placeholder {
+    color: var(--vivi-filter-placeholder) !important;
+    opacity: 1 !important;
+    text-shadow: 0 0 6px #C248FF22;
+}
+
+/* PERÍCIAS: organizar cor por coluna */
+.skills-table tbody td,
+.skills-table tbody td :is(button, span, div, label, input, select, strong, small) {
+    text-shadow: 0 1px 2px #10051F !important;
+}
+
+/* PERÍCIA (nome) */
+.skills-table tbody td:nth-child(2),
+.skills-table tbody td:nth-child(2) :is(button, span, div, label) {
+    color: var(--vivi-skill-name-text) !important;
+    text-shadow:
+        0 1px 2px #10051F,
+        0 0 5px #FFFFFF22 !important;
+}
+
+/* DADOS */
+.skills-table tbody td:nth-child(3),
+.skills-table tbody td:nth-child(3) :is(button, span, div, label, input, select) {
+    color: var(--vivi-skill-data-text) !important;
+    text-shadow:
+        0 1px 2px #10051F,
+        0 0 5px #C248FF33 !important;
+}
+
+/* BÔNUS */
+.skills-table tbody td:nth-child(4),
+.skills-table tbody td:nth-child(4) :is(button, span, div, label, input, select) {
+    color: var(--vivi-skill-bonus-text) !important;
+    text-shadow:
+        0 1px 2px #10051F,
+        0 0 6px #FF6EDB30 !important;
+}
+
+/* TREINO */
+.skills-table tbody td:nth-child(5),
+.skills-table tbody td:nth-child(5) :is(button, span, div, label, input, select) {
+    color: var(--vivi-skill-training-text) !important;
+    text-shadow:
+        0 1px 2px #10051F,
+        0 0 7px #44FF7240 !important;
+}
+
+/* OUTROS */
+.skills-table tbody td:nth-child(6),
+.skills-table tbody td:nth-child(6) :is(button, span, div, label, input, select) {
+    color: var(--vivi-skill-other-text) !important;
+    text-shadow:
+        0 1px 2px #10051F,
+        0 0 7px #6FD0FF35 !important;
+}
+
+/* Inputs numéricos seguem a cor da coluna */
+.skills-table tbody td:nth-child(3) input,
+.skills-table tbody td:nth-child(4) input,
+.skills-table tbody td:nth-child(5) input,
+.skills-table tbody td:nth-child(6) input {
+    border-bottom-color: currentColor !important;
+    font-weight: 700 !important;
+}
+
+.skills-table tbody tr:hover td:nth-child(2),
+.skills-table tbody tr:hover td:nth-child(2) :is(button, span, div, label) {
+    color: #FFFFFF !important;
+}
+
+.skills-table tbody td:nth-child(2) .naked-button.left span {
+    color: inherit !important;
 }
 }
