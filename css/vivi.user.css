@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.4
+@version      1.7.5
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -95,7 +95,7 @@ html {
 }
 
 /* Oculta o banner de alternância Sobrevivendo ao Horror e seu espaço */
-.info-view .toggle-button-container:has(> img.toggle-button-img[src*="sobrevivendo-ao-horror"]) {
+.info-view .toggle-button-container {
     display: none !important;
 }
 
