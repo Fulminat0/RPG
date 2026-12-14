@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.4
+@version      1.0.5
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -46,9 +46,10 @@
     background-color: var(--primm-ink) !important;
     --primm-background: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png");
     --primm-background-shade: .25;
-    --primm-flow-distance: 42px;
-    --primm-flow-time: 15s;
-    --primm-flow-opacity: .82;
+    --primm-flow-distance: 180px;
+    --primm-flow-time: 5.5s;
+    --primm-flow-opacity: .96;
+    --primm-liquid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22420%22%20viewBox%3D%220%200%20240%20420%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%234e0910%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23850f24%22%20stop-opacity%3D%22.8%22%2F%3E%3Cstop%20offset%3D%22.74%22%20stop-color%3D%22%23d63b3f%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%22.95%22%20stop-color%3D%22%23f37765%22%20stop-opacity%3D%22.8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235c101b%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ff977b%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23ee524f%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7ac91%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url(%23r)%22%3E%3Cpath%20d%3D%22M12%200C10%2043%2028%2070%2022%20129S18%20211%2025%20253Q29%20281%2022%20298Q15%20306%2014%20285C10%20243%2015%20189%2010%20145S4%2034%2012%200Z%22%2F%3E%3Cpath%20d%3D%22M65%2020C82%2063%2063%20116%2070%20161S87%20227%2078%20266Q67%20287%2066%20258C66%20207%2054%20186%2059%20142S70%2067%2065%2020Z%22%2F%3E%3Cpath%20d%3D%22M118%20108C109%20141%20122%20191%20117%20232S107%20316%20122%20358Q129%20378%20135%20359C139%20339%20127%20324%20130%20287S140%20188%20124%20149Z%22%2F%3E%3Cpath%20d%3D%22M178%208C166%2062%20191%20100%20181%20155S174%20205%20178%20242Q184%20275%20193%20242C196%20221%20185%20186%20194%20144S179%2046%20178%208Z%22%2F%3E%3Cpath%20d%3D%22M222%20157C208%20186%20223%20232%20218%20279S205%20337%20218%20389Q225%20411%20232%20387C235%20355%20224%20329%20230%20292S227%20198%20222%20157Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23h)%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%222%22%20d%3D%22M15%2032Q24%20106%2019%20154T22%20270M70%2063Q63%20135%2071%20181T75%20254M126%20160Q135%20209%20124%20263T129%20352M182%2034Q194%2093%20185%20150T187%20233M222%20211Q229%20256%20222%20303T225%20382%22%2F%3E%3Cpath%20stroke-width%3D%22.9%22%20d%3D%22M41%2042Q45%20101%2042%20166T46%20250M96%2092Q89%20162%2099%20230T94%20312M151%2041Q159%2099%20153%20173T157%20259M207%2032Q212%20107%20205%20159T208%20214%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
     background-image: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
     background-size: cover !important;
     background-position: center center !important;
@@ -68,39 +69,53 @@ html body::before {
     pointer-events: none !important;
     background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
 }
-/* 02A — Escoamento da pintura. A imagem original permanece fixa na raiz.
-   Duas camadas mascaradas deslocam apenas faixas verticais da mesma imagem.
-   Cada camada desaparece antes de reiniciar; nunca volta a subir visivelmente.
-   Sem JavaScript, sem GIF e sem modificar os controles. */
+/* 02A — Tinta liquida: duas correntes independentes, em queda continua.
+   O fundo original permanece na raiz; as faixas esticam e se sobrepoem.
+   Os veios de pigmento sao um SVG decorativo embutido, sem recursos extras. */
 @supports (mask-image: linear-gradient(black, transparent)) and (mask-composite: intersect) {
     html body::before,
     html body::after {
         content: "" !important;
         position: fixed !important;
-        inset: 0 !important;
+        inset: -12vh -3vw !important;
         z-index: -1 !important;
         pointer-events: none !important;
-        background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
+        background-image: var(--primm-liquid), linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
+        background-size: 240px 420px, cover, cover !important;
+        background-position: 0 0, center, center !important;
+        background-repeat: repeat, no-repeat, no-repeat !important;
         mask-image:
-            linear-gradient(to bottom, transparent 0%, black 12%, black 84%, transparent 100%),
-            repeating-linear-gradient(90deg, transparent 0px, transparent 13px, #0005 22px, black 40px, #0009 57px, transparent 79px, transparent 116px) !important;
+            linear-gradient(to bottom, transparent 0%, black 8%, black 91%, transparent 100%),
+            repeating-linear-gradient(90deg, transparent 0px, #0008 15px, black 32px, black 57px, #000b 84px, transparent 106px, transparent 127px) !important;
         mask-composite: intersect !important;
+        transform-origin: 50% 0;
         will-change: transform, opacity;
         animation: primm-paint-flow var(--primm-flow-time) linear infinite !important;
     }
     html body::after {
+        background-size: 173px 315px, cover, cover !important;
+        background-position: 83px 140px, center, center !important;
         mask-image:
-            linear-gradient(to bottom, transparent 0%, black 15%, black 82%, transparent 100%),
-            repeating-linear-gradient(90deg, transparent 0px, #0008 14px, black 25px, #0004 43px, transparent 57px, transparent 92px) !important;
-        mask-position: 0 0, 57px 0 !important;
-        animation-duration: calc(var(--primm-flow-time) * 1.4) !important;
-        animation-delay: -8s !important;
+            linear-gradient(to bottom, transparent 0%, black 9%, black 90%, transparent 100%),
+            repeating-linear-gradient(90deg, transparent 0px, #000b 10px, black 24px, black 44px, #0009 62px, transparent 79px, transparent 97px) !important;
+        mask-position: 0 0, 61px 0 !important;
+        animation-name: primm-paint-flow-secondary !important;
+        animation-duration: calc(var(--primm-flow-time) * 1.45) !important;
+        animation-delay: -3.7s !important;
     }
     @keyframes primm-paint-flow {
-        0% { transform: translate3d(0,0,0); opacity: 0; }
-        22% { opacity: var(--primm-flow-opacity); }
-        67% { opacity: var(--primm-flow-opacity); }
-        100% { transform: translate3d(0,var(--primm-flow-distance),0); opacity: 0; }
+        0% { transform: translate3d(-2px,-70px,0) scaleY(1); opacity: 0; }
+        13% { opacity: var(--primm-flow-opacity); }
+        48% { transform: translate3d(5px,calc(var(--primm-flow-distance) * .35),0) scaleY(1.07); }
+        78% { opacity: var(--primm-flow-opacity); }
+        100% { transform: translate3d(-3px,var(--primm-flow-distance),0) scaleY(1.15); opacity: 0; }
+    }
+    @keyframes primm-paint-flow-secondary {
+        0% { transform: translate3d(4px,-100px,0) scaleY(1.01); opacity: 0; }
+        15% { opacity: .85; }
+        50% { transform: translate3d(-7px,calc(var(--primm-flow-distance) * .45),0) scaleY(1.09); }
+        81% { opacity: .85; }
+        100% { transform: translate3d(3px,calc(var(--primm-flow-distance) * 1.35),0) scaleY(1.2); opacity: 0; }
     }
 }
 
@@ -135,7 +150,13 @@ html body #app .info-view {
     height: 26px;
     background: var(--primm-drips) repeat-x top left / 320px 26px;
     pointer-events: none;
-    opacity: .32;
+    opacity: .72;
+    transform-origin: top center;
+    animation: primm-header-drip 3.8s ease-in-out infinite alternate;
+}
+@keyframes primm-header-drip {
+    from { transform: scaleY(.8); }
+    to { transform: scaleY(2.1); }
 }
 :is(.skills-title,.sheet-subtitle) {
     font-family: var(--primm-serif) !important;
@@ -304,6 +325,7 @@ html body #app .info-view {
 }
 @media (prefers-reduced-motion: reduce) {
     html body::before, html body::after { animation: none !important; transform: none !important; opacity: 0 !important; will-change: auto; }
+    .header-line[data-v-bd6683af]::after { animation: none !important; }
     .attr-container > .image-container,.panacea-infc .panacea-biohazard-icon.active.critical { animation: none !important; }
     .sheet-tab button,.sheet-card-list .card { transition: none !important; }
 }
