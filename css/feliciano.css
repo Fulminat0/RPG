@@ -293,7 +293,7 @@ html {
 
 .panacea-infc-panel {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     align-self: center;
     width: var(--infc-panel-width);
@@ -302,15 +302,14 @@ html {
     gap: 2px;
     translate: var(--infc-align-x) 0;
     box-sizing: border-box;
-    background: var(--color-black);
-    border: 1px solid color-mix(in srgb, var(--color-infection) 24%, var(--color-light-black));
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     border-radius: 2px;
 }
 
 .panacea-infc-controls {
-    display: flex;
-    gap: 1px;
-    align-items: center;
+    display: none !important;
 }
 
 .panacea-infc-panel button {
