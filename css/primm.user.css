@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.2
+@version      1.0.3
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -45,15 +45,32 @@
     color: var(--primm-canvas);
     background-color: var(--primm-ink) !important;
     --primm-background: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png");
-    --primm-background-shade: .40;
+    --primm-background-shade: .25;
     background-image: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
     background-size: cover !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
-    background-attachment: fixed !important;
+    background-attachment: fixed, fixed !important;
 }
-body, #app { background-color: transparent !important; }
-.sheet-tab { background-color: transparent !important; }
+html body {
+    min-height: 100vh;
+    background: transparent !important;
+    isolation: isolate;
+}
+html body::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
+}
+html body #app,
+html body #app > main,
+html body #app .sheet-tab,
+html body #app .info-view {
+    background: transparent !important;
+}
 .skills-table { text-shadow: 0 1px 3px #100609; }
 .skills-table tbody tr:nth-child(odd) td { background-color: #1e0c1080 !important; }
 .skills-table tbody tr:nth-child(even) td { background-color: #29131765 !important; }
