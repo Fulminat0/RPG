@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.6
+@version      1.1.0
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -21,7 +21,6 @@
     --primm-muted: #d1aba0;
     --primm-line: #784047;
     --primm-serif: Georgia, "Times New Roman", serif;
-    --primm-motion: 12s;
     --primm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E");
     --primm-panel: linear-gradient(122deg,rgba(59,22,25,.89),rgba(24,12,14,.93) 68%,rgba(46,19,22,.88));
     --color-primary: var(--primm-carmine) !important;
@@ -44,10 +43,7 @@
     color: var(--primm-canvas);
     background-color: var(--primm-ink) !important;
     --primm-background: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png");
-    --primm-background-shade: .25;
-    --primm-flow-distance: 64px;
-    --primm-flow-time: 10s;
-    --primm-flow-opacity: .68;
+    --primm-background-shade: .25; /* opacidade da pelicula escura sobre o video */
     background-image: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
     background-size: cover !important;
     background-position: center center !important;
@@ -59,61 +55,8 @@ html body {
     background: transparent !important;
     isolation: isolate;
 }
-html body::before {
-    content: "" !important;
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: -1 !important;
-    pointer-events: none !important;
-    background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
-}
-/* 02A — Movimento organico da propria pintura.
-   Mascaras irregulares nao repetidas, sem gotas desenhadas nem padrao de chuva.
-   Dois fluxos de velocidades distintas se misturam ao fundo original. */
-@supports (mask-image: radial-gradient(black, transparent)) {
-    html body::before,
-    html body::after {
-        content: "" !important;
-        position: fixed !important;
-        inset: 0 !important;
-        z-index: -1 !important;
-        pointer-events: none !important;
-        background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
-        mask-image:
-            radial-gradient(ellipse 7% 53% at 9% 34%, #000 5%, #000c 45%, transparent 100%),
-            radial-gradient(ellipse 12% 44% at 31% 62%, #000d 0%, #0008 45%, transparent 100%),
-            radial-gradient(ellipse 5% 57% at 58% 41%, #000d 8%, #000a 40%, transparent 100%),
-            radial-gradient(ellipse 13% 47% at 87% 43%, #000 0%, #000b 48%, transparent 100%) !important;
-        transform-origin: 50% 0;
-        will-change: transform, opacity;
-        animation: primm-paint-flow var(--primm-flow-time) linear infinite !important;
-    }
-    html body::after {
-        mask-image:
-            radial-gradient(ellipse 8% 39% at 18% 68%, #000 0%, #0009 43%, transparent 100%),
-            radial-gradient(ellipse 7% 46% at 43% 34%, #000c 0%, #0009 40%, transparent 100%),
-            radial-gradient(ellipse 10% 42% at 72% 62%, #000 0%, #000a 44%, transparent 100%),
-            radial-gradient(ellipse 4% 48% at 96% 32%, #000c 0%, #0008 45%, transparent 100%) !important;
-        animation-name: primm-paint-flow-secondary !important;
-        animation-duration: calc(var(--primm-flow-time) * 1.37) !important;
-        animation-delay: -6s !important;
-    }
-    @keyframes primm-paint-flow {
-        0% { transform: translate3d(0,-12px,0) scaleY(1); opacity: 0; }
-        24% { opacity: var(--primm-flow-opacity); }
-        52% { transform: translate3d(2px,calc(var(--primm-flow-distance) * .45),0) scaleY(1.025); }
-        73% { opacity: var(--primm-flow-opacity); }
-        100% { transform: translate3d(-1px,var(--primm-flow-distance),0) scaleY(1.05); opacity: 0; }
-    }
-    @keyframes primm-paint-flow-secondary {
-        0% { transform: translate3d(0,-8px,0) scaleY(1); opacity: 0; }
-        21% { opacity: .56; }
-        55% { transform: translate3d(-2px,calc(var(--primm-flow-distance) * .35),0) scaleY(1.02); }
-        76% { opacity: .56; }
-        100% { transform: translate3d(1px,calc(var(--primm-flow-distance) * .8),0) scaleY(1.04); opacity: 0; }
-    }
-}
-
+/* Fundo estatico de reserva. O video e controlado por js/primm.user.js.
+   Nenhuma mascara, gota artificial ou animacao procedural no background. */
 html body #app {
     background: radial-gradient(ellipse 47% 85% at 50% 54%, #10060970, transparent 100%) !important;
 }
@@ -129,16 +72,13 @@ html body #app .info-view {
 :root * { scrollbar-color: #bf3b4288 #29141650 !important; }
 ::selection { color: var(--primm-canvas); background: var(--primm-blood); }
 
-/* 02 — Cabecalho: pigmento escorrendo, sem sobrepor controles. */
+/* 02 — Cabecalho e interface */
 .header[data-v-bd6683af] {
     background: var(--primm-grain), linear-gradient(110deg,#271013ed,#451a20d9 60%,#1c0e10ed) !important;
 }
 .header-line[data-v-bd6683af] {
     background: linear-gradient(90deg,#421820,#bf3b42,#b17b65,#681c26) !important;
-    position: relative;
-    overflow: visible;
 }
-/* A borda permanece limpa; a textura derretida vem apenas da pintura. */
 :is(.skills-title,.sheet-subtitle) {
     font-family: var(--primm-serif) !important;
     font-style: italic;
@@ -289,24 +229,13 @@ html body #app .info-view {
     font-family: var(--primm-serif) !important;
     text-shadow: 0 1px 3px #10080a,0 0 6px #8b1e2888;
 }
-.attr-container:has(.change-button img[alt="editar"]):not(:has(input)) > .image-container {
-    transform-origin: center;
-    animation: primm-viscosity var(--primm-motion) ease-in-out infinite;
-}
-@keyframes primm-viscosity {
-    0%,100% { transform: perspective(850px) translateY(0) rotateY(-1deg); }
-    30% { transform: perspective(850px) translateY(-2px) rotateY(1.2deg) rotateZ(.35deg); }
-    67% { transform: perspective(850px) translateY(2px) rotateY(-.7deg) rotateZ(-.35deg); }
-}
-
 /* 07 — Acessibilidade e modo de edicao. */
 :is(button,a,input,textarea,select):focus-visible {
     outline: 2px solid #ef8c86;
     outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-    html body::before, html body::after { animation: none !important; transform: none !important; opacity: 0 !important; will-change: auto; }
-    .attr-container > .image-container,.panacea-infc .panacea-biohazard-icon.active.critical { animation: none !important; }
+    .panacea-infc .panacea-biohazard-icon.active.critical { animation: none !important; }
     .sheet-tab button,.sheet-card-list .card { transition: none !important; }
 }
 }
