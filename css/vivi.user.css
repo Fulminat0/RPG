@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.6
+@version      1.7.7
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -66,7 +66,6 @@
     --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
     --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
     --vivi-star-size: 100%;
-    --vivi-star-speed: 23s;
     --vivi-star-opacity: .98;
     --vivi-star-filter: saturate(1.9) brightness(1.1);
     --vivi-star-x: 0px;
@@ -178,8 +177,7 @@ body::after {
     pointer-events: none;
     z-index: -1;
     opacity: var(--vivi-star-opacity);
-    animation: vivi-star-spin var(--vivi-star-speed) linear infinite,
-               vivi-star-glow 5.7s ease-in-out infinite alternate;
+    animation: vivi-star-glow 5.7s ease-in-out infinite alternate;
 }
 .attr-container .attr-image {
     content: var(--vivi-wheel-image);
@@ -473,7 +471,6 @@ button.customize-button:not(:disabled):hover {
 }
 
 /* 10 — ANIMAÇÕES SUAVES, COM RITMOS DIFERENTES */
-@keyframes vivi-star-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes vivi-idle {
     from { transform: perspective(var(--vivi-perspective)) translateY(calc(var(--vivi-float) * -1)) rotateX(var(--vivi-tilt)) rotateY(calc(var(--vivi-tilt) * -1)) rotateZ(var(--vivi-sway)); }
     to { transform: perspective(var(--vivi-perspective)) translateY(var(--vivi-float)) rotateX(calc(var(--vivi-tilt) * -1)) rotateY(var(--vivi-tilt)) rotateZ(calc(var(--vivi-sway) * -1)); }
