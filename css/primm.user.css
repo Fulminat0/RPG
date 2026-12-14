@@ -43,7 +43,7 @@
     color: var(--primm-canvas);
     background-color: var(--primm-ink) !important;
     --primm-background: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png");
-    --primm-background-shade: .48; /* opacidade da pelicula escura sobre o video */
+    --primm-background-shade: .60; /* opacidade da pelicula escura sobre o video */
     --primm-background-blur: 3px; /* desfoque apenas no video */
     background-image: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
     background-size: cover !important;
