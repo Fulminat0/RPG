@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.10
+// @version      3.11
 // @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @downloadURL  https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @match        https://crisordemparanormal.com/*
@@ -23,7 +23,7 @@
     };
     const sanityCurve = 1.2;
     const root = document.documentElement;
-    root.dataset.panaceaVersion = '3.10';
+    root.dataset.panaceaVersion = '3.11';
     const states = new Map();
     const clamp = (value, max) => Math.max(0, Math.min(max, Math.trunc(Number(value) || 0)));
 
@@ -677,4 +677,70 @@
     });
     read();
     requestAnimationFrame(draw);
+})();
+
+
+/* 03 — VIVI: APARIÇÕES BREVES */
+(() => {
+    'use strict';
+    const agentId = '3vAVwoSo5UP77t4PaiGj';
+    const source = 'https://raw.githubusercontent.com/Fulminat0/RPG/main/assets/vivi-jumpscare.webp';
+    const duration = 20; // ms
+    const delay = 5000; // ms
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = false, generation = 0, next = 0, hide = 0, overlay = null;
+
+    function onVivi() {
+        return location.pathname.match(/^\/agente\/([^/]+)/)?.[1] === agentId;
+    }
+    function cleanup() {
+        generation++;
+        clearTimeout(next);
+        clearTimeout(hide);
+        overlay?.remove();
+        overlay = null;
+    }
+    function flash(token, done) {
+        if (token !== generation || !onVivi() || reduced.matches || document.hidden || !overlay) return;
+        requestAnimationFrame(() => {
+            if (token !== generation || !onVivi() || reduced.matches || document.hidden || !overlay) return;
+            overlay.style.visibility = 'visible';
+            hide = setTimeout(() => {
+                if (token === generation && overlay) overlay.style.visibility = 'hidden';
+            }, duration);
+            done?.();
+        });
+    }
+    async function enter() {
+        cleanup();
+        if (reduced.matches) return;
+        const token = generation;
+        const img = new Image();
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.id = 'panacea-vivi-jumpscare';
+        img.style.cssText = 'position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;object-fit:cover!important;z-index:2147483647!important;pointer-events:none!important;visibility:hidden;border:0!important;margin:0!important;padding:0!important;opacity:1!important;';
+        img.src = source;
+        try { await img.decode(); } catch (_) { return; }
+        if (token !== generation || !onVivi() || reduced.matches) return;
+        overlay = img;
+        document.body.appendChild(img);
+        flash(token, () => {
+            next = setTimeout(() => flash(token), delay);
+        });
+    }
+    function sync() {
+        const current = onVivi() && !reduced.matches;
+        if (current === active) return;
+        active = current;
+        if (active) enter();
+        else cleanup();
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && overlay) overlay.style.visibility = 'hidden';
+    });
+    reduced.addEventListener('change', sync);
+    window.addEventListener('popstate', sync);
+    sync();
+    setInterval(sync, 250);
 })();
