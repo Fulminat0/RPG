@@ -1,14 +1,14 @@
 /* ==UserStyle==
 @name         PANACEA - Antônio
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.0
+@version      1.0.1
 @description  Tema de personagem para C.R.I.S.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/antonio.user.css
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/4yvJUFYfwpDRdnB1mw8k") {
-/* PANACEA | ANTÔNIO RAVENA — PARASITA CINÉREO / MAGISTRADA
+/* PANACEA | ANTÔNIO RAVENA — PARASITA CINÉREO / MASCARA
    Aplicar somente à URL da ficha no Stylus. Não contém IDs de personagens.
    Requer PANACEA 3.3 e o toggle data-antonio-mask do userscript.
    Ajustes de paleta, imagens e movimento nas seções 01 e 02.
@@ -86,7 +86,7 @@
     --parasita-velocidade: 1;
     --parasita-alcance: 1.5;
     --parasita-noise: .35;
-    --parasita-blur: 1.2px;
+    --parasita-blur: 0px;
 
     
     --ciclone-imagem: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributoAntonioCiclone.png");
