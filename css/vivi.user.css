@@ -1,8 +1,8 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.4.0
-@description  Vivi — Astral Reverie / iridescent astral cards
+@version      1.5.0
+@description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
 
@@ -10,15 +10,15 @@
 
 /* 01 — CONFIGURAÇÕES / PALETA */
 :root {
-    --vivi-void: #160D25;
-    --vivi-dark: #21142F;
-    --vivi-surface: #302041;
-    --vivi-purple: #B879F2;
-    --vivi-lilac: #E2C0FF;
-    --vivi-pink: #F277C6;
-    --vivi-mint: #9CE5DE;
-    --vivi-gold: #FFE6A1;
-    --vivi-blue: #9BAFFB;
+    --vivi-void: #10051F;
+    --vivi-dark: #200B36;
+    --vivi-surface: #341450;
+    --vivi-purple: #C248FF;
+    --vivi-lilac: #E3ADFF;
+    --vivi-pink: #FF36B8;
+    --vivi-mint: #00F5CF;
+    --vivi-gold: #FFD52A;
+    --vivi-blue: #507BFF;
 
     --color-primary: var(--vivi-purple) !important;
     --color-secondary: var(--vivi-mint) !important;
@@ -38,29 +38,32 @@
     --color-effort: var(--vivi-gold);
 
     --vivi-spectrum: linear-gradient(115deg, var(--vivi-purple), var(--vivi-pink), var(--vivi-gold), var(--vivi-mint), var(--vivi-blue), var(--vivi-purple));
-    --vivi-card-gradient: linear-gradient(125deg, #36264B, #292039 58%, #25283D);
-    --vivi-glow-opacity: .48;
-    --vivi-starfield-opacity: .40;
-    --vivi-nebula-speed: 28s;
-    --vivi-spectrum-speed: 19s;
+    --vivi-card-gradient: linear-gradient(125deg, #472078, #260B48 58%, #172657);
+    --vivi-glow-opacity: .90;
+    --vivi-starfield-opacity: .72;
+    --vivi-nebula-speed: 19s;
+    --vivi-spectrum-speed: 12s;
     --vivi-bar-height: 36px;
     --vivi-bar-radius: 5px;
-    --vivi-bar-shine-speed: 9s;
+    --vivi-bar-shine-speed: 4.8s;
+    --vivi-bar-glow: 15px;
+    --vivi-skill-gap: 9px;
+    --vivi-skill-padding: 3px;
     --vivi-hover-time: .25s;
-    --vivi-border: #D5A6F539;
+    --vivi-border: #B65BFF66;
 
     --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
     --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
     --vivi-star-size: 100%;
-    --vivi-star-speed: 34s;
-    --vivi-star-opacity: .86;
-    --vivi-star-filter: grayscale(.72) sepia(.32) saturate(.85) brightness(1.12);
+    --vivi-star-speed: 23s;
+    --vivi-star-opacity: .98;
+    --vivi-star-filter: saturate(1.9) brightness(1.1);
     --vivi-star-x: 0px;
     --vivi-star-y: 0px;
     --vivi-wheel-filter: invert(1) sepia(.15) saturate(1.25) hue-rotate(225deg) brightness(.94);
     --vivi-idle-time: 6.8s;
     --vivi-perspective: 700px;
-    --vivi-float: 3px;
+    --vivi-float: 4px;
     --vivi-tilt: 2deg;
     --vivi-sway: .8deg;
     --vivi-agi: -1px -5px;
@@ -73,9 +76,9 @@
 /* 02 — NEBULOSA, ESTRELAS E CABEÇALHO */
 html {
     background:
-        radial-gradient(ellipse at 10% 100%, #7445A330, transparent 57%),
-        radial-gradient(ellipse at 100% 0%, #B4438A28, transparent 52%),
-        radial-gradient(ellipse at 85% 75%, #3C9AA523, transparent 46%),
+        radial-gradient(ellipse at 10% 100%, #7826F64D, transparent 57%),
+        radial-gradient(ellipse at 100% 0%, #EB008D35, transparent 52%),
+        radial-gradient(ellipse at 85% 75%, #005BFF30, transparent 46%),
         var(--vivi-void) !important;
     background-attachment: fixed !important;
     scrollbar-color: var(--vivi-purple) var(--vivi-void);
@@ -103,9 +106,9 @@ body::before {
 }
 body::after {
     background:
-        radial-gradient(ellipse at 25% 65%, #B879F213, transparent 55%),
-        radial-gradient(ellipse at 75% 20%, #F277C61C, transparent 50%),
-        radial-gradient(ellipse at 90% 90%, #9CE5DE13, transparent 50%);
+        radial-gradient(ellipse at 25% 65%, #A400FF26, transparent 55%),
+        radial-gradient(ellipse at 75% 20%, #FF009B25, transparent 50%),
+        radial-gradient(ellipse at 90% 90%, #00FFC31C, transparent 50%);
     background-size: 150% 150%;
     animation: vivi-nebula var(--vivi-nebula-speed) ease-in-out infinite alternate;
 }
@@ -165,23 +168,23 @@ body::after {
 /* 04 — BARRAS DE CRISTAL / REFRAÇÃO */
 .info-bar-wrapper > .info-bar-container:nth-child(1):not(.panacea-infc) {
     --166941fd: var(--color-health) !important;
-    --vivi-bar-a: #704B9D;
-    --vivi-bar-b: #AB599A;
-    --vivi-bar-c: #D99DC8;
+    --vivi-bar-a: #8700D9;
+    --vivi-bar-b: #E60091;
+    --vivi-bar-c: #FF40AD;
     --vivi-shine-delay: -1s;
 }
 .info-bar-wrapper > .info-bar-container:nth-child(2):not(.panacea-infc) {
     --166941fd: var(--color-sanity) !important;
-    --vivi-bar-a: #506A9B;
-    --vivi-bar-b: #508D90;
-    --vivi-bar-c: #9BD8D3;
+    --vivi-bar-a: #183BDE;
+    --vivi-bar-b: #007FCE;
+    --vivi-bar-c: #00DBB6;
     --vivi-shine-delay: -4s;
 }
 .info-bar-wrapper > .info-bar-container:nth-child(3):not(.panacea-infc) {
     --166941fd: var(--color-effort) !important;
-    --vivi-bar-a: #936B62;
-    --vivi-bar-b: #BA9769;
-    --vivi-bar-c: #E9D2A0;
+    --vivi-bar-a: #C64B00;
+    --vivi-bar-b: #F18D00;
+    --vivi-bar-c: #FFD126;
     --vivi-shine-delay: -7s;
 }
 .info-bar-container:not(.panacea-infc) .info-bar {
@@ -197,14 +200,14 @@ body::after {
 .info-bar-container:not(.panacea-infc) .info-bar-fill {
     background-color: var(--166941fd, var(--vivi-purple)) !important;
     background-image:
-        linear-gradient(110deg, transparent 36%, #FFFFFF24 49%, transparent 62%),
-        repeating-linear-gradient(115deg, transparent 0 36px, #FFFFFF10 36px 37px, transparent 37px 44px),
-        linear-gradient(180deg, #FFFFFF18, transparent 40%, #160D253B),
+        linear-gradient(112deg, transparent 39%, #FFFFFF20 46%, #FFFFFFA8 50%, #FFFFFF20 54%, transparent 62%),
+        repeating-linear-gradient(118deg, transparent 0 24px, #FFFFFF26 24px 25px, #FFFFFF08 25px 31px, transparent 31px 45px),
+        linear-gradient(180deg, #FFFFFF42, transparent 30%, #10001E66),
         linear-gradient(100deg, var(--vivi-bar-a, #B879F2), var(--vivi-bar-b, #F277C6) 57%, var(--vivi-bar-c, #E2C0FF)) !important;
     background-size: 300% 100%, auto, 100% 100%, 100% 100% !important;
     background-repeat: no-repeat, repeat, no-repeat, no-repeat !important;
     border-radius: 3px !important;
-    box-shadow: inset 0 1px 0 #FFFFFF40, 0 0 7px color-mix(in srgb, var(--166941fd, var(--vivi-purple)) 26%, transparent);
+    box-shadow: inset 0 1px 0 #FFFFFFB0, inset 0 0 10px #FFFFFF22, 0 0 12px var(--166941fd, var(--vivi-purple));
     animation: vivi-bar-shine var(--vivi-bar-shine-speed) ease-in-out var(--vivi-shine-delay, 0s) infinite;
 }
 .info-bar-container:not(.panacea-infc) .info-bar-label {
@@ -254,7 +257,7 @@ body::after {
     width: 48%;
     padding: 6px 14px;
     color: #F7EAFF !important;
-    background: linear-gradient(115deg, #64467F, #82547D, #4D5776, #64467F) !important;
+    background: linear-gradient(115deg, #7512CE, #D50093, #273BDD, #7512CE) !important;
     background-size: 300% 100% !important;
     font-style: italic;
     font-weight: 900 !important;
@@ -262,7 +265,7 @@ body::after {
     clip-path: polygon(0 0, 100% 0, 93% 100%, 4% 90%);
     animation: vivi-spectrum 23s linear infinite;
 }
-.skills-table { border-collapse: separate !important; border-spacing: 0 3px !important; }
+.skills-table { border-collapse: separate !important; border-spacing: 0 var(--vivi-skill-gap) !important; }
 .skills-table thead th { color: var(--vivi-lilac) !important; font-style: italic; }
 .skills-table tbody tr { --vivi-skill-accent: var(--vivi-purple); --vivi-skill-end: var(--vivi-pink); }
 .skills-table tbody tr:nth-child(3n+2) { --vivi-skill-accent: var(--vivi-mint); --vivi-skill-end: var(--vivi-blue); }
@@ -274,7 +277,7 @@ body::after {
     inset: 0 -3px;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(115deg, color-mix(in srgb, var(--vivi-skill-accent) 12%, var(--vivi-dark)), color-mix(in srgb, var(--vivi-skill-end) 8%, var(--vivi-dark)));
+    background: linear-gradient(115deg, color-mix(in srgb, var(--vivi-skill-accent) 28%, var(--vivi-dark)), color-mix(in srgb, var(--vivi-skill-end) 16%, var(--vivi-dark)));
     border-left: 2px solid color-mix(in srgb, var(--vivi-skill-accent) 58%, transparent);
     clip-path: polygon(0 0, 100% 5%, 96% 100%, 2% 90%);
     transition: transform var(--vivi-hover-time), opacity var(--vivi-hover-time);
@@ -342,7 +345,7 @@ body::after {
     transform: none;
 }
 .sheet-tab .tab-nav-container > button.tab.active::before {
-    background: linear-gradient(115deg, #674789, #8A5887, #536385, #674789);
+    background: linear-gradient(115deg, #6B0ED6, #D80092, #2348C9, #6B0ED6);
     background-size: 300% 100%;
     animation: vivi-spectrum 24s linear infinite;
 }
@@ -351,7 +354,7 @@ body::after {
     color: #FFF1FF !important;
 }
 .sheet-tab .tab-nav-container > button.tab:not(.active):hover::before {
-    background: linear-gradient(115deg, #3D646D, #4E507A);
+    background: linear-gradient(115deg, #006C83, #6523BE);
 }
 .sheet-tab button:is(.button-primary, .button-secondary), button.customize-button {
     position: relative;
@@ -433,10 +436,6 @@ button.customize-button:not(:disabled):hover {
 
 /* 10 — ANIMAÇÕES SUAVES, COM RITMOS DIFERENTES */
 @keyframes vivi-star-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes vivi-star-glow {
-    from { opacity: calc(var(--vivi-star-opacity) * .82); filter: var(--vivi-star-filter) drop-shadow(0 0 4px #B879F244) drop-shadow(0 0 8px #F277C622); }
-    to { opacity: var(--vivi-star-opacity); filter: var(--vivi-star-filter) drop-shadow(0 0 7px #E2C0FF66) drop-shadow(0 0 13px #B879F233); }
-}
 @keyframes vivi-idle {
     from { transform: perspective(var(--vivi-perspective)) translateY(calc(var(--vivi-float) * -1)) rotateX(var(--vivi-tilt)) rotateY(calc(var(--vivi-tilt) * -1)) rotateZ(var(--vivi-sway)); }
     to { transform: perspective(var(--vivi-perspective)) translateY(var(--vivi-float)) rotateX(calc(var(--vivi-tilt) * -1)) rotateY(var(--vivi-tilt)) rotateZ(calc(var(--vivi-sway) * -1)); }
@@ -453,9 +452,9 @@ button.customize-button:not(:disabled):hover {
 
 /* 11 — ASTRAL REVERIE: contraste e acabamento */
 :root {
-    --vivi-trained: #A5E5C4;
-    --vivi-veteran: #B8CAFF;
-    --vivi-expert: #FFE1A0;
+    --vivi-trained: #41FF9A;
+    --vivi-veteran: #70C5FF;
+    --vivi-expert: #FFD34F;
 }
 
 /* As cores de treino continuam distintas, inclusive nos campos numéricos. */
@@ -482,6 +481,85 @@ button.customize-button:not(:disabled):hover {
 .sheet-tab .tab-nav-container > button.tab.active::after { opacity: .95; background: linear-gradient(90deg, transparent, #F4DAAC, transparent); }
 .info-bar-container:not(.panacea-infc) :is(.info-bar-input, .info-bar-components, .info-bar-components button) {
     text-shadow: 0 1px 2px #10091C, 0 0 3px #10091C;
+}
+
+
+/* 12 — ENERGIA: NEON, REFRAÇÃO E CAOS CONTROLADO */
+.skills-table tbody td {
+    padding-top: var(--vivi-skill-padding) !important;
+    padding-bottom: var(--vivi-skill-padding) !important;
+}
+.skills-table tbody td:nth-child(2)::before {
+    inset: 0 -2px;
+    border-left-color: var(--vivi-skill-accent);
+}
+.skills-table tbody tr:nth-child(4n+1) td:nth-child(2)::before {
+    clip-path: polygon(0 6%, 100% 0, 94% 100%, 4% 91%);
+}
+.skills-table tbody tr:nth-child(4n+3) td:nth-child(2)::before {
+    clip-path: polygon(4% 0, 96% 9%, 100% 94%, 0 100%);
+}
+.skills-table .roll-button { filter: drop-shadow(0 0 4px currentColor); }
+.skills-table tbody tr:hover td:nth-child(2)::before {
+    background: linear-gradient(110deg, color-mix(in srgb, var(--vivi-skill-accent) 48%, var(--vivi-dark)), color-mix(in srgb, var(--vivi-skill-end) 25%, var(--vivi-dark)));
+}
+.skills-table tbody tr:hover td { background-color: transparent; }
+
+.info-bar-container:not(.panacea-infc) .info-bar {
+    border-color: color-mix(in srgb, var(--166941fd, var(--vivi-purple)) 78%, transparent) !important;
+    box-shadow: inset 0 0 9px #090013AA,
+                0 0 5px color-mix(in srgb, var(--166941fd, var(--vivi-purple)) 72%, transparent),
+                0 0 var(--vivi-bar-glow) color-mix(in srgb, var(--166941fd, var(--vivi-purple)) 46%, transparent) !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-label {
+    text-shadow: 0 0 7px currentColor;
+}
+.info-bar-container:not(.panacea-infc) :is(.info-bar-input, .info-bar-components, .info-bar-components button) {
+    font-weight: 700;
+    text-shadow: 0 1px 2px #10001E, 0 0 4px #10001E, 0 0 7px #10001E;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-fill {
+    animation: vivi-bar-shine var(--vivi-bar-shine-speed) ease-in-out var(--vivi-shine-delay, 0s) infinite,
+               vivi-plasma 3.9s ease-in-out var(--vivi-shine-delay, 0s) infinite alternate;
+}
+@keyframes vivi-plasma {
+    0%, 100% { box-shadow: inset 0 1px 0 #FFFFFF80, inset 0 0 9px #FFFFFF18, 0 0 8px var(--166941fd, var(--vivi-purple)); }
+    46% { box-shadow: inset 0 1px 0 #FFFFFFD0, inset 0 0 13px #FFFFFF45, 0 0 18px var(--166941fd, var(--vivi-purple)); }
+    74% { box-shadow: inset 0 1px 0 #FFFFFFA0, inset 0 0 6px #FFFFFF30, 0 0 12px var(--166941fd, var(--vivi-purple)); }
+}
+/* A estrela mantém a imagem original e ganha dispersão cromática. */
+@keyframes vivi-star-glow {
+    0% { opacity: calc(var(--vivi-star-opacity) * .85); filter: var(--vivi-star-filter) hue-rotate(-22deg) drop-shadow(0 0 5px #FFD52A88) drop-shadow(0 0 12px #FF36B855); }
+    48% { opacity: var(--vivi-star-opacity); filter: var(--vivi-star-filter) hue-rotate(12deg) drop-shadow(0 0 8px #FFD52AB0) drop-shadow(0 0 16px #C248FF88); }
+    100% { opacity: var(--vivi-star-opacity); filter: var(--vivi-star-filter) hue-rotate(-40deg) drop-shadow(0 0 8px #FF36B888) drop-shadow(0 0 17px #C248FF66); }
+}
+.sheet-tab .tab-nav-container > button.tab.active {
+    filter: drop-shadow(0 0 5px #C248FF88);
+}
+.sheet-tab .tab-nav-container > button.tab.active::after {
+    background: linear-gradient(90deg, transparent, #00F5CF, #FFD52A, transparent);
+}
+.sheet-tab button:is(.button-primary, .button-secondary), button.customize-button {
+    background: linear-gradient(110deg, #7512CE, #D50093, #4228C9) !important;
+    background-size: 180% 100% !important;
+    color: #FFF5FF !important;
+    text-shadow: 0 1px 3px #21003F;
+}
+.sheet-tab button.button-secondary {
+    background: linear-gradient(110deg, #005E83, #7122C7, #B00080) !important;
+    background-size: 180% 100% !important;
+}
+.sheet-card-list .card {
+    box-shadow: inset 0 1px 0 #FFFFFF12, -2px 0 11px color-mix(in srgb, var(--vivi-card-accent) 25%, transparent);
+}
+.header-line[data-v-bd6683af] {
+    box-shadow: 0 0 12px #C248FF99, 0 0 22px #FF36B855;
+}
+body::after {
+    background-image: radial-gradient(ellipse at 25% 65%, #A400FF38, transparent 55%),
+                      radial-gradient(ellipse at 75% 20%, #FF009B32, transparent 50%),
+                      radial-gradient(ellipse at 90% 90%, #00FFC326, transparent 50%),
+                      conic-gradient(from 30deg at 70% 60%, transparent 0deg 65deg, #6E00FF18 85deg, transparent 105deg 200deg, #00F5CF12 225deg, transparent 250deg 360deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
