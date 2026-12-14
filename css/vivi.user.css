@@ -1,26 +1,64 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.0
+@version      1.1.0
 @description  Tema de atributos da Vivi — Jogos do Anfitrião
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/3vAVwoSo5UP77t4PaiGj") {
-    /* VIVI — ATRIBUTOS | Jogos do Anfitrião
-       Stylus: aplicar somente à URL da ficha da Vivi. */
 
     :root {
+        /* IMAGENS */
         --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
         --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
 
+        /* PALETA VIOLETA */
+        --vivi-violet-1: #f2dcff;
+        --vivi-violet-2: #d9afff;
+        --vivi-violet-3: #b66dff;
+        --vivi-violet-4: #8f39e6;
+        --vivi-violet-5: #5b1c99;
+        --vivi-dark: #13081d;
+
+        --color-primary: var(--vivi-violet-3) !important;
+        --color-secondary: var(--vivi-violet-2) !important;
+        --color-tertiary: var(--vivi-violet-1) !important;
+        --color-white: #f4eaff !important;
+        --color-off-white: #c8b2db !important;
+        --color-gray: color-mix(in srgb, var(--vivi-violet-3) 35%, #ffffff10) !important;
+
+        /* ESTRELA */
         --vivi-star-size: 100%;
-        --vivi-star-opacity: 1;
-        --vivi-star-speed: 30s;
+        --vivi-star-opacity: .92;
+        --vivi-star-speed: 34s;
         --vivi-star-x: 0px;
         --vivi-star-y: 0px;
-        --vivi-wheel-filter: invert(1);
 
+        /* RODA */
+        --vivi-wheel-filter:
+            invert(1)
+            sepia(.22)
+            saturate(2.1)
+            hue-rotate(230deg)
+            brightness(1.06)
+            contrast(1.02);
+
+        /* IDLE */
+        --vivi-perspective: 700px;
+        --vivi-idle-time: 6.8s;
+        --vivi-idle-x: 2px;
+        --vivi-idle-y: 4px;
+        --vivi-idle-tilt-x: 1deg;
+        --vivi-idle-tilt-y: 1.6deg;
+        --vivi-idle-tilt-z: .7deg;
+
+        /* GLOW */
+        --vivi-glow-soft: 0 0 10px #c788ff55;
+        --vivi-glow-mid: 0 0 18px #b55cff44;
+        --vivi-glow-strong: 0 0 26px #d8a9ff50;
+
+        /* ALINHAMENTO */
         --vivi-agi: -1px -5px;
         --vivi-for: -4px 0px;
         --vivi-int: 0px 0px;
@@ -28,12 +66,31 @@
         --vivi-vig: 1px 5px;
     }
 
-    /* Estrela atrás da roda, sem interceptar os cliques. */
+    /* TEXTO / DETALHES */
+    :is(
+        .skills-title,
+        .sheet-subtitle,
+        .sheet-card-list .title,
+        .defense-text,
+        .other-defense-div,
+        .attr-container .attr,
+        .info-bar-label
+    ) {
+        color: var(--vivi-violet-1) !important;
+        text-shadow:
+            0 0 6px #b96eff2a,
+            0 0 12px #8e38e618 !important;
+    }
+
+    /* CONTAINER */
     .attr-container > .image-container {
         position: relative !important;
         isolation: isolate;
+        transform-origin: center;
+        animation: vivi-idle-float var(--vivi-idle-time) ease-in-out infinite alternate;
     }
 
+    /* ESTRELA DE FUNDO */
     .attr-container > .image-container::before {
         content: "";
         position: absolute;
@@ -44,10 +101,15 @@
         transform-origin: center;
         z-index: -1;
         pointer-events: none;
-        animation: vivi-star-spin var(--vivi-star-speed) linear infinite;
+        filter:
+            drop-shadow(0 0 6px #d9a7ff55)
+            drop-shadow(0 0 14px #b14fff2e);
+        animation:
+            vivi-star-spin var(--vivi-star-speed) linear infinite,
+            vivi-star-glow 3.6s ease-in-out infinite alternate;
     }
 
-    /* Mesma roda de atributos do Antônio. */
+    /* RODA DOS ATRIBUTOS */
     .attr-container .attr-image {
         content: var(--vivi-wheel-image);
         object-fit: fill;
@@ -55,25 +117,73 @@
         animation: none !important;
     }
 
-    /* Alinhamento dos valores originais do CRIS. */
+    /* ATRIBUTOS */
+    .attr-container .attr {
+        color: var(--vivi-violet-1) !important;
+        text-shadow:
+            0 0 6px #b96eff40,
+            0 0 12px #7f2de622 !important;
+    }
+
     .attr-container .attr.dex { translate: var(--vivi-agi) !important; }
     .attr-container .attr.str { translate: var(--vivi-for) !important; }
     .attr-container .attr.int { translate: var(--vivi-int) !important; }
     .attr-container .attr.pre { translate: var(--vivi-pre) !important; }
     .attr-container .attr.con { translate: var(--vivi-vig) !important; }
 
-    /* Pausa durante a edição. */
+    /* PAUSAR QUANDO ESTIVER EDITANDO */
     .attr-container:not(:has(.change-button img[alt="editar"])) > .image-container::before,
     .attr-container:has(input) > .image-container::before {
         animation-play-state: paused;
     }
 
+    .attr-container:has(input) > .image-container {
+        animation-play-state: paused;
+    }
+
+    /* ANIMAÇÕES */
     @keyframes vivi-star-spin {
         from { transform: rotate(0deg); }
         to   { transform: rotate(360deg); }
     }
 
+    @keyframes vivi-star-glow {
+        from {
+            opacity: .82;
+            filter:
+                drop-shadow(0 0 4px #d8a8ff40)
+                drop-shadow(0 0 10px #a846ff22);
+        }
+        to {
+            opacity: 1;
+            filter:
+                drop-shadow(0 0 10px #e3bcff66)
+                drop-shadow(0 0 18px #ba63ff40)
+                drop-shadow(0 0 28px #8d2fff22);
+        }
+    }
+
+    @keyframes vivi-idle-float {
+        from {
+            transform:
+                perspective(var(--vivi-perspective))
+                translate3d(calc(-1 * var(--vivi-idle-x)), calc(-1 * var(--vivi-idle-y)), 0)
+                rotateX(var(--vivi-idle-tilt-x))
+                rotateY(calc(-1 * var(--vivi-idle-tilt-y)))
+                rotateZ(calc(-1 * var(--vivi-idle-tilt-z)));
+        }
+        to {
+            transform:
+                perspective(var(--vivi-perspective))
+                translate3d(var(--vivi-idle-x), var(--vivi-idle-y), 0)
+                rotateX(calc(-1 * var(--vivi-idle-tilt-x)))
+                rotateY(var(--vivi-idle-tilt-y))
+                rotateZ(var(--vivi-idle-tilt-z));
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+        .attr-container > .image-container,
         .attr-container > .image-container::before {
             animation: none !important;
         }
