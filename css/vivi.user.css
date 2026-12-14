@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.0
+@version      1.7.1
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -640,6 +640,112 @@ button.customize-button:not(:disabled):hover {
     text-shadow: 0 1px 2px #10051F, 0 0 5px color-mix(in srgb, currentColor 60%, transparent) !important;
 }
 .skills-table tbody td:nth-child(n+3) :is(input, select) { font-weight: 700; }
+
+/* 14 — INVENTÁRIO: tipografia compacta e alinhamento dos campos */
+.inventory-info-container {
+    --vivi-inventory-label-size: .74rem;
+    --vivi-inventory-value-size: .85rem;
+    --vivi-inventory-field-height: 2.25rem;
+    --vivi-inventory-gap: .45rem;
+    container: vivi-inventory / inline-size;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: .7rem !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.inventory-info-container .inventory-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center !important;
+    column-gap: .8rem !important;
+    row-gap: var(--vivi-inventory-gap) !important;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+.inventory-info-container .inventory-row > div { min-width: 0 !important; }
+.inventory-info-container .inventory-row :is(.input-container, .dropdown-container) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: var(--vivi-inventory-gap) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+.inventory-info-container .sheet-subtitle {
+    font-size: var(--vivi-inventory-label-size) !important;
+    letter-spacing: .025em !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 1 auto;
+}
+.inventory-info-container .inventory-row > .input-container > .sheet-subtitle,
+.inventory-info-container .inventory-row:last-child .dropdown-container > .sheet-subtitle {
+    flex: 1 1 auto;
+}
+.inventory-info-container .inventory-row:nth-child(2),
+.inventory-info-container .inventory-row:nth-child(3) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+.inventory-info-container .inventory-row:nth-child(2) .input-container,
+.inventory-info-container .inventory-row:nth-child(3) .input-container {
+    display: grid !important;
+    grid-template-columns: minmax(0, min(38%, 10rem)) repeat(4, minmax(0, 2.7rem));
+}
+.inventory-info-container .inventory-row:nth-child(4) .input-container > .sheet-subtitle { flex: 1 1 auto; }
+.inventory-info-container :is(.sheet-input-size, .sheet-div, .dropdown-button) {
+    font-size: var(--vivi-inventory-value-size) !important;
+    line-height: 1.15 !important;
+    min-height: var(--vivi-inventory-field-height) !important;
+    height: var(--vivi-inventory-field-height) !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums;
+    margin: 0 !important;
+    padding: .2rem !important;
+}
+.inventory-info-container :is(.sheet-input-size, .sheet-div) {
+    width: 2.7rem !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 0 0 2.7rem !important;
+}
+.inventory-info-container .sheet-div { display: grid !important; place-items: center; }
+.inventory-info-container .dropdown-button-container {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+.inventory-info-container .dropdown-button {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    white-space: normal !important;
+}
+.inventory-info-container .dropdown-content-button {
+    font-size: var(--vivi-inventory-value-size) !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+}
+@container vivi-inventory (max-width: 24rem) {
+    .inventory-info-container .inventory-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .inventory-info-container .inventory-row :is(.input-container, .dropdown-container) > .sheet-subtitle {
+        flex: 1 1 auto;
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     body::before, body::after,
