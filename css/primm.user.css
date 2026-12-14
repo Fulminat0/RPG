@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.1.1
+@version      1.2.0
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -20,7 +20,16 @@
     --primm-canvas: #f2dcd0;
     --primm-muted: #d1aba0;
     --primm-line: #784047;
-    --primm-serif: Georgia, "Times New Roman", serif;
+    --primm-serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --primm-script: "Segoe Print", "Bradley Hand", "Lucida Handwriting", cursive;
+    --primm-brush: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2036%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%239b3038%22%20d%3D%22M2%2015L10%206%2032%208%2057%203%2093%206%20128%201%20165%205%20204%202%20238%208%20263%204%20294%2011%20284%2014%20298%2019%20278%2024%20288%2029%20251%2028%20219%2034%20185%2030%20149%2034%20114%2029%2077%2033%2043%2028%2015%2031%2023%2025%200%2023Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23e08b77%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.2%22%20d%3D%22M17%2010L62%207%20107%2011%20151%206%20207%208%20274%2012M8%2023L63%2026%20126%2022%20187%2025%20274%2020%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%233c1019%22%20stroke-opacity%3D%22.65%22%20d%3D%22M12%2016L89%2014%20168%2017%20294%2014M24%2029L101%2025%20201%2029%20273%2025%22%2F%3E%3C%2Fsvg%3E");
+    --primm-dry-brush: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2034%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke%3D%22%23ecc2ab%22%20stroke-opacity%3D%22.27%22%20stroke-width%3D%221%22%20d%3D%22M0%207L48%205%2093%208%20164%204%20220%207%20300%203M4%2013L71%2010%20121%2012%20204%209%20293%2011M19%2023L83%2020%20135%2024%20206%2019%20285%2021%22%2F%3E%3Cpath%20stroke%3D%22%23220b11%22%20stroke-opacity%3D%22.4%22%20stroke-width%3D%221.5%22%20d%3D%22M2%2017L62%2019%20144%2015%20214%2018%20300%2015M3%2030L89%2027%20152%2029%20247%2025%20298%2027%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --primm-swatch: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2030%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23ac5353%22%20d%3D%22M3%2012L8%205%2019%203%2028%206%2031%2013%2024%2023%2014%2027%203%2022%201%2017Z%22%2F%3E%3Cpath%20stroke%3D%22%23ecc2ab%22%20stroke-opacity%3D%22.6%22%20fill%3D%22none%22%20d%3D%22M7%2010Q16%205%2024%209M5%2017L20%2013%22%2F%3E%3Cpath%20fill%3D%22%2367272e%22%20d%3D%22M10%2023L24%2018%2022%2025%2014%2028Z%22%2F%3E%3C%2Fsvg%3E");
+    --primm-pencil: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%209%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23cf967e%22%20stroke-width%3D%22.9%22%20stroke-opacity%3D%22.8%22%20d%3D%22M1%204Q30%201%2066%204T124%203%20179%205%20239%202%20299%204M2%206Q53%204%2099%206T191%205%20298%207%22%2F%3E%3C%2Fsvg%3E");
+    --primm-palette-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23c69278%22%20d%3D%22M15%202C7%201%201%207%202%2014S9%2026%2017%2025c3%200%204-2%202-4-4-4-1-6%203-5%205%201%206-3%204-7C24%204%2020%202%2015%202Z%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%237b2232%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%226%22%20r%3D%222.1%22%20fill%3D%22%23e7bda1%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%229%22%20r%3D%222%22%20fill%3D%22%239b6949%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216%22%20r%3D%222.3%22%20fill%3D%22%23562c2b%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2218%22%20rx%3D%222.8%22%20ry%3D%222%22%20fill%3D%22%2338161a%22%2F%3E%3C%2Fsvg%3E");
+    --primm-trained: #b9c393;
+    --primm-veteran: #e5ae9d;
+    --primm-expert: #f2cb82;
     --primm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E");
     --primm-panel: linear-gradient(122deg,rgba(59,22,25,.89),rgba(24,12,14,.93) 68%,rgba(46,19,22,.88));
     --color-primary: var(--primm-carmine) !important;
@@ -71,19 +80,16 @@ html body #app .sheet-tab,
 html body #app .info-view {
     background: transparent !important;
 }
-.skills-table { text-shadow: 0 1px 3px #100609; }
-.skills-table tbody tr:nth-child(odd) td { background-color: #1e0c1080 !important; }
-.skills-table tbody tr:nth-child(even) td { background-color: #29131765 !important; }
-.skills-table thead th { background-color: #281216cc !important; }
 :root * { scrollbar-color: #bf3b4288 #29141650 !important; }
 ::selection { color: var(--primm-canvas); background: var(--primm-blood); }
 
-/* 02 — Cabecalho e interface */
+/* 02 — Atelier: materiais, etiquetas e linhas de grafite. */
 .header[data-v-bd6683af] {
     background: var(--primm-grain), linear-gradient(110deg,#271013ed,#451a20d9 60%,#1c0e10ed) !important;
 }
 .header-line[data-v-bd6683af] {
-    background: linear-gradient(90deg,#421820,#bf3b42,#b17b65,#681c26) !important;
+    background: var(--primm-dry-brush) center / 300px 100% repeat-x,
+        linear-gradient(90deg,#421820,#bf3b42,#b17b65,#681c26) !important;
 }
 :is(.skills-title,.sheet-subtitle) {
     font-family: var(--primm-serif) !important;
@@ -93,10 +99,21 @@ html body #app .info-view {
     border-bottom: 1px solid var(--primm-line);
     padding-bottom: 5px;
 }
+.skills-title {
+    background: var(--primm-brush) center / 100% 100% no-repeat !important;
+    border-bottom: 0 !important;
+    text-shadow: 0 1px 3px #210b12;
+    padding-block: 6px;
+}
+.sheet-subtitle {
+    background: var(--primm-pencil) left bottom / 100% 5px no-repeat !important;
+    border-bottom-color: transparent !important;
+}
 :is(.defense-value h3,.defense-text h3) {
     font-family: var(--primm-serif) !important;
     color: var(--primm-copper) !important;
 }
+.defense-img { filter: sepia(.65) saturate(1.2) drop-shadow(0 1px 3px #150b0c); }
 .other-defense-label { color: var(--primm-muted) !important; }
 :is(input,textarea,select) {
     color: var(--primm-canvas) !important;
@@ -104,88 +121,118 @@ html body #app .info-view {
     border-color: var(--primm-line);
 }
 :is(input,textarea)::placeholder { color: var(--primm-muted); }
+.info-view .info-line {
+    background: linear-gradient(90deg,#51242a80,#29141625 80%,transparent);
+    border-left: 2px solid #b17b6570;
+    border-radius: 2px 5px 3px 1px;
+    box-sizing: border-box;
+    transition: background-color .2s,border-color .2s;
+}
+.info-view .info-line:focus-within { border-left-color: #ef8c86; background-color: #8b1e2838; }
+.info-view .info-line h3 { color: #dbb59f !important; }
+.info-view .info-line input { border-bottom-color: #b17b6560 !important; }
+.other-defense-div input { border-bottom-color: #b17b6580 !important; }
 :is(.p-dialog,.p-dialog-header,.p-dialog-content,.p-dialog-footer,.p-dropdown-panel) {
     background-color: var(--primm-umber) !important;
     color: var(--primm-canvas) !important;
     border-color: var(--primm-line) !important;
 }
+.p-dialog { box-shadow: 0 0 0 3px #4b2125,0 12px 40px #100609aa !important; }
 
-/* 03 — Abas, botoes e cartoes como manchas sobre tela. */
+/* 03 — Abas com pinceladas secas, botoes de pigmento e fichas de tela. */
 .sheet-tab .tab-nav-container { gap: 4px; }
 .sheet-tab .tab-nav-container > button.tab {
     font-family: var(--primm-serif) !important;
+    font-weight: 600;
     color: var(--primm-muted) !important;
-    background: #241014a6 !important;
+    background: transparent !important;
     border-bottom: 2px solid transparent !important;
-    border-radius: 5px 2px 0 0;
-    transition: background-color .25s, color .25s, border-color .25s;
+    border-radius: 4px 1px 5px 2px;
+    transition: color .25s,border-color .25s;
 }
 .sheet-tab .tab-nav-container > button.tab.active {
-    color: var(--primm-canvas) !important;
-    background: var(--primm-grain), linear-gradient(4deg,#8b1e28aa,transparent 90%) !important;
-    border-bottom-color: var(--primm-carmine) !important;
+    color: #fff0e0 !important;
+    background: var(--primm-brush) center / 100% 100% no-repeat !important;
+    text-shadow: 0 1px 3px #2c0b14;
+    border-bottom-color: #d58a76 !important;
 }
 .sheet-tab .tab-nav-container > button.tab:not(.active):hover {
     color: var(--primm-canvas) !important;
-    background: #8b1e2840 !important;
+    background: var(--primm-dry-brush) center / 100% 100% no-repeat, #8b1e2838 !important;
 }
 :is(.sheet-tab button.button-primary,.sheet-tab button.button-secondary,button.customize-button) {
     color: var(--primm-canvas) !important;
-    background: var(--primm-grain), linear-gradient(115deg,#71252a,#371419) !important;
+    background: var(--primm-dry-brush) center / 100% 100% no-repeat,
+        var(--primm-grain),linear-gradient(115deg,#71252a,#371419) !important;
     border: 1px solid #98504d !important;
-    border-radius: 5px 2px 6px 3px !important;
-    box-shadow: 0 2px 6px #10080a55;
-    transition: background-color .25s,border-color .25s,box-shadow .25s;
+    border-radius: 8px 3px 7px 2px !important;
+    box-shadow: inset 0 1px #e8b39d22,0 2px 6px #10080a55;
+    transition: border-color .2s,box-shadow .2s,color .2s;
 }
 .sheet-tab button.button-secondary {
-    background: var(--primm-umber) !important;
+    background: var(--primm-dry-brush) center / 100% 100% no-repeat,var(--primm-umber) !important;
     border-color: var(--primm-line) !important;
 }
 :is(.sheet-tab button.button-primary,.sheet-tab button.button-secondary,button.customize-button):not(:disabled):hover {
-    background: var(--primm-grain), radial-gradient(ellipse at 25% 60%,#9b363b,#5f1d26 80%) !important;
+    background: var(--primm-dry-brush) center / 100% 100% no-repeat,
+        radial-gradient(ellipse at 25% 60%,#9b363b,#5f1d26 80%) !important;
     border-color: #df8f81 !important;
-    box-shadow: 0 0 9px #bf3b4240;
+    box-shadow: inset 0 0 7px #eea18b22,0 0 9px #bf3b4240;
 }
 .sheet-tab button:disabled { opacity: .55; }
 .sheet-card-list .card {
-    background: var(--primm-grain), var(--primm-panel) !important;
-    border: 1px solid #9d665344 !important;
-    border-left: 3px solid #8b1e28 !important;
-    border-radius: 3px 6px 3px 5px !important;
-    box-shadow: 0 3px 10px #10080a55;
-    transition: border-color .25s;
+    background: var(--primm-dry-brush) left bottom / 100% 12px no-repeat,var(--primm-grain),var(--primm-panel) !important;
+    border: 1px solid #b17b6560 !important;
+    border-left: 4px solid #8b1e28 !important;
+    border-radius: 3px 9px 2px 6px !important;
+    box-shadow: inset 0 0 0 2px #17090c44,0 3px 10px #10080a55;
+    transition: border-color .25s,box-shadow .25s;
 }
-.sheet-card-list .card:hover { border-left-color: var(--primm-carmine) !important; }
+.sheet-card-list .card:hover {
+    border-left-color: #e08876 !important;
+    box-shadow: inset 0 0 0 2px #17090c44,0 3px 12px #8b1e2844;
+}
 .sheet-card-list .card .title {
     font-family: var(--primm-serif) !important;
+    font-style: italic;
     color: var(--primm-canvas) !important;
+    letter-spacing: .03em;
+}
+:is(.filter-input,input[placeholder*="Filtrar"],input[placeholder*="filtrar"]) {
+    background: linear-gradient(90deg,#3e1b2277,transparent) !important;
+    border-bottom-color: #b17b6570 !important;
 }
 
-/* 04 — Barras: preserva a ordem e os valores nativos do CRIS. */
+/* 04 — Barras como amostras de tinta a oleo; sem mudar a geometria. */
 .info-bar-wrapper > .info-bar-container:nth-child(1):not(.panacea-infc) { --166941fd: var(--color-health) !important; }
 .info-bar-wrapper > .info-bar-container:nth-child(2):not(.panacea-infc) { --166941fd: var(--color-sanity) !important; }
 .info-bar-wrapper > .info-bar-container:nth-child(3):not(.panacea-infc) { --166941fd: var(--color-effort) !important; }
 .info-bar-container:not(.panacea-infc) .info-bar {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--primm-line) !important;
-    background-color: var(--primm-ink) !important;
+    border: 1px solid #b17b6577 !important;
+    background: #150b0c !important;
     border-radius: 3px 7px 4px 5px !important;
+    box-shadow: inset 0 1px 4px #09030799,0 2px 5px #10060955;
 }
 .info-bar-container:not(.panacea-infc) .info-bar-fill {
     background-color: var(--166941fd) !important;
-    background-image: var(--primm-grain), linear-gradient(170deg,#ffe2bf27 0%,transparent 35%,#1b0c122d 68%,#09030750) !important;
-    box-shadow: inset 0 1px 1px #ffccaa25 !important;
+    background-image: var(--primm-dry-brush),var(--primm-grain),
+        linear-gradient(170deg,#ffe2bf40 0%,transparent 33%,#1b0c1233 68%,#09030760) !important;
+    background-size: 100% 100%,auto,auto !important;
+    box-shadow: inset 0 1px 1px #ffccaa38 !important;
     border-radius: 0 7px 4px 0 !important;
 }
 .info-bar-container .info-bar-label {
     color: var(--primm-canvas) !important;
     font-family: var(--primm-serif) !important;
-    letter-spacing: .04em;
+    font-style: italic;
+    letter-spacing: .08em;
+    text-shadow: 0 1px 4px #100609;
 }
 .info-bar-container:not(.panacea-infc) :is(.info-bar-input,.info-bar-components,.info-bar button) {
     color: var(--primm-canvas) !important;
-    text-shadow: 0 1px 3px #160709;
+    text-shadow: 0 1px 3px #160709,0 0 3px #160709;
 }
 .panacea-infc { --166941fd: var(--color-infection) !important; }
 .panacea-infc :is(.info-bar-label,.panacea-infc-value) { color: #ef8c86 !important; }
@@ -200,32 +247,51 @@ html body #app .info-view {
     50% { filter: drop-shadow(0 0 4px #ef8c8699); }
 }
 
-/* 05 — Pericias. Nada de animacao em linhas ou containers grandes. */
-.skills-table { background: transparent !important; }
+/* 05 — Caderno de estudos: linhas de lapis e amostras de pigmento. */
+.skills-table {
+    background: #1d0d1170 !important;
+    text-shadow: 0 1px 3px #100609;
+}
 .skills-table :is(tr,td,th) {
-    background: transparent !important;
-    border-color: #b17b652c !important;
+    border-color: #b17b6538 !important;
     box-shadow: none !important;
 }
-.skills-table tbody tr { border-bottom: 1px solid #b17b652c !important; }
+.skills-table tbody tr:nth-child(odd) td { background-color: #42212745 !important; }
+.skills-table tbody tr:nth-child(even) td { background-color: #190c1055 !important; }
+.skills-table tbody tr { border-bottom: 1px solid #b17b6530 !important; }
 .skills-table thead th {
-    color: #d5a595 !important;
+    color: #e1b79f !important;
     font-family: var(--primm-serif) !important;
+    font-style: italic;
     letter-spacing: .04em;
+    background-color: #35171ed9 !important;
 }
-.skills-table tbody tr:hover td { background: #8b1e2825 !important; }
-.skills-table :is(.blue-text,.green-text) { color: #d5a595 !important; }
-.skills-table .roll-button { color: #ef8c86 !important; }
+.skills-table tbody tr:hover td {
+    background-color: #8b1e2850 !important;
+    background-image: var(--primm-dry-brush) !important;
+    background-size: 100% 100% !important;
+}
+.skills-table :is(.green-text,.text-green,.trained,.skill-trained) { color: var(--primm-trained) !important; }
+.skills-table :is(.blue-text,.text-blue,.veteran,.skill-veteran) { color: var(--primm-veteran) !important; }
+.skills-table :is(.orange-text,.yellow-text,.text-orange,.text-yellow,.expert,.skill-expert) { color: var(--primm-expert) !important; }
+.skills-table tbody :is(.green-text,.blue-text,.orange-text,.yellow-text) :is(input,button,select) { color: inherit !important; }
+.skills-table tbody td:nth-child(2) .naked-button.left span { color: inherit !important; }
+.skills-table :is(.underline-input,.dropdown-underline) { border-bottom-color: #b17b6560 !important; }
+.skills-table .roll-button { color: #e4ad9b !important; }
 .skills-table .roll-button:hover { color: var(--primm-canvas) !important; }
 :is(.roll-button,.change-button) img {
     filter: brightness(0) saturate(100%) invert(76%) sepia(25%) saturate(1268%) hue-rotate(310deg) brightness(99%) contrast(83%);
 }
+.skills-table .roll-button:hover {
+    background: var(--primm-swatch) center / 100% 100% no-repeat !important;
+}
 
-/* 06 — Moldura de pintura e atributos nativos sem desalinhamento. */
+/* 06 — Retrato como quadro de atelier, atributos preservados. */
 .profile-picture-container .button-naked > div:has(> img.profile-picture) {
-    outline: 1px solid #b57b69;
+    outline: 1px solid #c28f73;
     outline-offset: 3px;
-    box-shadow: 0 0 0 5px #4b2125,0 0 0 7px #78404766,0 5px 17px #10080a77;
+    box-shadow: 0 0 0 5px #4b2125,0 0 0 6px #ba856c99,
+        0 0 0 8px #281216,0 5px 17px #10080a77;
 }
 .attr-container .attr-image {
     filter: sepia(.85) saturate(1.65) hue-rotate(325deg) drop-shadow(0 2px 4px #46161c88) !important;
@@ -235,6 +301,34 @@ html body #app .info-view {
     font-family: var(--primm-serif) !important;
     text-shadow: 0 1px 3px #10080a,0 0 6px #8b1e2888;
 }
+/* 06A — Inventario como caixa de materiais; sem reorganizar campos. */
+.inventory-info-container {
+    background: var(--primm-grain),linear-gradient(110deg,#3c1a20bb,#24101488) !important;
+    border: 1px solid #b17b6555;
+    border-radius: 3px 7px 2px 5px;
+    box-shadow: inset 0 0 0 2px #190b1033;
+}
+.inventory-info-container .inventory-row {
+    border-bottom: 1px solid #b17b6530;
+}
+.inventory-info-container .inventory-row:last-child { border-bottom: 0; }
+.inventory-info-container :is(.sheet-input-size,.sheet-div,.dropdown-button) {
+    color: var(--primm-canvas) !important;
+    border-color: #b17b6555 !important;
+}
+.inventory-info-container .dropdown-button {
+    background: var(--primm-dry-brush) center / 100% 100% no-repeat,#3c1a20 !important;
+}
+.inventory-info-container .dropdown-content-button:hover { background-color: #8b1e2855 !important; }
+.inventory-info-container .sheet-subtitle { color: #dfbaa4 !important; }
+.sheet-tab textarea {
+    background: var(--primm-grain),linear-gradient(100deg,#30171be6,#1c0c11d9) !important;
+    border-color: #b17b6570 !important;
+    border-radius: 3px 7px 4px 2px;
+    line-height: 1.55;
+}
+.sheet-tab textarea:focus { border-color: #d58a76 !important; }
+
 /* 07 — Acessibilidade e modo de edicao. */
 :is(button,a,input,textarea,select):focus-visible {
     outline: 2px solid #ef8c86;
