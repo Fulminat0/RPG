@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.8
+// @version      3.9
 // @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @downloadURL  https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @match        https://crisordemparanormal.com/*
@@ -23,7 +23,7 @@
     };
     const sanityCurve = 1.2;
     const root = document.documentElement;
-    root.dataset.panaceaVersion = '3.8';
+    root.dataset.panaceaVersion = '3.9';
     const states = new Map();
     const clamp = (value, max) => Math.max(0, Math.min(max, Math.trunc(Number(value) || 0)));
 
@@ -677,4 +677,88 @@
     });
     read();
     requestAnimationFrame(draw);
+})();
+
+
+/* 03 — VIVI: PLAYER TEMÁTICO DO YOUTUBE */
+(() => {
+    'use strict';
+    const agentId = '3vAVwoSo5UP77t4PaiGj';
+    const videoId = 'oo8tfJ2jz_Y';
+    const panelId = 'panacea-vivi-video';
+    let panel = null;
+
+    function createPlayer() {
+        const iframe = document.createElement('iframe');
+        const url = new URL('https://www.youtube.com/embed/' + videoId);
+        url.search = new URLSearchParams({
+            autoplay: '1', mute: '1', loop: '1', playlist: videoId,
+            playsinline: '1', controls: '1', rel: '0'
+        }).toString();
+        iframe.title = 'Vídeo temático da Vivi';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.style.cssText = 'display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:0 0 10px 10px;background:#10051f;';
+        iframe.src = url.href;
+        return iframe;
+    }
+
+    function mount() {
+        panel = document.createElement('aside');
+        panel.id = panelId;
+        panel.setAttribute('aria-label', 'Player da Vivi');
+        panel.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:1000;width:min(360px,calc(100vw - 24px));max-width:100%;border:1px solid #b65bff88;border-radius:12px;background:#200b36;color:#fff;box-shadow:0 4px 24px #10051fcc,0 0 14px #a855f755;overflow:hidden;font:600 12px/1.4 system-ui,sans-serif;';
+        const bar = document.createElement('div');
+        bar.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;background:#341450;';
+        const label = document.createElement('span');
+        label.textContent = 'VIVI • ASTRAL REVERIE';
+        label.style.cssText = 'flex:1;letter-spacing:.06em;color:#f7eaff;';
+        const link = document.createElement('a');
+        link.href = 'https://www.youtube.com/watch?v=' + videoId;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'YouTube';
+        link.style.cssText = 'color:#e3adff;text-decoration:underline;';
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.style.cssText = 'background:transparent;color:#fff;border:1px solid #b65bff88;border-radius:6px;padding:2px 7px;cursor:pointer;';
+        let player = createPlayer();
+        toggle.textContent = 'Ocultar';
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.addEventListener('click', () => {
+            if (player) {
+                player.remove();
+                player = null;
+                toggle.textContent = 'Abrir';
+                toggle.setAttribute('aria-expanded', 'false');
+            } else {
+                player = createPlayer();
+                panel.appendChild(player);
+                toggle.textContent = 'Ocultar';
+                toggle.setAttribute('aria-expanded', 'true');
+            }
+        });
+        bar.append(label, link, toggle);
+        panel.append(bar, player);
+        document.body.appendChild(panel);
+    }
+
+    function sync() {
+        const id = location.pathname.match(/^\/agente\/([^/]+)/)?.[1];
+        if (id !== agentId) {
+            panel?.remove();
+            panel = null;
+            return;
+        }
+        if (!document.body) return;
+        if (!panel?.isConnected) {
+            if (document.getElementById(panelId)) return;
+            mount();
+        }
+    }
+    // O CRIS navega entre fichas sem recarregar a página.
+    sync();
+    window.addEventListener('popstate', sync);
+    window.setInterval(sync, 500);
 })();
