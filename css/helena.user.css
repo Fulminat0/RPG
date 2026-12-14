@@ -1,0 +1,272 @@
+/* ==UserStyle==
+@name         PANACEA - Helena
+@namespace    github.com/Fulminat0/RPG
+@version      1.0.0
+@description  Tema de consultório e investigação — Conhecimento / Sangue
+@homepageURL  https://github.com/Fulminat0/RPG
+@updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/helena.user.css
+==/UserStyle== */
+
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/lORxYpC6j58e5snR1GPC") {
+/* PANACEA | HELENA — CONHECIMENTO / SANGUE
+   Tema de consultório, arquivo investigativo e tensão contida.
+   Aplicar somente à ficha lORxYpC6j58e5snR1GPC.
+   CSS independente: não requer alterações no PANACEA.
+   01: paleta | 02: interface | 03: abas e fichas | 04: barras
+   05: perícias | 06: retrato e atributos | 07: acessibilidade
+*/
+
+/* 01 — PALETA E CONFIGURAÇÕES */
+:root {
+    --helena-ink: #1C1A16;
+    --helena-walnut: #2B241E;
+    --helena-surface: #353229;
+    --helena-olive-dark: #414832;
+    --helena-olive: #69744D;
+    --helena-sage: #AAB58A;
+    --helena-blood: #74362E;
+    --helena-rust: #AE604B;
+    --helena-copper: #D18B72;
+    --helena-paper: #E9E0D1;
+    --helena-muted: #C2B6A3;
+    --helena-brass: #B99A64;
+    --helena-line: #625D4C;
+    --helena-serif: Georgia, "Times New Roman", serif;
+    --helena-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --helena-radius: 4px;
+    --helena-grain-opacity: .18;
+    --helena-idle-time: 9s;
+    --helena-idle-distance: 2px;
+    --helena-idle-tilt: .8deg;
+
+    --color-primary: var(--helena-sage) !important;
+    --color-secondary: var(--helena-paper) !important;
+    --color-tertiary: var(--helena-brass) !important;
+    --color-smoky-black: var(--helena-ink) !important;
+    --color-black: var(--helena-walnut) !important;
+    --color-light-black: var(--helena-surface) !important;
+    --color-dark-gray: var(--helena-surface) !important;
+    --color-gray: var(--helena-line) !important;
+    --color-white: var(--helena-paper) !important;
+    --color-off-white: var(--helena-muted) !important;
+    --color-red: var(--helena-copper) !important;
+    --color-green: var(--helena-sage) !important;
+
+    --color-health: var(--helena-blood);
+    --color-sanity: #8D784B;
+    --color-effort: var(--helena-olive);
+    --color-infection: var(--helena-rust);
+
+    --helena-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    --helena-panel: linear-gradient(135deg, #39372C, #2C2922 72%, #30241F);
+    --helena-rule: linear-gradient(90deg, var(--helena-olive), var(--helena-brass), var(--helena-blood));
+}
+
+/* 02 — FUNDO E INTERFACE */
+:root {
+    color-scheme: dark;
+    background-color: var(--helena-ink) !important;
+    background-image:
+        radial-gradient(ellipse at 14% 12%, #77734A30, transparent 55%),
+        radial-gradient(ellipse at 95% 83%, #7E362B24, transparent 53%),
+        linear-gradient(125deg, #201E18, #1A1916 58%, #251C19) !important;
+    background-attachment: fixed !important;
+    color: var(--helena-paper);
+    scrollbar-color: #AAB58A88 #2B241E40 !important;
+}
+body {
+    background: transparent !important;
+    font-family: var(--helena-sans);
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--helena-grain);
+    opacity: var(--helena-grain-opacity);
+    pointer-events: none;
+    z-index: 0;
+}
+:root * { scrollbar-color: #AAB58A88 #2B241E40 !important; }
+::selection { background: var(--helena-sage); color: var(--helena-ink); }
+
+.header[data-v-bd6683af] {
+    background: linear-gradient(100deg, var(--helena-walnut), #35372A) !important;
+}
+.header-line[data-v-bd6683af] {
+    background: var(--helena-rule) !important;
+}
+:is(.skills-title, .sheet-subtitle) {
+    font-family: var(--helena-serif) !important;
+    color: var(--helena-paper) !important;
+    letter-spacing: .055em;
+    border-bottom: 1px solid var(--helena-line);
+    padding-bottom: 5px;
+}
+:is(.defense-value h3, .defense-text h3) {
+    font-family: var(--helena-serif) !important;
+    color: var(--helena-brass) !important;
+}
+.other-defense-label { color: var(--helena-muted) !important; }
+
+:is(input, textarea, select) {
+    color: var(--helena-paper) !important;
+    caret-color: var(--helena-sage);
+    border-color: var(--helena-line);
+}
+:is(input, textarea)::placeholder { color: var(--helena-muted); }
+:is(.p-dialog, .p-dialog-header, .p-dialog-content, .p-dialog-footer, .p-dropdown-panel) {
+    background-color: var(--helena-walnut) !important;
+    color: var(--helena-paper) !important;
+    border-color: var(--helena-line) !important;
+}
+
+/* 03 — ABAS, BOTÕES E CARTÕES
+   As regras são locais: sem inclinar containers nem mudar a geometria da ficha. */
+.sheet-tab .tab-nav-container { gap: 4px; }
+.sheet-tab .tab-nav-container > button.tab {
+    font-family: var(--helena-serif) !important;
+    color: var(--helena-muted) !important;
+    border-bottom: 2px solid transparent !important;
+    background: transparent !important;
+    border-radius: var(--helena-radius) var(--helena-radius) 0 0;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.sheet-tab .tab-nav-container > button.tab.active {
+    color: var(--helena-paper) !important;
+    background: linear-gradient(0deg, #69744D40, transparent) !important;
+    border-bottom-color: var(--helena-sage) !important;
+}
+.sheet-tab .tab-nav-container > button.tab:not(.active):hover {
+    color: var(--helena-paper) !important;
+    background: #69744D24 !important;
+}
+:is(.sheet-tab button.button-primary, .sheet-tab button.button-secondary, button.customize-button) {
+    border: 1px solid var(--helena-olive) !important;
+    background: linear-gradient(180deg, #48513A, #353D2C) !important;
+    color: var(--helena-paper) !important;
+    border-radius: var(--helena-radius) !important;
+    box-shadow: 0 2px 5px #100E0B35;
+    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.sheet-tab button.button-secondary {
+    background: var(--helena-walnut) !important;
+    border-color: var(--helena-line) !important;
+}
+:is(.sheet-tab button.button-primary, .sheet-tab button.button-secondary, button.customize-button):not(:disabled):hover {
+    border-color: var(--helena-brass) !important;
+    background: #57533B !important;
+    color: var(--helena-paper) !important;
+}
+.sheet-tab button:disabled { opacity: .55; }
+
+.sheet-card-list .card {
+    background: var(--helena-panel) !important;
+    border: 1px solid #B99A642B !important;
+    border-left: 3px solid var(--helena-olive) !important;
+    border-radius: var(--helena-radius) !important;
+    box-shadow: 0 3px 10px #100E0B38;
+    transition: border-color .2s ease;
+}
+.sheet-card-list .card:hover { border-left-color: var(--helena-rust) !important; }
+.sheet-card-list .card .title {
+    color: var(--helena-paper) !important;
+    font-family: var(--helena-serif) !important;
+    letter-spacing: .025em;
+}
+
+/* 04 — BARRAS: SANGUE / CONHECIMENTO / CONTROLE */
+.info-bar-wrapper > .info-bar-container:nth-child(1):not(.panacea-infc) {
+    --166941fd: var(--color-health) !important;
+}
+.info-bar-wrapper > .info-bar-container:nth-child(2):not(.panacea-infc) {
+    --166941fd: var(--color-sanity) !important;
+}
+.info-bar-wrapper > .info-bar-container:nth-child(3):not(.panacea-infc) {
+    --166941fd: var(--color-effort) !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--helena-line) !important;
+    border-radius: var(--helena-radius) !important;
+    background-color: var(--helena-ink) !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-fill {
+    background-color: var(--166941fd) !important;
+    background-image: linear-gradient(180deg, #FFFFFF14, transparent 45%, #00000022) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.info-bar-container .info-bar-label {
+    color: var(--helena-paper) !important;
+    font-family: var(--helena-serif) !important;
+    letter-spacing: .045em;
+}
+.info-bar-container:not(.panacea-infc) :is(.info-bar-input, .info-bar-components, .info-bar button) {
+    color: var(--helena-paper) !important;
+    text-shadow: 0 1px 3px #110D0B;
+}
+/* Preparado para a barra do PANACEA, caso habilitada futuramente. */
+.panacea-infc { --166941fd: var(--color-infection) !important; }
+.panacea-infc :is(.info-bar-label, .panacea-infc-value) { color: var(--helena-copper) !important; }
+.panacea-infc .panacea-biohazard-icon { color: var(--helena-line) !important; }
+.panacea-infc .panacea-biohazard-icon.active { color: var(--helena-rust) !important; }
+.panacea-infc .panacea-biohazard-icon.active.critical { color: var(--helena-copper) !important; }
+
+/* 05 — PERÍCIAS: CADERNO CLÍNICO */
+.skills-table { background: transparent !important; }
+.skills-table :is(tr, td, th) {
+    background: transparent !important;
+    border-color: #B99A6429 !important;
+    box-shadow: none !important;
+}
+.skills-table tbody tr { border-bottom: 1px solid #B99A6429 !important; }
+.skills-table thead th {
+    color: var(--helena-brass) !important;
+    font-family: var(--helena-serif) !important;
+    letter-spacing: .045em;
+}
+.skills-table tbody tr:hover td { background: #69744D18 !important; }
+.skills-table :is(.blue-text, .green-text) { color: var(--helena-sage) !important; }
+.skills-table .roll-button { color: var(--helena-sage) !important; }
+.skills-table .roll-button:hover { color: var(--helena-brass) !important; }
+:is(.roll-button, .change-button) img {
+    filter: brightness(0) saturate(100%) invert(81%) sepia(13%) saturate(589%) hue-rotate(25deg) brightness(90%) contrast(87%);
+}
+
+/* 06 — RETRATO E ATRIBUTOS
+   Mantém a imagem original dos atributos, sem depender de assets externos. */
+.profile-picture-container .button-naked > div:has(> img.profile-picture) {
+    outline: 1px solid var(--helena-brass);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #41483288, 0 5px 17px #100E0B66;
+}
+.attr-container .attr-image {
+    filter: sepia(.55) saturate(.65) !important;
+}
+.attr-container .attr {
+    color: var(--helena-paper) !important;
+    font-family: var(--helena-serif) !important;
+    text-shadow: 0 1px 3px #100D0A;
+}
+.attr-container:has(.change-button img[alt="editar"]):not(:has(input)) > .image-container {
+    transform-origin: center;
+    animation: helena-idle var(--helena-idle-time) ease-in-out infinite alternate;
+}
+@keyframes helena-idle {
+    from { transform: perspective(700px) translateY(calc(-1 * var(--helena-idle-distance))) rotateY(calc(-1 * var(--helena-idle-tilt))); }
+    to { transform: perspective(700px) translateY(var(--helena-idle-distance)) rotateY(var(--helena-idle-tilt)); }
+}
+
+/* 07 — ACESSIBILIDADE */
+:is(button, a, input, textarea, select):focus-visible {
+    outline: 2px solid var(--helena-sage);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .attr-container > .image-container { animation: none !important; }
+    .sheet-tab button, .sheet-card-list .card { transition: none !important; }
+}
+
+}
