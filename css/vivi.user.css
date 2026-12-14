@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.5.2
+@version      1.6.0
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -43,6 +43,10 @@
     --vivi-starfield-opacity: .72;
     --vivi-glitter-strength: 64%; /* 0% desativa o glitter fino */
     --vivi-nebula-speed: 19s;
+    --vivi-drift-speed: 34s;
+    --vivi-static-speed: 2.4s;
+    --vivi-energy-strength: 75%; /* 0% remove as faixas de energia */
+    --vivi-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .93 0 0 0 0 .84 0 0 0 0 1 .30 0 0 0 -.09'/%3E%3C/filter%3E%3Cpath fill='white' d='M0 0H144V144H0Z' filter='url(%23n)'/%3E%3C/svg%3E"); /* none desativa o chiado */
     --vivi-spectrum-speed: 12s;
     --vivi-bar-height: 36px;
     --vivi-bar-radius: 5px;
@@ -110,15 +114,26 @@ body::before {
         radial-gradient(circle at 29px 57px, color-mix(in srgb, #8CFFE9 var(--vivi-glitter-strength), transparent) .5px, transparent 1.4px) 17px 23px / 83px 109px,
         radial-gradient(circle at 19px 37px, color-mix(in srgb, #FFFFFF var(--vivi-glitter-strength), transparent) .85px, color-mix(in srgb, #DCACFF33 var(--vivi-glitter-strength), transparent) 1.5px, transparent 3px) 7px 11px / 149px 131px;
     opacity: var(--vivi-starfield-opacity);
-    animation: vivi-twinkle 11s ease-in-out infinite alternate;
+    animation: vivi-twinkle 11s ease-in-out infinite alternate,
+               vivi-glitter-drift var(--vivi-drift-speed) linear infinite alternate;
 }
+/* Nebulosa em movimento + interferência cromática e estática procedural.
+   A textura é um SVG embutido; não depende de GIF ou de servidor externo. */
 body::after {
-    background:
-        radial-gradient(ellipse at 25% 65%, #A400FF26, transparent 55%),
-        radial-gradient(ellipse at 75% 20%, #FF009B25, transparent 50%),
-        radial-gradient(ellipse at 90% 90%, #00FFC31C, transparent 50%);
-    background-size: 150% 150%;
-    animation: vivi-nebula var(--vivi-nebula-speed) ease-in-out infinite alternate;
+    --vivi-noise-pos: 0px 0px;
+    background-image:
+        var(--vivi-noise-image),
+        linear-gradient(119deg, transparent 27%, color-mix(in srgb, #D82EFF16 var(--vivi-energy-strength), transparent) 39%, color-mix(in srgb, #F2A7FF36 var(--vivi-energy-strength), transparent) 42%, transparent 45% 68%, color-mix(in srgb, #FF28AD24 var(--vivi-energy-strength), transparent) 72%, transparent 76%),
+        linear-gradient(155deg, transparent 30%, color-mix(in srgb, #18FFE826 var(--vivi-energy-strength), transparent) 48%, transparent 51% 82%, color-mix(in srgb, #426FFF28 var(--vivi-energy-strength), transparent) 88%, transparent 92%),
+        conic-gradient(from 30deg at 70% 60%, transparent 0deg 65deg, #6E00FF20 85deg, transparent 105deg 200deg, #00F5CF1A 225deg, transparent 250deg 360deg),
+        radial-gradient(ellipse at 25% 65%, #A400FF38, transparent 55%),
+        radial-gradient(ellipse at 75% 20%, #FF009B32, transparent 50%),
+        radial-gradient(ellipse at 90% 90%, #00FFC326, transparent 50%);
+    background-size: 144px 144px, 220% 180%, 180% 220%, 150% 150%, 170% 170%, 170% 170%, 160% 160%;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: var(--vivi-noise-pos), 0% 10%, 100% 0%, 0% 20%, 0% 10%, 100% 0%, 0% 100%;
+    animation: vivi-nebula var(--vivi-nebula-speed) ease-in-out infinite alternate,
+               vivi-static var(--vivi-static-speed) steps(1, end) infinite;
 }
 .header[data-v-bd6683af] {
     background: linear-gradient(110deg, #20132E, #342044 50%, #20283E) !important;
@@ -452,7 +467,21 @@ button.customize-button:not(:disabled):hover {
     68%, 100% { background-position: 0% 0, 0 0, 0 0; }
 }
 @keyframes vivi-spectrum { from { background-position: 0% 0; } to { background-position: 150% 0; } }
-@keyframes vivi-nebula { from { background-position: 0% 10%; opacity: .55; } to { background-position: 100% 85%; opacity: .95; } }
+@keyframes vivi-nebula {
+    from { background-position: var(--vivi-noise-pos), 0% 10%, 100% 0%, 0% 20%, 0% 10%, 100% 0%, 0% 100%; opacity: .72; }
+    to   { background-position: var(--vivi-noise-pos), 100% 90%, 0% 100%, 100% 85%, 100% 85%, 0% 80%, 100% 0%; opacity: .94; }
+}
+@keyframes vivi-glitter-drift {
+    from { background-position: 0 0, 0 0, 0 0, 0 0, 11px 5px, 3px 17px, 21px 9px, 17px 23px, 7px 11px; }
+    to   { background-position: 117px -193px, -173px -137px, 239px -227px, 74px -86px, -50px -101px, 97px -125px, 118px -149px, -66px -86px, 156px -120px; }
+}
+@keyframes vivi-static {
+    0%, 100% { --vivi-noise-pos: 0px 0px; }
+    19% { --vivi-noise-pos: 53px 31px; }
+    43% { --vivi-noise-pos: -21px 74px; }
+    68% { --vivi-noise-pos: 92px -17px; }
+    84% { --vivi-noise-pos: 11px 106px; }
+}
 @keyframes vivi-twinkle { from { opacity: calc(var(--vivi-starfield-opacity) * .65); } to { opacity: var(--vivi-starfield-opacity); } }
 @keyframes vivi-frame-glow { from { opacity: calc(var(--vivi-glow-opacity) * .58); } to { opacity: var(--vivi-glow-opacity); } }
 
@@ -561,12 +590,6 @@ button.customize-button:not(:disabled):hover {
 }
 .header-line[data-v-bd6683af] {
     box-shadow: 0 0 12px #C248FF99, 0 0 22px #FF36B855;
-}
-body::after {
-    background-image: radial-gradient(ellipse at 25% 65%, #A400FF38, transparent 55%),
-                      radial-gradient(ellipse at 75% 20%, #FF009B32, transparent 50%),
-                      radial-gradient(ellipse at 90% 90%, #00FFC326, transparent 50%),
-                      conic-gradient(from 30deg at 70% 60%, transparent 0deg 65deg, #6E00FF18 85deg, transparent 105deg 200deg, #00F5CF12 225deg, transparent 250deg 360deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
