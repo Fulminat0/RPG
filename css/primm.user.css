@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.1
+@version      1.0.2
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -11,55 +11,62 @@
 
 /* 01 — Pigmentos. Nenhuma dependencia de outros temas. */
 :root {
-    --primm-ink: #1b1213;
-    --primm-umber: #38201c;
-    --primm-earth: #68402d;
-    --primm-blood: #862b2c;
-    --primm-carmine: #b4493d;
-    --primm-copper: #ad7651;
-    --primm-canvas: #e8cbb2;
-    --primm-muted: #c9a58e;
-    --primm-line: #805047;
+    --primm-ink: #150b0c;
+    --primm-umber: #291416;
+    --primm-earth: #65382e;
+    --primm-blood: #8b1e28;
+    --primm-carmine: #bf3b42;
+    --primm-copper: #b17b65;
+    --primm-canvas: #f2dcd0;
+    --primm-muted: #d1aba0;
+    --primm-line: #784047;
     --primm-serif: Georgia, "Times New Roman", serif;
     --primm-motion: 12s;
     --primm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E");
     --primm-drips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 55' preserveAspectRatio='none'%3E%3Cpath fill='%23862b2c' fill-opacity='.65' d='M0 0H320V10Q304 12 298 23T287 13Q276 5 267 32T250 17Q238 8 229 21T210 12Q194 4 185 39T169 18Q153 5 143 24T126 13Q110 5 100 47T83 19Q67 6 55 30T39 14Q23 4 15 25T0 12Z'/%3E%3Cpath fill='%23c65a44' fill-opacity='.25' d='M0 0H320V5Q250 13 200 6T90 8T0 5Z'/%3E%3C/svg%3E");
-    --primm-panel: linear-gradient(122deg,#4b2923,#2c1918 68%,#36201d);
+    --primm-panel: linear-gradient(122deg,rgba(59,22,25,.89),rgba(24,12,14,.93) 68%,rgba(46,19,22,.88));
     --color-primary: var(--primm-carmine) !important;
     --color-secondary: var(--primm-canvas) !important;
     --color-tertiary: var(--primm-copper) !important;
     --color-smoky-black: var(--primm-ink) !important;
     --color-black: var(--primm-umber) !important;
-    --color-light-black: #442a24 !important;
-    --color-dark-gray: #442a24 !important;
+    --color-light-black: #391b1e !important;
+    --color-dark-gray: #391b1e !important;
     --color-gray: var(--primm-line) !important;
     --color-white: var(--primm-canvas) !important;
     --color-off-white: var(--primm-muted) !important;
-    --color-red: #e08170 !important;
-    --color-green: #c4b18a !important;
-    --color-health: #9d3034 !important;
-    --color-sanity: #8b7865 !important;
-    --color-effort: #98613e !important;
-    --color-infection: #b83a3e !important;
+    --color-red: #ef8c86 !important;
+    --color-green: #b5ac83 !important;
+    --color-health: #aa2937 !important;
+    --color-sanity: #796e55 !important;
+    --color-effort: #9e5941 !important;
+    --color-infection: #bc303d !important;
     color-scheme: dark;
     color: var(--primm-canvas);
     background-color: var(--primm-ink) !important;
-    background-image: var(--primm-grain),
-        radial-gradient(ellipse at 10% 4%, #79312967, transparent 49%),
-        radial-gradient(ellipse at 94% 70%, #68402d45, transparent 55%),
-        linear-gradient(137deg,#261819,#1b1213 57%,#35201a) !important;
+    --primm-background: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png");
+    --primm-background-shade: .40;
+    background-image: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
     background-attachment: fixed !important;
 }
-body { background: transparent !important; }
-:root * { scrollbar-color: #b4493d88 #38201c50 !important; }
+body, #app { background-color: transparent !important; }
+.sheet-tab { background-color: transparent !important; }
+.skills-table { text-shadow: 0 1px 3px #100609; }
+.skills-table tbody tr:nth-child(odd) td { background-color: #1e0c1080 !important; }
+.skills-table tbody tr:nth-child(even) td { background-color: #29131765 !important; }
+.skills-table thead th { background-color: #281216cc !important; }
+:root * { scrollbar-color: #bf3b4288 #29141650 !important; }
 ::selection { color: var(--primm-canvas); background: var(--primm-blood); }
 
 /* 02 — Cabecalho: pigmento escorrendo, sem sobrepor controles. */
 .header[data-v-bd6683af] {
-    background: var(--primm-grain), linear-gradient(110deg,#351c19,#552823 60%,#2a1718) !important;
+    background: var(--primm-grain), linear-gradient(110deg,#271013ed,#451a20d9 60%,#1c0e10ed) !important;
 }
 .header-line[data-v-bd6683af] {
-    background: linear-gradient(90deg,#48221e,#b4493d,#ad7651,#702725) !important;
+    background: linear-gradient(90deg,#421820,#bf3b42,#b17b65,#681c26) !important;
     position: relative;
     overflow: visible;
 }
@@ -72,7 +79,7 @@ body { background: transparent !important; }
     height: 26px;
     background: var(--primm-drips) repeat-x top left / 320px 26px;
     pointer-events: none;
-    opacity: .58;
+    opacity: .32;
 }
 :is(.skills-title,.sheet-subtitle) {
     font-family: var(--primm-serif) !important;
@@ -89,7 +96,7 @@ body { background: transparent !important; }
 .other-defense-label { color: var(--primm-muted) !important; }
 :is(input,textarea,select) {
     color: var(--primm-canvas) !important;
-    caret-color: #e08170;
+    caret-color: #ef8c86;
     border-color: var(--primm-line);
 }
 :is(input,textarea)::placeholder { color: var(--primm-muted); }
@@ -104,24 +111,24 @@ body { background: transparent !important; }
 .sheet-tab .tab-nav-container > button.tab {
     font-family: var(--primm-serif) !important;
     color: var(--primm-muted) !important;
-    background: transparent !important;
+    background: #241014a6 !important;
     border-bottom: 2px solid transparent !important;
     border-radius: 5px 2px 0 0;
     transition: background-color .25s, color .25s, border-color .25s;
 }
 .sheet-tab .tab-nav-container > button.tab.active {
     color: var(--primm-canvas) !important;
-    background: var(--primm-grain), linear-gradient(4deg,#862b2caa,transparent 90%) !important;
+    background: var(--primm-grain), linear-gradient(4deg,#8b1e28aa,transparent 90%) !important;
     border-bottom-color: var(--primm-carmine) !important;
 }
 .sheet-tab .tab-nav-container > button.tab:not(.active):hover {
     color: var(--primm-canvas) !important;
-    background: #862b2c40 !important;
+    background: #8b1e2840 !important;
 }
 :is(.sheet-tab button.button-primary,.sheet-tab button.button-secondary,button.customize-button) {
     color: var(--primm-canvas) !important;
-    background: var(--primm-grain), linear-gradient(115deg,#78302d,#50251e) !important;
-    border: 1px solid #a65a4a !important;
+    background: var(--primm-grain), linear-gradient(115deg,#71252a,#371419) !important;
+    border: 1px solid #98504d !important;
     border-radius: 5px 2px 6px 3px !important;
     box-shadow: 0 2px 6px #10080a55;
     transition: background-color .25s,border-color .25s,box-shadow .25s;
@@ -131,15 +138,15 @@ body { background: transparent !important; }
     border-color: var(--primm-line) !important;
 }
 :is(.sheet-tab button.button-primary,.sheet-tab button.button-secondary,button.customize-button):not(:disabled):hover {
-    background: var(--primm-grain), radial-gradient(ellipse at 25% 60%,#a74738,#6d2927 80%) !important;
-    border-color: #d38a70 !important;
-    box-shadow: 0 0 9px #b4493d40;
+    background: var(--primm-grain), radial-gradient(ellipse at 25% 60%,#9b363b,#5f1d26 80%) !important;
+    border-color: #df8f81 !important;
+    box-shadow: 0 0 9px #bf3b4240;
 }
 .sheet-tab button:disabled { opacity: .55; }
 .sheet-card-list .card {
     background: var(--primm-grain), var(--primm-panel) !important;
     border: 1px solid #9d665344 !important;
-    border-left: 3px solid #862b2c !important;
+    border-left: 3px solid #8b1e28 !important;
     border-radius: 3px 6px 3px 5px !important;
     box-shadow: 0 3px 10px #10080a55;
     transition: border-color .25s;
@@ -174,37 +181,37 @@ body { background: transparent !important; }
 }
 .info-bar-container:not(.panacea-infc) :is(.info-bar-input,.info-bar-components,.info-bar button) {
     color: var(--primm-canvas) !important;
-    text-shadow: 0 1px 3px #160b0a;
+    text-shadow: 0 1px 3px #160709;
 }
 .panacea-infc { --166941fd: var(--color-infection) !important; }
-.panacea-infc :is(.info-bar-label,.panacea-infc-value) { color: #e08170 !important; }
-.panacea-infc .panacea-biohazard-icon { color: #805047 !important; }
-.panacea-infc .panacea-biohazard-icon.active { color: #e08170 !important; }
+.panacea-infc :is(.info-bar-label,.panacea-infc-value) { color: #ef8c86 !important; }
+.panacea-infc .panacea-biohazard-icon { color: #784047 !important; }
+.panacea-infc .panacea-biohazard-icon.active { color: #ef8c86 !important; }
 .panacea-infc .panacea-biohazard-icon.active.critical {
     color: #ffd0b6 !important;
     animation: primm-pulse 5s ease-in-out infinite;
 }
 @keyframes primm-pulse {
-    0%,100% { filter: drop-shadow(0 0 1px #b4493d44); }
-    50% { filter: drop-shadow(0 0 4px #e0817099); }
+    0%,100% { filter: drop-shadow(0 0 1px #bf3b4244); }
+    50% { filter: drop-shadow(0 0 4px #ef8c8699); }
 }
 
 /* 05 — Pericias. Nada de animacao em linhas ou containers grandes. */
 .skills-table { background: transparent !important; }
 .skills-table :is(tr,td,th) {
     background: transparent !important;
-    border-color: #ad76512c !important;
+    border-color: #b17b652c !important;
     box-shadow: none !important;
 }
-.skills-table tbody tr { border-bottom: 1px solid #ad76512c !important; }
+.skills-table tbody tr { border-bottom: 1px solid #b17b652c !important; }
 .skills-table thead th {
-    color: #d3a582 !important;
+    color: #d5a595 !important;
     font-family: var(--primm-serif) !important;
     letter-spacing: .04em;
 }
-.skills-table tbody tr:hover td { background: #862b2c25 !important; }
-.skills-table :is(.blue-text,.green-text) { color: #d3a582 !important; }
-.skills-table .roll-button { color: #e08170 !important; }
+.skills-table tbody tr:hover td { background: #8b1e2825 !important; }
+.skills-table :is(.blue-text,.green-text) { color: #d5a595 !important; }
+.skills-table .roll-button { color: #ef8c86 !important; }
 .skills-table .roll-button:hover { color: var(--primm-canvas) !important; }
 :is(.roll-button,.change-button) img {
     filter: brightness(0) saturate(100%) invert(76%) sepia(25%) saturate(1268%) hue-rotate(310deg) brightness(99%) contrast(83%);
@@ -212,9 +219,9 @@ body { background: transparent !important; }
 
 /* 06 — Moldura de pintura e atributos nativos sem desalinhamento. */
 .profile-picture-container .button-naked > div:has(> img.profile-picture) {
-    outline: 1px solid #b3815d;
+    outline: 1px solid #b57b69;
     outline-offset: 3px;
-    box-shadow: 0 0 0 5px #4c2920,0 0 0 7px #80504766,0 5px 17px #10080a77;
+    box-shadow: 0 0 0 5px #4b2125,0 0 0 7px #78404766,0 5px 17px #10080a77;
 }
 .attr-container .attr-image {
     filter: sepia(.85) saturate(1.65) hue-rotate(325deg) drop-shadow(0 2px 4px #46161c88) !important;
@@ -222,7 +229,7 @@ body { background: transparent !important; }
 .attr-container .attr {
     color: var(--primm-canvas) !important;
     font-family: var(--primm-serif) !important;
-    text-shadow: 0 1px 3px #10080a,0 0 6px #862b2c88;
+    text-shadow: 0 1px 3px #10080a,0 0 6px #8b1e2888;
 }
 .attr-container:has(.change-button img[alt="editar"]):not(:has(input)) > .image-container {
     transform-origin: center;
@@ -236,7 +243,7 @@ body { background: transparent !important; }
 
 /* 07 — Acessibilidade e modo de edicao. */
 :is(button,a,input,textarea,select):focus-visible {
-    outline: 2px solid #e08170;
+    outline: 2px solid #ef8c86;
     outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
