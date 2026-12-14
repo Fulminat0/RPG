@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.4
+// @version      3.5
 // @match        https://crisordemparanormal.com/*
 // @grant        none
 // @run-at       document-idle
@@ -30,7 +30,7 @@
     }
     // Estado compartilhado: CSS e fundo procedural recebem o mesmo valor.
     function publishInfection(id, value, max) {
-        const stage = clamp(value, max);
+        const stage = infectionEnabled(id) ? clamp(value, max) : 0;
         setVar('--infc-max', max);
         setVar('--infc', stage);
         const changed = root.dataset.panaceaInfc !== String(stage) ||
@@ -94,6 +94,20 @@
         const track = bar.querySelector('.panacea-biohazard-track');
         const output = bar.querySelector('.panacea-infc-value');
         const controls = [...bar.querySelectorAll('[data-step]')];
+        let infectionToggle = null;
+        if (id === antonioId) {
+            infectionToggle = document.createElement('button');
+            infectionToggle.type = 'button';
+            infectionToggle.className = 'panacea-infc-toggle';
+            infectionToggle.setAttribute('aria-label', 'Ativar ou desativar a infecção');
+            infectionToggle.addEventListener('click', event => {
+                event.stopPropagation();
+                antonioInfectionOn = !antonioInfectionOn;
+                try { localStorage.setItem(antonioInfectionKey, antonioInfectionOn ? 'on' : 'off'); } catch (_) {}
+                update(getState(id, max));
+            });
+            bar.querySelector('.panacea-infc-heading').prepend(infectionToggle);
+        }
         const icons = Array.from({ length: max }, (_, i) => {
             const n = i + 1;
             const button = document.createElement('button');
@@ -107,6 +121,7 @@
             button.textContent = '\u2623\uFE0E';
             button.addEventListener('click', event => {
                 event.stopPropagation();
+                if (!infectionEnabled(id)) return;
                 const current = getState(id, max);
                 update(current === n ? n - 1 : n);
             });
@@ -117,19 +132,28 @@
             const infc = clamp(value, max);
             states.set(id, infc);
             bar.dataset.stage = String(infc);
+            const enabled = infectionEnabled(id);
             output.textContent = `${infc} / ${max}`;
+            if (infectionToggle) {
+                bar.dataset.infectionEnabled = enabled ? 'on' : 'off';
+                infectionToggle.textContent = enabled ? 'ON' : 'OFF';
+                infectionToggle.title = enabled ? 'Desativar infecção (preserva o estágio)' : 'Reativar infecção (restaura o estágio)';
+                infectionToggle.setAttribute('aria-pressed', String(enabled));
+            }
             icons.forEach((icon, i) => {
+                icon.disabled = !enabled;
                 icon.classList.toggle('active', i < infc);
                 icon.setAttribute('aria-pressed', String(i < infc));
             });
             controls.forEach(button => {
-                button.disabled = Number(button.dataset.step) < 0 ? infc === 0 : infc === max;
+                button.disabled = !enabled || (Number(button.dataset.step) < 0 ? infc === 0 : infc === max);
             });
             if (getContext()?.id === id) publishInfection(id, infc, max);
             try { localStorage.setItem(`panacea-infc-${id}`, String(infc)); } catch (_) {}
         }
         controls.forEach(button => button.addEventListener('click', event => {
             event.stopPropagation();
+            if (!infectionEnabled(id)) return;
             update(getState(id, max) + Number(button.dataset.step));
         }));
         source.after(bar);
@@ -153,6 +177,55 @@
 
     // 04 — Máscara do Antônio: estado independente e persistente.
     const antonioId = '4yvJUFYfwpDRdnB1mw8k';
+    // A infecção do Antônio pode ser suspensa sem apagar seu estágio.
+    const antonioInfectionKey = `panacea-infc-enabled-${antonioId}`;
+    let antonioInfectionOn = true;
+    try { antonioInfectionOn = localStorage.getItem(antonioInfectionKey) !== 'off'; } catch (_) {}
+    function infectionEnabled(id) {
+        return id !== antonioId || antonioInfectionOn;
+    }
+
+    // Estilo do controle isolado: funciona mesmo sem atualizar o Stylus.
+    const infectionStyle = document.createElement('style');
+    infectionStyle.id = 'panacea-infc-toggle-style';
+    infectionStyle.textContent = `
+        .panacea-infc[data-agent="${antonioId}"] .panacea-infc-toggle {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            translate: 0 -50%;
+            appearance: none;
+            padding: 2px 5px;
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--antonio-blue, var(--color-primary, #83B7F0));
+            font-family: inherit;
+            font-size: .65rem;
+            font-weight: 700;
+            line-height: 1.1;
+            cursor: pointer;
+        }
+        .panacea-infc[data-agent="${antonioId}"] .panacea-infc-toggle:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-infc-toggle {
+            opacity: .65;
+            color: var(--color-off-white, #939F8B);
+        }
+        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-biohazard-track,
+        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-infc-value {
+            opacity: .4;
+        }
+        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-biohazard-icon {
+            animation: none !important;
+            cursor: default;
+            pointer-events: none;
+        }
+    `;
+    document.head.append(infectionStyle);
+
     const maskKey = `panacea-mask-${antonioId}`;
     let maskOn = false;
     try { maskOn = localStorage.getItem(maskKey) === 'on'; } catch (_) {}
