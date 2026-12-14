@@ -76,7 +76,7 @@
     --parasita-velocidade: 1;
     --parasita-alcance: 1.5;
     --parasita-noise: .35;
-    --parasita-blur: 1.2px;
+    --parasita-blur: 0px;
 
     
     --ciclone-imagem: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributoAntonioCiclone.png");
