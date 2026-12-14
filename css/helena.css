@@ -25,6 +25,7 @@
     --helena-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
     --helena-radius: 4px;
     --helena-grain-opacity: .18;
+    --helena-attributes-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/Atributos%20Helena.png");
     --helena-idle-time: 9s;
     --helena-idle-distance: 2px;
     --helena-idle-tilt: .8deg;
@@ -226,14 +227,17 @@ body::before {
 }
 
 /* 06 — RETRATO E ATRIBUTOS
-   Mantém a imagem original dos atributos, sem depender de assets externos. */
+   Imagem personalizada dos atributos da Helena; valores continuam nativos. */
 .profile-picture-container .button-naked > div:has(> img.profile-picture) {
     outline: 1px solid var(--helena-brass);
     outline-offset: 3px;
     box-shadow: 0 0 0 5px #41483288, 0 5px 17px #100E0B66;
 }
 .attr-container .attr-image {
-    filter: sepia(.55) saturate(.65) !important;
+    content: var(--helena-attributes-image);
+    object-fit: fill;
+    filter: none !important;
+    animation: none !important;
 }
 .attr-container .attr {
     color: var(--helena-paper) !important;
