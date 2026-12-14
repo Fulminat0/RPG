@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.7
+// @version      3.8
 // @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @downloadURL  https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @match        https://crisordemparanormal.com/*
@@ -14,14 +14,16 @@
 (() => {
     'use strict';
 
-    // 01 — Cadastro de personagens. Cada um tem seu próprio progresso salvo.
+    // 01 — CONFIGURAÇÃO DO MESTRE
+    // infection: false = infecção oculta; true = infecção disponível na ficha.
+    // Altere aqui quando um personagem for infectado. O estágio salvo é preservado.
     const characters = {
-        '3cVHsE68mKuu0q8utzJN': { name: 'Feliciano', max: 7, critical: 6 },
-        '4yvJUFYfwpDRdnB1mw8k': { name: 'Antônio', max: 5, critical: 4 }
+        '3cVHsE68mKuu0q8utzJN': { name: 'Feliciano', infection: true,  max: 7, critical: 6 },
+        '4yvJUFYfwpDRdnB1mw8k': { name: 'Antônio',   infection: false, max: 5, critical: 4 }
     };
     const sanityCurve = 1.2;
     const root = document.documentElement;
-    root.dataset.panaceaVersion = '3.7';
+    root.dataset.panaceaVersion = '3.8';
     const states = new Map();
     const clamp = (value, max) => Math.max(0, Math.min(max, Math.trunc(Number(value) || 0)));
 
@@ -161,101 +163,27 @@
 
     // 04 — Máscara do Antônio: estado independente e persistente.
     const antonioId = '4yvJUFYfwpDRdnB1mw8k';
-    // A infecção do Antônio pode ser suspensa sem apagar seu estágio.
-    const antonioInfectionKey = `panacea-infc-enabled-${antonioId}`;
-    let antonioInfectionOn = true;
-    try { antonioInfectionOn = localStorage.getItem(antonioInfectionKey) !== 'off'; } catch (_) {}
+    // Sem botão de ativação na ficha: a configuração do mestre é a única fonte.
     function infectionEnabled(id) {
-        return id !== antonioId || antonioInfectionOn;
+        return characters[id]?.infection === true;
     }
 
-    // Controle fora da barra: permanece acessível mesmo quando a seção é removida.
+    // Proteção de layout caso a ficha seja reconstruída pelo Vue.
     const infectionStyle = document.createElement('style');
     infectionStyle.id = 'panacea-infc-toggle-style';
     infectionStyle.textContent = `
-        .panacea-infc-switch {
-            display: inline-flex;
-            align-items: center;
-            margin-left: 8px;
-        }
-        .panacea-infc-switch .panacea-infc-toggle {
-            min-width: 30px;
-            min-height: 30px;
-            padding: 4px 8px;
-            justify-content: center;
-            font-size: 1rem;
-            line-height: 1;
-            cursor: pointer;
-        }
-        .panacea-infc-switch .panacea-infc-toggle[data-state="off"] {
-            opacity: .55;
-        }
-        .panacea-infc-switch .panacea-infc-toggle:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
-        }
         :root[data-panacea-agent="${antonioId}"][data-antonio-infection="off"] .panacea-infc,
         :root[data-panacea-agent="${antonioId}"][data-antonio-infection="off"] #panacea-procedural {
             display: none !important;
         }
-        .panacea-infc-switch .panacea-infc-toggle {
-            display: inline-flex !important;
-            align-items: center;
-            gap: 5px;
-            white-space: nowrap;
-            opacity: 1;
-            font-size: .75rem;
-        }
-        .panacea-infc-switch .panacea-infc-toggle[data-state="off"] {
-            opacity: .75;
-        }
     `;
     document.head.append(infectionStyle);
 
-    function syncInfectionControl(context, id) {
-        const active = id === antonioId;
-        const state = active && !antonioInfectionOn ? 'off' : 'on';
+    function syncInfectionConfig(id) {
+        const state = id === antonioId && !infectionEnabled(id) ? 'off' : 'on';
         if (root.dataset.antonioInfection !== state) root.dataset.antonioInfection = state;
-        document.querySelectorAll('.panacea-infc-switch').forEach(toggle => {
-            if (!active || (context && !context.sheet.contains(toggle))) toggle.remove();
-        });
-        if (!active || !context) return;
-        const anchor = context.sheet.querySelector('.panacea-mask-toggle') ||
-            context.sheet.querySelector('button.customize-button');
-        const fallback = context.sheet.querySelector('.info-bar-wrapper') || context.sheet;
-        let toggle = context.sheet.querySelector('.panacea-infc-switch');
-        if (toggle && (anchor ? toggle.previousElementSibling !== anchor : toggle.parentElement !== fallback)) {
-            toggle.remove();
-            toggle = null;
-        }
-        if (!toggle) {
-            toggle = document.createElement('span');
-            toggle.className = 'panacea-infc-switch';
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'panacea-mask-button panacea-infc-toggle';
-            button.textContent = 'INFECÇÃO';
-            button.addEventListener('click', event => {
-                event.preventDefault();
-                event.stopPropagation();
-                antonioInfectionOn = !antonioInfectionOn;
-                try { localStorage.setItem(antonioInfectionKey, antonioInfectionOn ? 'on' : 'off'); } catch (_) {}
-                sync();
-            });
-            toggle.append(button);
-            if (anchor) anchor.after(toggle);
-            else fallback.prepend(toggle);
-        }
-        const button = toggle.querySelector('.panacea-infc-toggle');
-        const label = antonioInfectionOn ? 'Desativar infecção' : 'Ativar infecção';
-        const caption = antonioInfectionOn ? 'INFECÇÃO ON' : 'INFECÇÃO OFF';
-        if (button.textContent !== caption) button.textContent = caption;
-        if (button.dataset.state !== state) button.dataset.state = state;
-        if (button.title !== label) button.title = label;
-        if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
-        if (button.getAttribute('aria-pressed') !== String(antonioInfectionOn)) {
-            button.setAttribute('aria-pressed', String(antonioInfectionOn));
-        }
+        // Limpa controles de versões anteriores, caso ainda existam no DOM.
+        document.querySelectorAll('.panacea-infc-switch, .panacea-infc-toggle').forEach(el => el.remove());
     }
 
     const maskKey = `panacea-mask-${antonioId}`;
@@ -323,7 +251,7 @@
             if (bar.dataset.agent !== id || !infectionEnabled(id) || (context && !context.sheet.contains(bar))) bar.remove();
         });
         syncMask(context, id);
-        syncInfectionControl(context, id);
+        syncInfectionConfig(id);
         publishInfection(id, config ? getState(id, config.max) : 0, config?.max || 7);
         if (context) {
             mount(context);
