@@ -1,71 +1,73 @@
-/* VIVI — ATRIBUTOS | Jogos do Anfitrião
-   Stylus: aplicar somente à URL da ficha da Vivi. */
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/3vAVwoSo5UP77t4PaiGj") {
+    /* VIVI — ATRIBUTOS | Jogos do Anfitrião
+       Stylus: aplicar somente à URL da ficha da Vivi. */
 
-:root {
-    --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
-    --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
+    :root {
+        --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
+        --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
 
-    --vivi-star-size: 100%;
-    --vivi-star-opacity: 1;
-    --vivi-star-speed: 30s;
-    --vivi-star-x: 0px;
-    --vivi-star-y: 0px;
-    --vivi-wheel-filter: invert(1);
+        --vivi-star-size: 100%;
+        --vivi-star-opacity: 1;
+        --vivi-star-speed: 30s;
+        --vivi-star-x: 0px;
+        --vivi-star-y: 0px;
+        --vivi-wheel-filter: invert(1);
 
-    --vivi-agi: -1px -5px;
-    --vivi-for: -4px 0px;
-    --vivi-int: 0px 0px;
-    --vivi-pre: -4px 5px;
-    --vivi-vig: 1px 5px;
-}
+        --vivi-agi: -1px -5px;
+        --vivi-for: -4px 0px;
+        --vivi-int: 0px 0px;
+        --vivi-pre: -4px 5px;
+        --vivi-vig: 1px 5px;
+    }
 
-/* Estrela atrás da roda, sem interceptar os cliques. */
-.attr-container > .image-container {
-    position: relative !important;
-    isolation: isolate;
-}
+    /* Estrela atrás da roda, sem interceptar os cliques. */
+    .attr-container > .image-container {
+        position: relative !important;
+        isolation: isolate;
+    }
 
-.attr-container > .image-container::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--vivi-star-image) center / var(--vivi-star-size) no-repeat;
-    opacity: var(--vivi-star-opacity);
-    translate: var(--vivi-star-x) var(--vivi-star-y);
-    transform-origin: center;
-    z-index: -1;
-    pointer-events: none;
-    animation: vivi-star-spin var(--vivi-star-speed) linear infinite;
-}
-
-/* Mesma roda de atributos do Antônio. */
-.attr-container .attr-image {
-    content: var(--vivi-wheel-image);
-    object-fit: fill;
-    filter: var(--vivi-wheel-filter) !important;
-    animation: none !important;
-}
-
-/* Alinhamento dos valores originais do CRIS. */
-.attr-container .attr.dex { translate: var(--vivi-agi) !important; }
-.attr-container .attr.str { translate: var(--vivi-for) !important; }
-.attr-container .attr.int { translate: var(--vivi-int) !important; }
-.attr-container .attr.pre { translate: var(--vivi-pre) !important; }
-.attr-container .attr.con { translate: var(--vivi-vig) !important; }
-
-/* Pausa durante a edição. */
-.attr-container:not(:has(.change-button img[alt="editar"])) > .image-container::before,
-.attr-container:has(input) > .image-container::before {
-    animation-play-state: paused;
-}
-
-@keyframes vivi-star-spin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
     .attr-container > .image-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--vivi-star-image) center / var(--vivi-star-size) no-repeat;
+        opacity: var(--vivi-star-opacity);
+        translate: var(--vivi-star-x) var(--vivi-star-y);
+        transform-origin: center;
+        z-index: -1;
+        pointer-events: none;
+        animation: vivi-star-spin var(--vivi-star-speed) linear infinite;
+    }
+
+    /* Mesma roda de atributos do Antônio. */
+    .attr-container .attr-image {
+        content: var(--vivi-wheel-image);
+        object-fit: fill;
+        filter: var(--vivi-wheel-filter) !important;
         animation: none !important;
+    }
+
+    /* Alinhamento dos valores originais do CRIS. */
+    .attr-container .attr.dex { translate: var(--vivi-agi) !important; }
+    .attr-container .attr.str { translate: var(--vivi-for) !important; }
+    .attr-container .attr.int { translate: var(--vivi-int) !important; }
+    .attr-container .attr.pre { translate: var(--vivi-pre) !important; }
+    .attr-container .attr.con { translate: var(--vivi-vig) !important; }
+
+    /* Pausa durante a edição. */
+    .attr-container:not(:has(.change-button img[alt="editar"])) > .image-container::before,
+    .attr-container:has(input) > .image-container::before {
+        animation-play-state: paused;
+    }
+
+    @keyframes vivi-star-spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .attr-container > .image-container::before {
+            animation: none !important;
+        }
     }
 }
