@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Feliciano
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.0
+@version      1.0.1
 @description  Tema de personagem para C.R.I.S.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/feliciano.user.css
@@ -59,8 +59,12 @@
     --pulse-duration: calc(var(--pulse-slow) - (var(--pulse-slow) - var(--pulse-fast)) * clamp(0, var(--infc, 0), var(--infc-max)) / var(--infc-max));
 
     /* Ícones da infecção */
-    --infc-icon-size: 23px;
-    --infc-control-size: 14px;
+    --infc-icon-size: 34px;
+    --infc-control-size: 12px;
+    --infc-panel-width: 84%;
+    --infc-panel-height: 36px;
+    --infc-icon-gap: 2px;
+    --infc-align-x: 8px;
     --infc-icon-pulse: 3.5s;
 
     /* Sanidade — valores atualizados pelo userscript */
@@ -290,7 +294,7 @@ html {
 
 .panacea-infc-value {
     position: absolute;
-    right: 5px;
+    right: 5%;
     color: var(--color-off-white);
     font: 700 .75rem/1 sans-serif;
     font-variant-numeric: tabular-nums;
@@ -301,9 +305,12 @@ html {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 3px;
-    min-height: var(--tube-height);
-    padding: 3px 4px;
+    align-self: center;
+    width: var(--infc-panel-width);
+    min-height: var(--infc-panel-height);
+    padding: 0 4px;
+    gap: 2px;
+    translate: var(--infc-align-x) 0;
     box-sizing: border-box;
     background: var(--color-black);
     border: 1px solid color-mix(in srgb, var(--color-infection) 24%, var(--color-light-black));
@@ -333,7 +340,7 @@ html {
 
 .panacea-infc-controls button {
     width: var(--infc-control-size);
-    min-height: 26px;
+    min-height: 24px;
     color: var(--color-secondary) !important;
     font: 800 1.1rem/1 sans-serif;
     border-radius: 2px;
@@ -353,25 +360,24 @@ html {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     align-items: center;
-    gap: 1px;
+    gap: var(--infc-icon-gap);
     min-width: 0;
-    container-type: inline-size;
 }
 
 .panacea-biohazard-track .panacea-biohazard-icon {
     width: 100%;
-    min-height: 26px;
+    min-height: var(--infc-icon-size);
     font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
-    font-size: var(--infc-icon-size);
-    font-size: min(var(--infc-icon-size), 13cqi);
+    font-size: var(--infc-icon-size) !important;
     font-weight: 400;
+    line-height: 1;
     color: color-mix(in srgb, var(--color-infection) 24%, var(--color-light-black)) !important;
     transition: color .2s ease, transform .2s ease;
 }
 
 .panacea-biohazard-track .panacea-biohazard-icon.active {
     color: var(--color-infection) !important;
-    animation: panacea-biohazard-idle var(--infc-icon-pulse) ease-in-out infinite;
+    animation: panacea-biohazard-idle var(--infc-icon-pulse, 3.5s) ease-in-out infinite;
     animation-delay: calc((var(--bio-index, 1) - 1) * -0.18s);
 }
 
