@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.5
+// @version      3.6
 // @match        https://crisordemparanormal.com/*
 // @grant        none
 // @run-at       document-idle
@@ -66,6 +66,7 @@
 
     // 02 — Barra independente; preserva os seletores usados no CSS do Feliciano.
     function mount({ id, config, sheet }) {
+        if (!infectionEnabled(id)) return;
         const wrapper = sheet.querySelector('.info-bar-wrapper');
         if (!wrapper || wrapper.querySelector('.panacea-infc')) return;
         const source = findBar(wrapper, 'ESFORÇO');
@@ -94,20 +95,6 @@
         const track = bar.querySelector('.panacea-biohazard-track');
         const output = bar.querySelector('.panacea-infc-value');
         const controls = [...bar.querySelectorAll('[data-step]')];
-        let infectionToggle = null;
-        if (id === antonioId) {
-            infectionToggle = document.createElement('button');
-            infectionToggle.type = 'button';
-            infectionToggle.className = 'panacea-infc-toggle';
-            infectionToggle.setAttribute('aria-label', 'Ativar ou desativar a infecção');
-            infectionToggle.addEventListener('click', event => {
-                event.stopPropagation();
-                antonioInfectionOn = !antonioInfectionOn;
-                try { localStorage.setItem(antonioInfectionKey, antonioInfectionOn ? 'on' : 'off'); } catch (_) {}
-                update(getState(id, max));
-            });
-            bar.querySelector('.panacea-infc-heading').prepend(infectionToggle);
-        }
         const icons = Array.from({ length: max }, (_, i) => {
             const n = i + 1;
             const button = document.createElement('button');
@@ -134,12 +121,6 @@
             bar.dataset.stage = String(infc);
             const enabled = infectionEnabled(id);
             output.textContent = `${infc} / ${max}`;
-            if (infectionToggle) {
-                bar.dataset.infectionEnabled = enabled ? 'on' : 'off';
-                infectionToggle.textContent = enabled ? 'ON' : 'OFF';
-                infectionToggle.title = enabled ? 'Desativar infecção (preserva o estágio)' : 'Reativar infecção (restaura o estágio)';
-                infectionToggle.setAttribute('aria-pressed', String(enabled));
-            }
             icons.forEach((icon, i) => {
                 icon.disabled = !enabled;
                 icon.classList.toggle('active', i < infc);
@@ -185,46 +166,77 @@
         return id !== antonioId || antonioInfectionOn;
     }
 
-    // Estilo do controle isolado: funciona mesmo sem atualizar o Stylus.
+    // Controle fora da barra: permanece acessível mesmo quando a seção é removida.
     const infectionStyle = document.createElement('style');
     infectionStyle.id = 'panacea-infc-toggle-style';
     infectionStyle.textContent = `
-        .panacea-infc[data-agent="${antonioId}"] .panacea-infc-toggle {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            translate: 0 -50%;
-            appearance: none;
-            padding: 2px 5px;
-            border: 1px solid currentColor;
-            border-radius: 4px;
-            background: transparent;
-            color: var(--antonio-blue, var(--color-primary, #83B7F0));
-            font-family: inherit;
-            font-size: .65rem;
-            font-weight: 700;
-            line-height: 1.1;
+        .panacea-infc-switch {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 8px;
+        }
+        .panacea-infc-switch .panacea-infc-toggle {
+            min-width: 30px;
+            min-height: 30px;
+            padding: 4px 8px;
+            justify-content: center;
+            font-size: 1rem;
+            line-height: 1;
             cursor: pointer;
         }
-        .panacea-infc[data-agent="${antonioId}"] .panacea-infc-toggle:focus-visible {
+        .panacea-infc-switch .panacea-infc-toggle[data-state="off"] {
+            opacity: .55;
+        }
+        .panacea-infc-switch .panacea-infc-toggle:focus-visible {
             outline: 2px solid currentColor;
             outline-offset: 2px;
         }
-        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-infc-toggle {
-            opacity: .65;
-            color: var(--color-off-white, #939F8B);
-        }
-        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-biohazard-track,
-        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-infc-value {
-            opacity: .4;
-        }
-        .panacea-infc[data-agent="${antonioId}"][data-infection-enabled="off"] .panacea-biohazard-icon {
-            animation: none !important;
-            cursor: default;
-            pointer-events: none;
+        :root[data-antonio-infection="off"] #panacea-procedural {
+            display: none !important;
         }
     `;
     document.head.append(infectionStyle);
+
+    function syncInfectionControl(context, id) {
+        const active = id === antonioId;
+        const state = active && !antonioInfectionOn ? 'off' : 'on';
+        if (root.dataset.antonioInfection !== state) root.dataset.antonioInfection = state;
+        document.querySelectorAll('.panacea-infc-switch').forEach(toggle => {
+            if (!active || (context && !context.sheet.contains(toggle))) toggle.remove();
+        });
+        if (!active || !context) return;
+        const anchor = context.sheet.querySelector('.panacea-mask-toggle');
+        if (!anchor) return;
+        let toggle = context.sheet.querySelector('.panacea-infc-switch');
+        if (toggle && toggle.previousElementSibling !== anchor) {
+            toggle.remove();
+            toggle = null;
+        }
+        if (!toggle) {
+            toggle = document.createElement('span');
+            toggle.className = 'panacea-infc-switch';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'panacea-mask-button panacea-infc-toggle';
+            button.textContent = '\u2623\uFE0E';
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                antonioInfectionOn = !antonioInfectionOn;
+                try { localStorage.setItem(antonioInfectionKey, antonioInfectionOn ? 'on' : 'off'); } catch (_) {}
+                sync();
+            });
+            toggle.append(button);
+            anchor.after(toggle);
+        }
+        const button = toggle.querySelector('.panacea-infc-toggle');
+        const label = antonioInfectionOn ? 'Desativar infecção' : 'Ativar infecção';
+        if (button.dataset.state !== state) button.dataset.state = state;
+        if (button.title !== label) button.title = label;
+        if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+        if (button.getAttribute('aria-pressed') !== String(antonioInfectionOn)) {
+            button.setAttribute('aria-pressed', String(antonioInfectionOn));
+        }
+    }
 
     const maskKey = `panacea-mask-${antonioId}`;
     let maskOn = false;
@@ -288,10 +300,11 @@
         if (changedAgent) root.dataset.panaceaAgent = id;
         const context = getContext();
         document.querySelectorAll('.panacea-infc[data-agent]').forEach(bar => {
-            if (bar.dataset.agent !== id || (context && !context.sheet.contains(bar))) bar.remove();
+            if (bar.dataset.agent !== id || !infectionEnabled(id) || (context && !context.sheet.contains(bar))) bar.remove();
         });
-        publishInfection(id, config ? getState(id, config.max) : 0, config?.max || 7);
         syncMask(context, id);
+        syncInfectionControl(context, id);
+        publishInfection(id, config ? getState(id, config.max) : 0, config?.max || 7);
         if (context) {
             mount(context);
             updateSanity(context);
@@ -465,7 +478,8 @@
     };
     function read() {
         const id=location.pathname.match(/^\/agente\/([^/]+)/)?.[1];
-        active=SHEETS.includes(id) && !!document.getElementById(id);
+        active=SHEETS.includes(id) && !!document.getElementById(id) &&
+            !(id === SHEETS[1] && document.documentElement.dataset.antonioInfection === 'off');
         const css=getComputedStyle(canvas);
         const isAntonio=id===SHEETS[1];
         const selected=css.getPropertyValue('--parasita-modo').trim().toLowerCase();
