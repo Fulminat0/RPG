@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.6
+// @version      3.7
+// @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
+// @downloadURL  https://raw.githubusercontent.com/Fulminat0/RPG/main/js/panacea.user.js
 // @match        https://crisordemparanormal.com/*
 // @grant        none
 // @run-at       document-idle
@@ -19,6 +21,7 @@
     };
     const sanityCurve = 1.2;
     const root = document.documentElement;
+    root.dataset.panaceaVersion = '3.7';
     const states = new Map();
     const clamp = (value, max) => Math.max(0, Math.min(max, Math.trunc(Number(value) || 0)));
 
@@ -191,8 +194,20 @@
             outline: 2px solid currentColor;
             outline-offset: 2px;
         }
-        :root[data-antonio-infection="off"] #panacea-procedural {
+        :root[data-panacea-agent="${antonioId}"][data-antonio-infection="off"] .panacea-infc,
+        :root[data-panacea-agent="${antonioId}"][data-antonio-infection="off"] #panacea-procedural {
             display: none !important;
+        }
+        .panacea-infc-switch .panacea-infc-toggle {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            opacity: 1;
+            font-size: .75rem;
+        }
+        .panacea-infc-switch .panacea-infc-toggle[data-state="off"] {
+            opacity: .75;
         }
     `;
     document.head.append(infectionStyle);
@@ -205,10 +220,11 @@
             if (!active || (context && !context.sheet.contains(toggle))) toggle.remove();
         });
         if (!active || !context) return;
-        const anchor = context.sheet.querySelector('.panacea-mask-toggle');
-        if (!anchor) return;
+        const anchor = context.sheet.querySelector('.panacea-mask-toggle') ||
+            context.sheet.querySelector('button.customize-button');
+        const fallback = context.sheet.querySelector('.info-bar-wrapper') || context.sheet;
         let toggle = context.sheet.querySelector('.panacea-infc-switch');
-        if (toggle && toggle.previousElementSibling !== anchor) {
+        if (toggle && (anchor ? toggle.previousElementSibling !== anchor : toggle.parentElement !== fallback)) {
             toggle.remove();
             toggle = null;
         }
@@ -218,18 +234,22 @@
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'panacea-mask-button panacea-infc-toggle';
-            button.textContent = '\u2623\uFE0E';
+            button.textContent = 'INFECÇÃO';
             button.addEventListener('click', event => {
+                event.preventDefault();
                 event.stopPropagation();
                 antonioInfectionOn = !antonioInfectionOn;
                 try { localStorage.setItem(antonioInfectionKey, antonioInfectionOn ? 'on' : 'off'); } catch (_) {}
                 sync();
             });
             toggle.append(button);
-            anchor.after(toggle);
+            if (anchor) anchor.after(toggle);
+            else fallback.prepend(toggle);
         }
         const button = toggle.querySelector('.panacea-infc-toggle');
         const label = antonioInfectionOn ? 'Desativar infecção' : 'Ativar infecção';
+        const caption = antonioInfectionOn ? 'INFECÇÃO ON' : 'INFECÇÃO OFF';
+        if (button.textContent !== caption) button.textContent = caption;
         if (button.dataset.state !== state) button.dataset.state = state;
         if (button.title !== label) button.title = label;
         if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
