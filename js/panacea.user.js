@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA
 // @namespace    panacea-cris-geral
-// @version      3.3
+// @version      3.4
 // @match        https://crisordemparanormal.com/*
 // @grant        none
 // @run-at       document-idle
@@ -151,7 +151,60 @@
         setVar('--insanity', Math.pow(1 - sanity, sanityCurve));
     }
 
-    // 04 — Troca de ficha na SPA, atualização imediata e fallback para valores reativos.
+    // 04 — Máscara do Antônio: estado independente e persistente.
+    const antonioId = '4yvJUFYfwpDRdnB1mw8k';
+    const maskKey = `panacea-mask-${antonioId}`;
+    let maskOn = false;
+    try { maskOn = localStorage.getItem(maskKey) === 'on'; } catch (_) {}
+
+    function syncMask(context, id) {
+        const active = id === antonioId;
+        const state = active && maskOn ? 'on' : 'off';
+        if (root.dataset.antonioMask !== state) root.dataset.antonioMask = state;
+
+        document.querySelectorAll('.panacea-mask-toggle').forEach(toggle => {
+            if (!active || (context && !context.sheet.contains(toggle))) toggle.remove();
+        });
+        if (!active || !context) return;
+
+        const anchor = context.sheet.querySelector('button.customize-button');
+        if (!anchor) return;
+        let toggle = context.sheet.querySelector('.panacea-mask-toggle');
+        if (toggle && toggle.previousElementSibling !== anchor) {
+            toggle.remove();
+            toggle = null;
+        }
+        if (!toggle) {
+            toggle = document.createElement('span');
+            toggle.className = 'panacea-mask-toggle';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'panacea-mask-button';
+            const title = document.createElement('span');
+            title.className = 'panacea-mask-title';
+            title.textContent = 'MÁSCARA';
+            const label = document.createElement('span');
+            label.className = 'panacea-mask-state';
+            button.append(title, label);
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                maskOn = !maskOn;
+                try { localStorage.setItem(maskKey, maskOn ? 'on' : 'off'); } catch (_) {}
+                const current = getContext();
+                syncMask(current, current?.id || '');
+            });
+            toggle.append(button);
+            anchor.after(toggle);
+        }
+        const button = toggle.querySelector('.panacea-mask-button');
+        const label = toggle.querySelector('.panacea-mask-state');
+        const caption = maskOn ? 'COM MÁSCARA' : 'SEM MÁSCARA';
+        if (button.dataset.state !== state) button.dataset.state = state;
+        if (button.getAttribute('aria-pressed') !== String(maskOn)) button.setAttribute('aria-pressed', String(maskOn));
+        if (label.textContent !== caption) label.textContent = caption;
+    }
+
+    // 05 — Troca de ficha na SPA, atualização imediata e fallback para valores reativos.
     function sync() {
         // O ID vem da rota; a ficha pode desaparecer durante a renderização.
         // Não zerar o estado só porque o Vue desmontou a ficha por um instante.
@@ -165,6 +218,7 @@
             if (bar.dataset.agent !== id || (context && !context.sheet.contains(bar))) bar.remove();
         });
         publishInfection(id, config ? getState(id, config.max) : 0, config?.max || 7);
+        syncMask(context, id);
         if (context) {
             mount(context);
             updateSanity(context);
