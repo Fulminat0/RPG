@@ -1,191 +1,467 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.1.0
-@description  Tema de atributos da Vivi — Jogos do Anfitrião
+@version      1.3.0
+@description  Vivi — Astral Reverie / iridescent astral cards
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/3vAVwoSo5UP77t4PaiGj") {
 
-    :root {
-        /* IMAGENS */
-        --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
-        --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
+/* 01 — CONFIGURAÇÕES / PALETA */
+:root {
+    --vivi-void: #160D25;
+    --vivi-dark: #21142F;
+    --vivi-surface: #302041;
+    --vivi-purple: #B879F2;
+    --vivi-lilac: #E2C0FF;
+    --vivi-pink: #F277C6;
+    --vivi-mint: #9CE5DE;
+    --vivi-gold: #FFE6A1;
+    --vivi-blue: #9BAFFB;
 
-        /* PALETA VIOLETA */
-        --vivi-violet-1: #f2dcff;
-        --vivi-violet-2: #d9afff;
-        --vivi-violet-3: #b66dff;
-        --vivi-violet-4: #8f39e6;
-        --vivi-violet-5: #5b1c99;
-        --vivi-dark: #13081d;
+    --color-primary: var(--vivi-purple) !important;
+    --color-secondary: var(--vivi-mint) !important;
+    --color-tertiary: var(--vivi-gold) !important;
+    --color-smoky-black: var(--vivi-void) !important;
+    --color-black: var(--vivi-dark) !important;
+    --color-light-black: var(--vivi-surface) !important;
+    --color-dark-gray: var(--vivi-surface) !important;
+    --color-white: #F7EAFF !important;
+    --color-off-white: #C5ADD9 !important;
+    --color-gray: #63477D !important;
+    --color-red: var(--vivi-pink) !important;
+    --color-green: var(--vivi-mint) !important;
 
-        --color-primary: var(--vivi-violet-3) !important;
-        --color-secondary: var(--vivi-violet-2) !important;
-        --color-tertiary: var(--vivi-violet-1) !important;
-        --color-white: #f4eaff !important;
-        --color-off-white: #c8b2db !important;
-        --color-gray: color-mix(in srgb, var(--vivi-violet-3) 35%, #ffffff10) !important;
+    --color-health: var(--vivi-pink);
+    --color-sanity: var(--vivi-mint);
+    --color-effort: var(--vivi-gold);
 
-        /* ESTRELA */
-        --vivi-star-size: 100%;
-        --vivi-star-opacity: .92;
-        --vivi-star-speed: 34s;
-        --vivi-star-x: 0px;
-        --vivi-star-y: 0px;
+    --vivi-spectrum: linear-gradient(115deg, var(--vivi-purple), var(--vivi-pink), var(--vivi-gold), var(--vivi-mint), var(--vivi-blue), var(--vivi-purple));
+    --vivi-card-gradient: linear-gradient(125deg, #493062, #302041 48%, #262440);
+    --vivi-glow-opacity: .65;
+    --vivi-starfield-opacity: .50;
+    --vivi-nebula-speed: 28s;
+    --vivi-spectrum-speed: 19s;
+    --vivi-bar-height: 36px;
+    --vivi-bar-radius: 6px;
+    --vivi-bar-shine-speed: 9s;
+    --vivi-hover-time: .25s;
+    --vivi-border: #D5A6F539;
 
-        /* RODA */
-        --vivi-wheel-filter:
-            invert(1)
-            sepia(.22)
-            saturate(2.1)
-            hue-rotate(230deg)
-            brightness(1.06)
-            contrast(1.02);
+    --vivi-star-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosVIVIpng.png");
+    --vivi-wheel-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/AtributosAntonio.png");
+    --vivi-star-size: 100%;
+    --vivi-star-speed: 34s;
+    --vivi-star-opacity: .92;
+    --vivi-star-x: 0px;
+    --vivi-star-y: 0px;
+    --vivi-wheel-filter: invert(1) sepia(.22) saturate(2.1) hue-rotate(230deg) brightness(1.06);
+    --vivi-idle-time: 6.8s;
+    --vivi-perspective: 700px;
+    --vivi-float: 4px;
+    --vivi-tilt: 2deg;
+    --vivi-sway: .8deg;
+    --vivi-agi: -1px -5px;
+    --vivi-for: -4px 0px;
+    --vivi-int: 0px 0px;
+    --vivi-pre: -4px 5px;
+    --vivi-vig: 1px 5px;
+}
 
-        /* IDLE */
-        --vivi-perspective: 700px;
-        --vivi-idle-time: 6.8s;
-        --vivi-idle-x: 2px;
-        --vivi-idle-y: 4px;
-        --vivi-idle-tilt-x: 1deg;
-        --vivi-idle-tilt-y: 1.6deg;
-        --vivi-idle-tilt-z: .7deg;
+/* 02 — NEBULOSA, ESTRELAS E CABEÇALHO */
+html {
+    background:
+        radial-gradient(ellipse at 10% 100%, #7445A330, transparent 57%),
+        radial-gradient(ellipse at 100% 0%, #B4438A28, transparent 52%),
+        radial-gradient(ellipse at 85% 75%, #3C9AA523, transparent 46%),
+        var(--vivi-void) !important;
+    background-attachment: fixed !important;
+    scrollbar-color: var(--vivi-purple) var(--vivi-void);
+}
 
-        /* GLOW */
-        --vivi-glow-soft: 0 0 10px #c788ff55;
-        --vivi-glow-mid: 0 0 18px #b55cff44;
-        --vivi-glow-strong: 0 0 26px #d8a9ff50;
+body {
+    background: transparent !important;
+    isolation: isolate;
+}
 
-        /* ALINHAMENTO */
-        --vivi-agi: -1px -5px;
-        --vivi-for: -4px 0px;
-        --vivi-int: 0px 0px;
-        --vivi-pre: -4px 5px;
-        --vivi-vig: 1px 5px;
-    }
+body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+body::before {
+    background:
+        radial-gradient(circle at 11px 23px, #E2C0FF99 .7px, transparent 1.5px) 0 0 / 117px 193px,
+        radial-gradient(circle at 67px 97px, #FFE6A177 .7px, transparent 1.4px) 0 0 / 173px 137px,
+        radial-gradient(circle at 37px 11px, #9CE5DE66 1px, transparent 1.8px) 0 0 / 239px 227px;
+    opacity: var(--vivi-starfield-opacity);
+    animation: vivi-twinkle 11s ease-in-out infinite alternate;
+}
+body::after {
+    background:
+        radial-gradient(ellipse at 25% 65%, #B879F213, transparent 55%),
+        radial-gradient(ellipse at 75% 20%, #F277C61C, transparent 50%),
+        radial-gradient(ellipse at 90% 90%, #9CE5DE13, transparent 50%);
+    background-size: 150% 150%;
+    animation: vivi-nebula var(--vivi-nebula-speed) ease-in-out infinite alternate;
+}
+.header[data-v-bd6683af] {
+    background: linear-gradient(110deg, #20132E, #342044 50%, #20283E) !important;
+    box-shadow: 0 4px 20px #10091C66;
+}
+.header-line[data-v-bd6683af] {
+    background: var(--vivi-spectrum) !important;
+    background-size: 300% 100% !important;
+    box-shadow: 0 0 9px #D5A6F533;
+    animation: vivi-spectrum var(--vivi-spectrum-speed) linear infinite;
+}
+::selection { background: var(--vivi-pink); color: var(--vivi-void); }
 
-    /* TEXTO / DETALHES */
-    :is(
-        .skills-title,
-        .sheet-subtitle,
-        .sheet-card-list .title,
-        .defense-text,
-        .other-defense-div,
-        .attr-container .attr,
-        .info-bar-label
-    ) {
-        color: var(--vivi-violet-1) !important;
-        text-shadow:
-            0 0 6px #b96eff2a,
-            0 0 12px #8e38e618 !important;
-    }
+/* 03 — ATRIBUTOS / CONSTELAÇÃO */
+.attr-container > .image-container {
+    position: relative !important;
+    isolation: isolate;
+    transform-origin: center;
+}
+.attr-container > .image-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--vivi-star-image) center / var(--vivi-star-size) no-repeat;
+    translate: var(--vivi-star-x) var(--vivi-star-y);
+    pointer-events: none;
+    z-index: -1;
+    opacity: var(--vivi-star-opacity);
+    animation: vivi-star-spin var(--vivi-star-speed) linear infinite,
+               vivi-star-glow 5.7s ease-in-out infinite alternate;
+}
+.attr-container .attr-image {
+    content: var(--vivi-wheel-image);
+    object-fit: fill;
+    filter: var(--vivi-wheel-filter) !important;
+    animation: none !important;
+}
+.attr-container .attr {
+    color: var(--vivi-lilac) !important;
+    text-shadow: 0 0 5px #E2C0FF55, 0 0 12px #B879F244;
+}
+.attr-container .attr.dex { translate: var(--vivi-agi) !important; }
+.attr-container .attr.str { translate: var(--vivi-for) !important; }
+.attr-container .attr.int { translate: var(--vivi-int) !important; }
+.attr-container .attr.pre { translate: var(--vivi-pre) !important; }
+.attr-container .attr.con { translate: var(--vivi-vig) !important; }
+.attr-container:has(.change-button img[alt="editar"]):not(:has(input)) > .image-container {
+    animation: vivi-idle var(--vivi-idle-time) ease-in-out infinite alternate;
+}
+.attr-container:has(input) > .image-container::before,
+.attr-container:not(:has(.change-button img[alt="editar"])) > .image-container::before {
+    animation-play-state: paused;
+}
 
-    /* CONTAINER */
-    .attr-container > .image-container {
-        position: relative !important;
-        isolation: isolate;
-        transform-origin: center;
-        animation: vivi-idle-float var(--vivi-idle-time) ease-in-out infinite alternate;
-    }
+/* 04 — BARRAS DE CRISTAL / REFRAÇÃO */
+.info-bar-wrapper > .info-bar-container:nth-child(1):not(.panacea-infc) {
+    --166941fd: var(--color-health) !important;
+    --vivi-bar-a: #C975ED;
+    --vivi-bar-b: #F277C6;
+    --vivi-bar-c: #FFC5E5;
+    --vivi-shine-delay: -1s;
+}
+.info-bar-wrapper > .info-bar-container:nth-child(2):not(.panacea-infc) {
+    --166941fd: var(--color-sanity) !important;
+    --vivi-bar-a: #829CEB;
+    --vivi-bar-b: #8CDDD5;
+    --vivi-bar-c: #D0FFF7;
+    --vivi-shine-delay: -4s;
+}
+.info-bar-wrapper > .info-bar-container:nth-child(3):not(.panacea-infc) {
+    --166941fd: var(--color-effort) !important;
+    --vivi-bar-a: #E6A66F;
+    --vivi-bar-b: #FFE6A1;
+    --vivi-bar-c: #FFF5D6;
+    --vivi-shine-delay: -7s;
+}
+.info-bar-container:not(.panacea-infc) .info-bar {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    height: var(--vivi-bar-height) !important;
+    border-radius: var(--vivi-bar-radius) !important;
+    background: linear-gradient(155deg, #39264D, #20142D 70%) !important;
+    border: 1px solid var(--vivi-border) !important;
+    box-shadow: inset 0 0 10px #00000055, 0 3px 10px #00000033 !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-fill {
+    background-color: var(--166941fd, var(--vivi-purple)) !important;
+    background-image:
+        linear-gradient(110deg, transparent 36%, #FFFFFF48 49%, transparent 62%),
+        repeating-linear-gradient(115deg, transparent 0 14px, #160D2533 14px 15px, #FFFFFF25 15px 17px, transparent 17px 28px),
+        linear-gradient(180deg, #FFFFFF30, transparent 45%, #160D254D),
+        linear-gradient(100deg, var(--vivi-bar-a, #B879F2), var(--vivi-bar-b, #F277C6) 57%, var(--vivi-bar-c, #E2C0FF)) !important;
+    background-size: 300% 100%, auto, 100% 100%, 100% 100% !important;
+    background-repeat: no-repeat, repeat, no-repeat, no-repeat !important;
+    border-radius: 3px !important;
+    box-shadow: inset 0 1px 0 #FFFFFF66, 0 0 9px color-mix(in srgb, var(--166941fd, var(--vivi-purple)) 55%, transparent);
+    animation: vivi-bar-shine var(--vivi-bar-shine-speed) ease-in-out var(--vivi-shine-delay, 0s) infinite;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-label {
+    color: var(--166941fd, var(--vivi-lilac)) !important;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+.info-bar-container:not(.panacea-infc) :is(.info-bar-input, .info-bar-components, .info-bar-components button) {
+    color: #FFFFFF !important;
+    text-shadow: 0 1px 2px #160D25, 0 0 5px #160D25;
+}
 
-    /* ESTRELA DE FUNDO */
-    .attr-container > .image-container::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--vivi-star-image) center / var(--vivi-star-size) no-repeat;
-        opacity: var(--vivi-star-opacity);
-        translate: var(--vivi-star-x) var(--vivi-star-y);
-        transform-origin: center;
-        z-index: -1;
-        pointer-events: none;
-        filter:
-            drop-shadow(0 0 6px #d9a7ff55)
-            drop-shadow(0 0 14px #b14fff2e);
-        animation:
-            vivi-star-spin var(--vivi-star-speed) linear infinite,
-            vivi-star-glow 3.6s ease-in-out infinite alternate;
-    }
+/* 05 — DEFESA E CAMPOS DE INFORMAÇÕES */
+.defense-img {
+    filter: brightness(0) saturate(100%) invert(91%) sepia(30%) saturate(600%) hue-rotate(350deg) drop-shadow(0 0 6px #FFE6A144) !important;
+}
+.defense-value h3, .defense-text h3 {
+    color: var(--vivi-gold) !important;
+    letter-spacing: 1.5px;
+}
+.other-defense-label { color: var(--vivi-lilac) !important; }
+.other-defense-div input {
+    color: var(--vivi-gold) !important;
+    border-bottom-color: var(--vivi-gold) !important;
+}
+.info-view .info-line {
+    background: linear-gradient(90deg, #B879F21A, #9CE5DE09 70%, transparent);
+    border-left: 2px solid #B879F255;
+    border-radius: 3px;
+    padding: 5px 7px;
+    box-sizing: border-box;
+    transition: border-color .25s, background .25s;
+}
+.info-view .info-line:focus-within {
+    border-left-color: var(--vivi-mint);
+    background: linear-gradient(90deg, #9CE5DE20, transparent);
+}
+.info-view .info-line h3 { color: var(--vivi-lilac) !important; }
+.info-view .info-line input { border-bottom-color: var(--vivi-border) !important; }
+:is(.info-view, .skills-table) :is(input, select):focus-visible {
+    outline: 1px solid var(--vivi-mint);
+    outline-offset: 2px;
+}
 
-    /* RODA DOS ATRIBUTOS */
-    .attr-container .attr-image {
-        content: var(--vivi-wheel-image);
-        object-fit: fill;
-        filter: var(--vivi-wheel-filter) !important;
+/* 06 — PERÍCIAS / CARTAS ASTRAIS */
+.skills-title {
+    width: 48%;
+    padding: 6px 14px;
+    color: var(--vivi-void) !important;
+    background: var(--vivi-spectrum) !important;
+    background-size: 300% 100% !important;
+    font-style: italic;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+    clip-path: polygon(0 0, 100% 0, 93% 100%, 4% 90%);
+    animation: vivi-spectrum 23s linear infinite;
+}
+.skills-table { border-collapse: separate !important; border-spacing: 0 4px !important; }
+.skills-table thead th { color: var(--vivi-lilac) !important; font-style: italic; }
+.skills-table tbody tr { --vivi-skill-accent: var(--vivi-purple); --vivi-skill-end: var(--vivi-pink); }
+.skills-table tbody tr:nth-child(3n+2) { --vivi-skill-accent: var(--vivi-mint); --vivi-skill-end: var(--vivi-blue); }
+.skills-table tbody tr:nth-child(3n) { --vivi-skill-accent: var(--vivi-gold); --vivi-skill-end: #F2A6AF; }
+.skills-table tbody td:nth-child(2) { position: relative; isolation: isolate; }
+.skills-table tbody td:nth-child(2)::before {
+    content: "";
+    position: absolute;
+    inset: 0 -3px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(115deg, color-mix(in srgb, var(--vivi-skill-accent) 24%, var(--vivi-dark)), color-mix(in srgb, var(--vivi-skill-end) 8%, var(--vivi-dark)));
+    border-left: 2px solid var(--vivi-skill-accent);
+    clip-path: polygon(0 0, 100% 5%, 96% 100%, 2% 90%);
+    transition: transform var(--vivi-hover-time), opacity var(--vivi-hover-time);
+}
+.skills-table tbody tr:nth-child(even) td:nth-child(2)::before { clip-path: polygon(3% 5%, 96% 0, 100% 90%, 0 100%); }
+.skills-table .naked-button.left { font-style: italic; font-weight: 700; transition: translate var(--vivi-hover-time); }
+.skills-table tbody tr:hover td:nth-child(2)::before {
+    background: linear-gradient(110deg, var(--vivi-skill-accent), var(--vivi-skill-end));
+    transform: scale(1.025) rotate(-.7deg);
+}
+.skills-table tbody tr:hover .naked-button.left { color: var(--vivi-void) !important; translate: 3px 0; }
+.skills-table :is(.underline-input, .dropdown-underline) {
+    background: transparent !important;
+    border-bottom-color: var(--vivi-border) !important;
+}
+
+/* Dado de quatro pontas, com rotação apenas no hover */
+.skills-table .roll-button { position: relative; color: var(--vivi-skill-accent, var(--vivi-purple)) !important; }
+.skills-table .roll-button img { opacity: 0; }
+.skills-table .roll-button::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    pointer-events: none;
+    background: linear-gradient(145deg, #F7EAFF, currentColor 65%);
+    clip-path: polygon(50% 0%, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0% 50%, 38% 36%);
+    transition: transform .35s;
+}
+.skills-table tr:hover .roll-button::after { transform: rotate(90deg) scale(1.12); }
+
+/* 07 — ABAS E BOTÕES: HOLOGRAFIA */
+.sheet-tab .tab-nav-container { gap: 5px !important; }
+.sheet-tab .tab-nav-container > button.tab {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    border: none !important;
+    color: var(--vivi-lilac) !important;
+    font-weight: 800;
+    font-style: italic;
+    padding: 8px 12px !important;
+    transition: transform .25s, color .25s;
+}
+.sheet-tab .tab-nav-container > button.tab::before,
+.sheet-tab .tab-nav-container > button.tab::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+}
+.sheet-tab .tab-nav-container > button.tab::before {
+    inset: 0;
+    background: var(--vivi-card-gradient);
+    border: 1px solid var(--vivi-border);
+    clip-path: polygon(5% 0, 100% 5%, 94% 100%, 0 95%);
+}
+.sheet-tab .tab-nav-container > button.tab::after {
+    inset: auto 10% 2px 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--vivi-lilac), transparent);
+    opacity: .45;
+}
+.sheet-tab .tab-nav-container > button.tab.active {
+    color: var(--vivi-void) !important;
+    transform: rotate(-1.3deg);
+}
+.sheet-tab .tab-nav-container > button.tab.active::before {
+    background: var(--vivi-spectrum);
+    background-size: 300% 100%;
+    animation: vivi-spectrum 16s linear infinite;
+}
+.sheet-tab .tab-nav-container > button.tab:not(.active):hover {
+    transform: translateY(-2px) rotate(1.2deg);
+    color: var(--vivi-void) !important;
+}
+.sheet-tab .tab-nav-container > button.tab:not(.active):hover::before {
+    background: linear-gradient(115deg, var(--vivi-mint), var(--vivi-blue));
+}
+.sheet-tab button:is(.button-primary, .button-secondary), button.customize-button {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(110deg, var(--vivi-purple), var(--vivi-pink), var(--vivi-lilac)) !important;
+    background-size: 180% 100% !important;
+    color: var(--vivi-void) !important;
+    padding: 8px 16px !important;
+    margin: 3px !important;
+    height: auto !important;
+    min-height: 30px;
+    font-weight: 800;
+    font-style: italic;
+    border: none !important;
+    clip-path: polygon(5% 0, 100% 7%, 95% 100%, 0 93%);
+    transition: transform .25s, background-position .55s;
+}
+.sheet-tab button.button-secondary {
+    background: linear-gradient(110deg, var(--vivi-gold), #F5B9CF, var(--vivi-lilac)) !important;
+    background-size: 180% 100% !important;
+}
+.sheet-tab button:is(.button-primary, .button-secondary):not(:disabled):hover,
+button.customize-button:not(:disabled):hover {
+    background-position: 100% 0 !important;
+    transform: rotate(-1.5deg) scale(1.025);
+}
+.sheet-tab button:focus-visible, button.customize-button:focus-visible, .roll-button:focus-visible {
+    outline: 2px solid var(--vivi-mint);
+    outline-offset: 2px;
+}
+.sheet-tab button:disabled { opacity: .55; }
+
+/* 08 — CARTÕES / RELICÁRIOS */
+.sheet-card-list .card {
+    --vivi-card-accent: var(--vivi-purple);
+    --vivi-card-end: var(--vivi-pink);
+    position: relative;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--vivi-card-accent) 16%, var(--vivi-dark)), var(--vivi-dark) 55%, color-mix(in srgb, var(--vivi-card-end) 10%, var(--vivi-dark))) !important;
+    border: 1px solid var(--vivi-border);
+    border-left: 3px solid var(--vivi-card-accent);
+    border-radius: 5px !important;
+    box-shadow: inset 0 1px 0 #FFFFFF08;
+    transition: border-color .3s, box-shadow .3s;
+}
+.sheet-card-list .card:nth-child(3n+2) { --vivi-card-accent: var(--vivi-mint); --vivi-card-end: var(--vivi-blue); }
+.sheet-card-list .card:nth-child(3n) { --vivi-card-accent: var(--vivi-gold); --vivi-card-end: var(--vivi-pink); }
+.sheet-card-list .card:hover {
+    border-color: color-mix(in srgb, var(--vivi-card-accent) 60%, transparent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--vivi-card-accent) 16%, transparent);
+}
+.sheet-card-list .card .title { color: var(--vivi-card-accent) !important; letter-spacing: .7px; }
+.sheet-subtitle {
+    color: var(--vivi-lilac) !important;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 9px #B879F238;
+}
+
+/* 09 — RETRATO: MOLDURA IRIDESCENTE */
+.profile-picture-container .button-naked > div:has(> img.profile-picture) {
+    position: relative !important;
+    isolation: isolate;
+    overflow: visible !important;
+    box-shadow: 0 0 0 1px #E2C0FF66, 0 0 18px #B879F233;
+}
+.profile-picture-container .button-naked > div:has(> img.profile-picture)::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--vivi-spectrum);
+    background-size: 300% 100%;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: var(--vivi-glow-opacity);
+    animation: vivi-spectrum 21s linear infinite, vivi-frame-glow 6.9s ease-in-out infinite alternate;
+}
+
+/* 10 — ANIMAÇÕES SUAVES, COM RITMOS DIFERENTES */
+@keyframes vivi-star-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes vivi-star-glow {
+    from { opacity: calc(var(--vivi-star-opacity) * .82); filter: drop-shadow(0 0 4px #B879F244) drop-shadow(0 0 8px #F277C622); }
+    to { opacity: var(--vivi-star-opacity); filter: drop-shadow(0 0 9px #E2C0FF77) drop-shadow(0 0 17px #B879F244); }
+}
+@keyframes vivi-idle {
+    from { transform: perspective(var(--vivi-perspective)) translateY(calc(var(--vivi-float) * -1)) rotateX(var(--vivi-tilt)) rotateY(calc(var(--vivi-tilt) * -1)) rotateZ(var(--vivi-sway)); }
+    to { transform: perspective(var(--vivi-perspective)) translateY(var(--vivi-float)) rotateX(calc(var(--vivi-tilt) * -1)) rotateY(var(--vivi-tilt)) rotateZ(calc(var(--vivi-sway) * -1)); }
+}
+@keyframes vivi-bar-shine {
+    0%, 14% { background-position: 100% 0, 0 0, 0 0, 0 0; }
+    68%, 100% { background-position: 0% 0, 0 0, 0 0, 0 0; }
+}
+@keyframes vivi-spectrum { from { background-position: 0% 0; } to { background-position: 150% 0; } }
+@keyframes vivi-nebula { from { background-position: 0% 10%; opacity: .55; } to { background-position: 100% 85%; opacity: .95; } }
+@keyframes vivi-twinkle { from { opacity: calc(var(--vivi-starfield-opacity) * .65); } to { opacity: var(--vivi-starfield-opacity); } }
+@keyframes vivi-frame-glow { from { opacity: calc(var(--vivi-glow-opacity) * .58); } to { opacity: var(--vivi-glow-opacity); } }
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after,
+    .header-line[data-v-bd6683af],
+    .attr-container > .image-container,
+    .attr-container > .image-container::before,
+    .info-bar-container:not(.panacea-infc) .info-bar-fill,
+    .skills-title,
+    .sheet-tab .tab-nav-container > button.tab.active::before,
+    .profile-picture-container .button-naked > div:has(> img.profile-picture)::after {
         animation: none !important;
     }
-
-    /* ATRIBUTOS */
-    .attr-container .attr {
-        color: var(--vivi-violet-1) !important;
-        text-shadow:
-            0 0 6px #b96eff40,
-            0 0 12px #7f2de622 !important;
-    }
-
-    .attr-container .attr.dex { translate: var(--vivi-agi) !important; }
-    .attr-container .attr.str { translate: var(--vivi-for) !important; }
-    .attr-container .attr.int { translate: var(--vivi-int) !important; }
-    .attr-container .attr.pre { translate: var(--vivi-pre) !important; }
-    .attr-container .attr.con { translate: var(--vivi-vig) !important; }
-
-    /* PAUSAR QUANDO ESTIVER EDITANDO */
-    .attr-container:not(:has(.change-button img[alt="editar"])) > .image-container::before,
-    .attr-container:has(input) > .image-container::before {
-        animation-play-state: paused;
-    }
-
-    .attr-container:has(input) > .image-container {
-        animation-play-state: paused;
-    }
-
-    /* ANIMAÇÕES */
-    @keyframes vivi-star-spin {
-        from { transform: rotate(0deg); }
-        to   { transform: rotate(360deg); }
-    }
-
-    @keyframes vivi-star-glow {
-        from {
-            opacity: .82;
-            filter:
-                drop-shadow(0 0 4px #d8a8ff40)
-                drop-shadow(0 0 10px #a846ff22);
-        }
-        to {
-            opacity: 1;
-            filter:
-                drop-shadow(0 0 10px #e3bcff66)
-                drop-shadow(0 0 18px #ba63ff40)
-                drop-shadow(0 0 28px #8d2fff22);
-        }
-    }
-
-    @keyframes vivi-idle-float {
-        from {
-            transform:
-                perspective(var(--vivi-perspective))
-                translate3d(calc(-1 * var(--vivi-idle-x)), calc(-1 * var(--vivi-idle-y)), 0)
-                rotateX(var(--vivi-idle-tilt-x))
-                rotateY(calc(-1 * var(--vivi-idle-tilt-y)))
-                rotateZ(calc(-1 * var(--vivi-idle-tilt-z)));
-        }
-        to {
-            transform:
-                perspective(var(--vivi-perspective))
-                translate3d(var(--vivi-idle-x), var(--vivi-idle-y), 0)
-                rotateX(calc(-1 * var(--vivi-idle-tilt-x)))
-                rotateY(var(--vivi-idle-tilt-y))
-                rotateZ(var(--vivi-idle-tilt-z));
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .attr-container > .image-container,
-        .attr-container > .image-container::before {
-            animation: none !important;
-        }
-    }
+    .sheet-tab button, .skills-table .roll-button::after,
+    .skills-table tbody td:nth-child(2)::before,
+    .skills-table .naked-button.left { transition: none !important; }
+}
 }
