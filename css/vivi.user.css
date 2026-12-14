@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.2
+@version      1.7.3
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -92,7 +92,11 @@ html {
         radial-gradient(ellipse at 85% 75%, #005BFF30, transparent 46%),
         var(--vivi-void) !important;
     background-attachment: fixed !important;
-    scrollbar-color: var(--vivi-purple) var(--vivi-void);
+}
+
+/* Scrollbar — cor astral, trilha translúcida */
+:root, * {
+    scrollbar-color: #C248FFB3 #200B3640 !important;
 }
 
 body {
