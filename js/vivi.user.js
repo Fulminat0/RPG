@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         C.R.I.S. — Vivi | Trilha sonora
 // @namespace    github.com/Fulminat0/RPG/vivi
-// @version      1.0.0
+// @version      1.1.0
 // @description  Trilha sonora exclusiva da ficha da Vivi.
 // @match        https://crisordemparanormal.com/*
 // @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/js/vivi.user.js
@@ -17,53 +17,63 @@
     const config = {
         agentId: '3vAVwoSo5UP77t4PaiGj',
         source: 'https://raw.githubusercontent.com/Fulminat0/RPG/main/js/brand%20new%20chanel%20-%20Slayyyter.mp3',
-        volume: 0.35,
-        loop: false
+        start: 83,
+        volume: 0.35
     };
-
-    let player = null;
-    let panel = null;
+    let player = null, button = null;
     const onVivi = () => location.pathname.split('/')[1] === 'agente' &&
         location.pathname.split('/')[2] === config.agentId;
 
     function mount() {
-        if (!document.body || player || document.getElementById('vivi-music-panel')) return;
+        if (!document.body || player || document.getElementById('vivi-music-button')) return;
 
-        const container = document.createElement('aside');
-        container.id = 'vivi-music-panel';
-        container.setAttribute('aria-label', 'Trilha sonora da Vivi');
-        container.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:1000;width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:10px;border:1px solid #b65bff88;border-radius:12px;background:#200b36;color:#f7eaff;box-shadow:0 4px 18px #10051faa;font:12px/1.4 system-ui,sans-serif;';
-
-        const title = document.createElement('div');
-        title.textContent = '♫ BRAND NEW CHANEL — SLAYYYTER';
-        title.style.cssText = 'font-weight:700;letter-spacing:.04em;margin-bottom:6px;color:#e3adff;';
-        const status = document.createElement('div');
-        status.setAttribute('role', 'status');
-        status.style.cssText = 'margin-top:4px;color:#e3adff;font-size:11px;';
-
-        const audio = document.createElement('audio');
-        audio.controls = true;
+        const audio = new Audio();
         audio.preload = 'auto';
-        audio.loop = config.loop;
         audio.volume = config.volume;
-        audio.style.cssText = 'display:block;width:100%;height:36px;color-scheme:dark;';
         audio.src = config.source;
+        let starting = true;
 
-        audio.addEventListener('playing', () => { status.textContent = ''; });
-        audio.addEventListener('error', () => { status.textContent = 'Não foi possível carregar o MP3.'; });
-        audio.addEventListener('play', () => { if (!onVivi()) audio.pause(); });
-
-        player = audio;
-        panel = container;
-        container.append(title, audio, status);
-        document.body.appendChild(container);
-
-        audio.play().catch(error => {
-            if (player !== audio || !onVivi()) return;
-            status.textContent = error.name === 'NotAllowedError'
-                ? 'Clique em ▶ para liberar a reprodução.'
-                : 'Não foi possível iniciar automaticamente. Tente ▶.';
+        const control = document.createElement('button');
+        control.id = 'vivi-music-button';
+        control.type = 'button';
+        control.style.cssText = 'position:fixed!important;right:16px;bottom:16px;z-index:1000;width:44px;height:44px;display:grid;place-items:center;border:1px solid #c248ff;border-radius:50%;background:#200b36;color:#fff;box-shadow:0 0 12px #c248ff66;cursor:pointer;font:700 18px/1 system-ui;';
+        function render() {
+            const paused = audio.paused || audio.ended;
+            control.textContent = paused ? '▶' : 'Ⅱ';
+            control.title = paused ? 'Tocar Brand New Chanel' : 'Pausar música';
+            control.setAttribute('aria-label', control.title);
+            control.setAttribute('aria-pressed', String(!paused));
+        }
+        function seekStart() {
+            audio.currentTime = config.start;
+        }
+        audio.addEventListener('loadedmetadata', () => {
+            if (starting) seekStart();
         });
+        audio.addEventListener('play', () => {
+            if (!onVivi()) audio.pause();
+            render();
+        });
+        audio.addEventListener('pause', render);
+        audio.addEventListener('ended', () => { starting = true; seekStart(); render(); });
+        audio.addEventListener('error', () => { render(); control.title = 'Erro ao carregar o MP3'; });
+        control.addEventListener('click', () => {
+            if (!onVivi()) return;
+            if (!audio.paused) { audio.pause(); return; }
+            if (starting || audio.ended) {
+                seekStart();
+                starting = false;
+            }
+            // A reprodução ocorre diretamente no gesto do usuário, inclusive no Chrome.
+            audio.play().catch(() => {
+                render();
+                control.title = 'Não foi possível tocar. Clique para tentar novamente.';
+            });
+        });
+        player = audio;
+        button = control;
+        render();
+        document.body.appendChild(control);
     }
 
     function unmount() {
@@ -73,8 +83,8 @@
             player.load();
             player = null;
         }
-        panel?.remove();
-        panel = null;
+        button?.remove();
+        button = null;
     }
 
     function sync() {
@@ -82,16 +92,12 @@
             if (player) unmount();
             return;
         }
-        if (player && !panel?.isConnected && document.body) {
-            document.body.appendChild(panel);
-        }
+        if (player && !button?.isConnected && document.body) document.body.appendChild(button);
         if (!player) mount();
     }
-
     window.addEventListener('popstate', sync);
     window.addEventListener('pagehide', unmount);
     window.addEventListener('pageshow', sync);
-    // O Vue pode trocar a ficha sem recarregar o documento.
     window.setInterval(sync, 250);
     sync();
 })();
