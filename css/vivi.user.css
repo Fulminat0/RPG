@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.6.0
+@version      1.7.0
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -47,6 +47,12 @@
     --vivi-static-speed: 2.4s;
     --vivi-energy-strength: 75%; /* 0% remove as faixas de energia */
     --vivi-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .93 0 0 0 0 .84 0 0 0 0 1 .30 0 0 0 -.09'/%3E%3C/filter%3E%3Cpath fill='white' d='M0 0H144V144H0Z' filter='url(%23n)'/%3E%3C/svg%3E"); /* none desativa o chiado */
+    --vivi-aero-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%233900FF%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.27%22%20stop-color%3D%22%237800FF%22%20stop-opacity%3D%22.72%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23C300FF%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%23FF26D9%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF00B8%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%3E%3Cstop%20stop-color%3D%22%23005BFF%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.34%22%20stop-color%3D%22%235066FF%22%20stop-opacity%3D%22.8%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23A62AFF%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%2300E9FF%22%20stop-opacity%3D%22.65%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300D9FF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%3E%3Cstop%20stop-color%3D%22%23FF00C8%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23F000FF%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23FF69F4%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238500FF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22g%22%20x%3D%22-35%25%22%20y%3D%22-50%25%22%20width%3D%22170%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2213%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22h%22%20x%3D%22-35%25%22%20y%3D%22-50%25%22%20width%3D%22170%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%223%22%2F%3E%3C%2Ffilter%3E%3Cpath%20id%3D%22a%22%20d%3D%22M-170%20780%20C180%20900%20410%20510%20750%20445%20S1210%20425%201600%205%22%2F%3E%3Cpath%20id%3D%22c%22%20d%3D%22M-160%20850%20C210%20840%20440%20695%20730%20505%20S1150%20145%201600%20230%22%2F%3E%3Cpath%20id%3D%22d%22%20d%3D%22M-170%20420%20C240%20650%20530%20720%20840%20450%20S1230%20110%201600%20105%22%2F%3E%3Cpath%20id%3D%22e%22%20d%3D%22M-100%20135%20C300%2090%20490%20240%20850%20280%20S1190%20185%201570%20-30%22%2F%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cg%20filter%3D%22url(%23g)%22%20opacity%3D%22.7%22%3E%3Cuse%20href%3D%22%23a%22%20stroke%3D%22url(%23v)%22%20stroke-width%3D%2254%22%2F%3E%3Cuse%20href%3D%22%23c%22%20stroke%3D%22url(%23b)%22%20stroke-width%3D%2236%22%2F%3E%3Cuse%20href%3D%22%23d%22%20stroke%3D%22url(%23p)%22%20stroke-width%3D%2224%22%2F%3E%3Cuse%20href%3D%22%23e%22%20stroke%3D%22url(%23v)%22%20stroke-width%3D%2220%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M-170%20780%20C180%20900%20410%20510%20750%20445%20S1210%20425%201600%205%20C1240%20490%201100%20485%20750%20465%20S200%20950%20-170%20780Z%22%20fill%3D%22url(%23v)%22%20opacity%3D%22.15%22%2F%3E%3Cpath%20d%3D%22M-160%20850%20C210%20840%20440%20695%20730%20505%20S1150%20145%201600%20230%20C1180%20185%20980%20440%20740%20520%20S240%20880%20-160%20850Z%22%20fill%3D%22url(%23b)%22%20opacity%3D%22.2%22%2F%3E%3Cg%20filter%3D%22url(%23h)%22%3E%3Cuse%20href%3D%22%23a%22%20stroke%3D%22url(%23v)%22%20stroke-width%3D%227%22%2F%3E%3Cuse%20href%3D%22%23c%22%20stroke%3D%22url(%23b)%22%20stroke-width%3D%225%22%2F%3E%3Cuse%20href%3D%22%23d%22%20stroke%3D%22url(%23p)%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20opacity%3D%22.87%22%3E%3Cuse%20href%3D%22%23a%22%20stroke%3D%22url(%23v)%22%20stroke-width%3D%222.5%22%2F%3E%3Cuse%20href%3D%22%23c%22%20stroke%3D%22url(%23b)%22%20stroke-width%3D%221.8%22%2F%3E%3Cuse%20href%3D%22%23d%22%20stroke%3D%22url(%23p)%22%20stroke-width%3D%221.4%22%2F%3E%3Cuse%20href%3D%22%23e%22%20stroke%3D%22url(%23v)%22%20stroke-width%3D%221.4%22%2F%3E%3Cuse%20href%3D%22%23a%22%20transform%3D%22translate(0%2013)%22%20stroke%3D%22url(%23p)%22%20stroke-width%3D%22.85%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(0%20-12)%22%20stroke%3D%22url(%23v)%22%20stroke-width%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"); /* none desativa os feixes curvos */
+    --vivi-neon-glow: 9px;
+    --vivi-defense-neon: #FFD600;
+    --vivi-block-neon: #FF32CF;
+    --vivi-dodge-neon: #00F5EF;
+    --vivi-attribute-neon: #D345FF;
     --vivi-spectrum-speed: 12s;
     --vivi-bar-height: 36px;
     --vivi-bar-radius: 5px;
@@ -123,15 +129,16 @@ body::after {
     --vivi-noise-pos: 0px 0px;
     background-image:
         var(--vivi-noise-image),
+        var(--vivi-aero-image),
         linear-gradient(119deg, transparent 27%, color-mix(in srgb, #D82EFF16 var(--vivi-energy-strength), transparent) 39%, color-mix(in srgb, #F2A7FF36 var(--vivi-energy-strength), transparent) 42%, transparent 45% 68%, color-mix(in srgb, #FF28AD24 var(--vivi-energy-strength), transparent) 72%, transparent 76%),
         linear-gradient(155deg, transparent 30%, color-mix(in srgb, #18FFE826 var(--vivi-energy-strength), transparent) 48%, transparent 51% 82%, color-mix(in srgb, #426FFF28 var(--vivi-energy-strength), transparent) 88%, transparent 92%),
         conic-gradient(from 30deg at 70% 60%, transparent 0deg 65deg, #6E00FF20 85deg, transparent 105deg 200deg, #00F5CF1A 225deg, transparent 250deg 360deg),
         radial-gradient(ellipse at 25% 65%, #A400FF38, transparent 55%),
         radial-gradient(ellipse at 75% 20%, #FF009B32, transparent 50%),
         radial-gradient(ellipse at 90% 90%, #00FFC326, transparent 50%);
-    background-size: 144px 144px, 220% 180%, 180% 220%, 150% 150%, 170% 170%, 170% 170%, 160% 160%;
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-position: var(--vivi-noise-pos), 0% 10%, 100% 0%, 0% 20%, 0% 10%, 100% 0%, 0% 100%;
+    background-size: 144px 144px, 128% 128%, 220% 180%, 180% 220%, 150% 150%, 170% 170%, 170% 170%, 160% 160%;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: var(--vivi-noise-pos), 10% 20%, 0% 10%, 100% 0%, 0% 20%, 0% 10%, 100% 0%, 0% 100%;
     animation: vivi-nebula var(--vivi-nebula-speed) ease-in-out infinite alternate,
                vivi-static var(--vivi-static-speed) steps(1, end) infinite;
 }
@@ -468,8 +475,8 @@ button.customize-button:not(:disabled):hover {
 }
 @keyframes vivi-spectrum { from { background-position: 0% 0; } to { background-position: 150% 0; } }
 @keyframes vivi-nebula {
-    from { background-position: var(--vivi-noise-pos), 0% 10%, 100% 0%, 0% 20%, 0% 10%, 100% 0%, 0% 100%; opacity: .72; }
-    to   { background-position: var(--vivi-noise-pos), 100% 90%, 0% 100%, 100% 85%, 100% 85%, 0% 80%, 100% 0%; opacity: .94; }
+    from { background-position: var(--vivi-noise-pos), 10% 20%, 0% 10%, 100% 0%, 0% 20%, 0% 10%, 100% 0%, 0% 100%; opacity: .72; }
+    to   { background-position: var(--vivi-noise-pos), 85% 75%, 100% 90%, 0% 100%, 100% 85%, 100% 85%, 0% 80%, 100% 0%; opacity: .94; }
 }
 @keyframes vivi-glitter-drift {
     from { background-position: 0 0, 0 0, 0 0, 0 0, 11px 5px, 3px 17px, 21px 9px, 17px 23px, 7px 11px; }
@@ -488,9 +495,9 @@ button.customize-button:not(:disabled):hover {
 
 /* 11 — ASTRAL REVERIE: contraste e acabamento */
 :root {
-    --vivi-trained: #41FF9A;
-    --vivi-veteran: #70C5FF;
-    --vivi-expert: #FFD34F;
+    --vivi-trained: #00FF79;
+    --vivi-veteran: #26C4FF;
+    --vivi-expert: #FFBA00;
 }
 
 /* As cores de treino continuam distintas, inclusive nos campos numéricos. */
@@ -591,6 +598,48 @@ button.customize-button:not(:disabled):hover {
 .header-line[data-v-bd6683af] {
     box-shadow: 0 0 12px #C248FF99, 0 0 22px #FF36B855;
 }
+
+/* 13 — AERO NEON: valores e defesa (sem alterar a mecânica da ficha) */
+.defense-img {
+    filter: brightness(0) saturate(100%) invert(86%) sepia(99%) saturate(2600%) hue-rotate(359deg) brightness(105%) drop-shadow(0 0 7px #FFB800) !important;
+}
+.defense-container :is(.defense-value h3, .defense-text h3, .defense-text h4, .defense-plus, .defense-input h5, .defense-input input) {
+    color: var(--vivi-defense-neon) !important;
+    text-shadow: 0 0 3px #10051F, 0 0 var(--vivi-neon-glow) #FFAE00B0 !important;
+}
+.defense-input input { border-bottom-color: var(--vivi-defense-neon) !important; font-weight: 700; }
+.defense-value h3 { font-weight: 900; }
+.other-defense-div { --vivi-defense-accent: var(--vivi-block-neon); }
+.other-defense-div:nth-child(2) { --vivi-defense-accent: var(--vivi-dodge-neon); }
+.other-defense-div :is(.other-defense-label, input) {
+    color: var(--vivi-defense-accent) !important;
+    text-shadow: 0 1px 2px #10051F, 0 0 var(--vivi-neon-glow) color-mix(in srgb, var(--vivi-defense-accent) 75%, transparent) !important;
+    font-weight: 700;
+}
+.other-defense-div input { border-bottom-color: var(--vivi-defense-accent) !important; }
+.attr-container .attr, .attr-container .attr input {
+    color: var(--vivi-attribute-neon) !important;
+    text-shadow: 0 1px 3px #10051F, 0 0 4px currentColor, 0 0 var(--vivi-neon-glow) #A400FFB0 !important;
+    font-weight: 800;
+}
+.info-bar-container:not(.panacea-infc) :is(.info-bar-input, .info-bar-components, .info-bar-components button) {
+    text-shadow: 0 1px 3px #10051F, 0 0 4px #10051F, 0 0 var(--vivi-neon-glow) var(--166941fd, var(--vivi-purple)) !important;
+}
+/* Preserva o significado da cor de treino original do CRIS, mas aumenta
+   saturação e luminosidade. A variável Vue é publicada nas células. */
+.skills-table tbody td:not(:first-child) {
+    --vivi-skill-ink: color-mix(in srgb, var(--45097c96, #FFFFFF) 80%, #FFFFFF);
+    --vivi-skill-ink: hsl(from var(--45097c96, #FFFFFF) h clamp(0, calc(s * 1.8), 100) clamp(60, l, 100));
+}
+.skills-table tbody td:not(:first-child):is(.green-text, .text-green, .trained, .skill-trained) { --vivi-skill-ink: var(--vivi-trained); }
+.skills-table tbody td:not(:first-child):is(.blue-text, .text-blue, .veteran, .skill-veteran) { --vivi-skill-ink: var(--vivi-veteran); }
+.skills-table tbody td:not(:first-child):is(.orange-text, .yellow-text, .text-orange, .text-yellow, .expert, .skill-expert) { --vivi-skill-ink: var(--vivi-expert); }
+.skills-table tbody td:not(:first-child),
+.skills-table tbody td:not(:first-child) :is(button, span, div, label, input, select, strong, small) {
+    color: var(--vivi-skill-ink, #FFFFFF) !important;
+    text-shadow: 0 1px 2px #10051F, 0 0 5px color-mix(in srgb, currentColor 60%, transparent) !important;
+}
+.skills-table tbody td:nth-child(n+3) :is(input, select) { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
     body::before, body::after,
