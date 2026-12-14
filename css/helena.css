@@ -26,6 +26,12 @@
     --helena-radius: 4px;
     --helena-grain-opacity: .18;
     --helena-attributes-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/Atributos%20Helena.png");
+    /* Offsets X/Y dos valores, calibrados pela captura da ficha. */
+    --helena-agi: -2px 15px;
+    --helena-for: 14px 7px;
+    --helena-int: -20px 4px;
+    --helena-pre: 8px -17px;
+    --helena-vig: -8px -17px;
     --helena-idle-time: 9s;
     --helena-idle-distance: 2px;
     --helena-idle-tilt: .8deg;
@@ -244,6 +250,12 @@ body::before {
     font-family: var(--helena-serif) !important;
     text-shadow: 0 1px 3px #100D0A;
 }
+.attr-container .attr.dex { translate: var(--helena-agi) !important; }
+.attr-container .attr.str { translate: var(--helena-for) !important; }
+.attr-container .attr.int { translate: var(--helena-int) !important; }
+.attr-container .attr.pre { translate: var(--helena-pre) !important; }
+.attr-container .attr.con { translate: var(--helena-vig) !important; }
+
 .attr-container:has(.change-button img[alt="editar"]):not(:has(input)) > .image-container {
     transform-origin: center;
     animation: helena-idle var(--helena-idle-time) ease-in-out infinite alternate;
