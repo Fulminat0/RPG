@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         PANACEA - Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.3
+@version      1.0.4
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -46,6 +46,9 @@
     background-color: var(--primm-ink) !important;
     --primm-background: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png");
     --primm-background-shade: .25;
+    --primm-flow-distance: 42px;
+    --primm-flow-time: 15s;
+    --primm-flow-opacity: .82;
     background-image: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) !important;
     background-size: cover !important;
     background-position: center center !important;
@@ -65,6 +68,42 @@ html body::before {
     pointer-events: none !important;
     background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
 }
+/* 02A — Escoamento da pintura. A imagem original permanece fixa na raiz.
+   Duas camadas mascaradas deslocam apenas faixas verticais da mesma imagem.
+   Cada camada desaparece antes de reiniciar; nunca volta a subir visivelmente.
+   Sem JavaScript, sem GIF e sem modificar os controles. */
+@supports (mask-image: linear-gradient(black, transparent)) and (mask-composite: intersect) {
+    html body::before,
+    html body::after {
+        content: "" !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: -1 !important;
+        pointer-events: none !important;
+        background: linear-gradient(rgba(17,6,8,var(--primm-background-shade)),rgba(17,6,8,var(--primm-background-shade))), var(--primm-background) center / cover no-repeat !important;
+        mask-image:
+            linear-gradient(to bottom, transparent 0%, black 12%, black 84%, transparent 100%),
+            repeating-linear-gradient(90deg, transparent 0px, transparent 13px, #0005 22px, black 40px, #0009 57px, transparent 79px, transparent 116px) !important;
+        mask-composite: intersect !important;
+        will-change: transform, opacity;
+        animation: primm-paint-flow var(--primm-flow-time) linear infinite !important;
+    }
+    html body::after {
+        mask-image:
+            linear-gradient(to bottom, transparent 0%, black 15%, black 82%, transparent 100%),
+            repeating-linear-gradient(90deg, transparent 0px, #0008 14px, black 25px, #0004 43px, transparent 57px, transparent 92px) !important;
+        mask-position: 0 0, 57px 0 !important;
+        animation-duration: calc(var(--primm-flow-time) * 1.4) !important;
+        animation-delay: -8s !important;
+    }
+    @keyframes primm-paint-flow {
+        0% { transform: translate3d(0,0,0); opacity: 0; }
+        22% { opacity: var(--primm-flow-opacity); }
+        67% { opacity: var(--primm-flow-opacity); }
+        100% { transform: translate3d(0,var(--primm-flow-distance),0); opacity: 0; }
+    }
+}
+
 html body #app,
 html body #app > main,
 html body #app .sheet-tab,
@@ -264,6 +303,7 @@ html body #app .info-view {
     outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
+    html body::before, html body::after { animation: none !important; transform: none !important; opacity: 0 !important; will-change: auto; }
     .attr-container > .image-container,.panacea-infc .panacea-biohazard-icon.active.critical { animation: none !important; }
     .sheet-tab button,.sheet-card-list .card { transition: none !important; }
 }
