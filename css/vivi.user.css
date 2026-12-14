@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.7
+@version      1.7.8
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -52,7 +52,7 @@
     --vivi-defense-neon: #FFD600;
     --vivi-block-neon: #FF32CF;
     --vivi-dodge-neon: #00F5EF;
-    --vivi-attribute-neon: #D345FF;
+    --vivi-attribute-neon: #FFFFFF;
     --vivi-spectrum-speed: 12s;
     --vivi-bar-height: 36px;
     --vivi-bar-radius: 5px;
@@ -70,7 +70,7 @@
     --vivi-star-filter: saturate(1.9) brightness(1.1);
     --vivi-star-x: 0px;
     --vivi-star-y: 0px;
-    --vivi-wheel-filter: invert(1) sepia(.15) saturate(1.25) hue-rotate(225deg) brightness(.94);
+    --vivi-wheel-filter: invert(1) sepia(.18) saturate(2.5) hue-rotate(225deg) brightness(1.08) drop-shadow(0 0 3px #A855F799);
     --vivi-idle-time: 6.8s;
     --vivi-perspective: 700px;
     --vivi-float: 4px;
@@ -186,7 +186,7 @@ body::after {
     animation: none !important;
 }
 .attr-container .attr {
-    color: var(--vivi-lilac) !important;
+    color: var(--vivi-attribute-neon) !important;
     text-shadow: 0 0 5px #E2C0FF55, 0 0 12px #B879F244;
 }
 .attr-container .attr.dex { translate: var(--vivi-agi) !important; }
