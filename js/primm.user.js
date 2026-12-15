@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         PANACEA - Primm | Fundo em video
 // @namespace    github.com/Fulminat0/RPG
-// @version      1.3.1
-// @description  Video de fundo, barra de impeto, efeito de conclusao e grimorio, exclusivos da ficha de Primm.
+// @version      1.4.0
+// @description  Video de fundo, barra de impeto, efeito de conclusao, grimorio e galeria de obras, exclusivos da ficha de Primm.
 // @match        https://crisordemparanormal.com/*
 // @run-at       document-idle
 // @grant        none
@@ -1040,7 +1040,8 @@
         const onSheet = location.pathname.split('/')[2] === AGENT;
         const container = onSheet ? document.getElementById(AGENT)?.querySelector('.sheet-tab-container') : null;
         const active = container?.querySelector('.tab-nav-container button.tab.active');
-        const onTab = active?.textContent.trim().toUpperCase() === TAB;
+        // A aba Obras (secao 05) cobre a aba nativa, que continua marcada como ativa.
+        const onTab = active?.textContent.trim().toUpperCase() === TAB && container.dataset.primmWorks !== 'open';
         // Sem o tema no Stylus o livro ficaria sem forma: mantem a lista nativa.
         const themed = getComputedStyle(document.documentElement).getPropertyValue('--primm-book').trim() !== '';
         const wanted = onTab && themed && !listMode;
@@ -1060,6 +1061,584 @@
     document.addEventListener('click', event => {
         if (event.target.closest?.('.tab-nav-container')) requestAnimationFrame(sync);
     });
+    window.addEventListener('popstate', sync);
+    window.setInterval(sync, 500);
+    sync();
+})();
+
+/* 05 — OBRAS: galeria propria da Primm, em uma aba extra.
+   Imagens e textos ficam no IndexedDB deste navegador; nada e enviado ao CRIS.
+   Use "Salvar copia" para levar o acervo a outro computador ou guardar um backup. */
+
+(() => {
+    'use strict';
+
+    // CONFIGURACAO
+    const AGENT = 'Ogweb5PUssPiFXP9s1Mb';
+    const TITLE = 'Obras de arte';
+    const SUBTITLE = 'Coleção e Acervo Paranormal — Primm';
+    const ELEMENTS = ['Sangue', 'Morte', 'Conhecimento', 'Energia', 'Medo'];
+    const TECHNIQUES = ['Pintura a Óleo', 'Aquarela', 'Técnica Mista', 'Pigmento & Sangue', 'Nanquim', 'Carvão', 'Escultura', 'Digital'];
+    const FRAMES = { carmim: 'Carmim', ouro: 'Ouro', bronze: 'Bronze', ebano: 'Ébano' };
+    const MAX_SIDE = 2000;            // lado maior da imagem guardada, em px
+    const KEEP_BELOW = 1.5 * 1048576; // arquivos menores sao guardados como vieram
+    const BACKUP_TYPE = 'primm-obras';
+
+    const frameNames = Object.keys(FRAMES);
+    const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+    function titleFromFile(file) {
+        const name = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 80);
+        return name ? name.charAt(0).toUpperCase() + name.slice(1) : 'Sem título';
+    }
+
+    function el(tag, className, ...children) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        node.append(...children.filter(child => child !== null && child !== undefined));
+        return node;
+    }
+
+    function button(label, className, onClick) {
+        const node = el('button', className, label);
+        node.type = 'button';
+        node.addEventListener('click', onClick);
+        return node;
+    }
+
+    // ---------- 05.1 Acervo (IndexedDB) ----------
+
+    const store = (() => {
+        let connection = null;
+
+        function open() {
+            connection ||= new Promise((resolve, reject) => {
+                const request = indexedDB.open('primm-obras', 1);
+                request.onupgradeneeded = () => request.result.createObjectStore('obras', { keyPath: 'id' });
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => { connection = null; reject(request.error); };
+            });
+            return connection;
+        }
+
+        async function run(mode, action) {
+            const db = await open();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction('obras', mode);
+                const request = action(transaction.objectStore('obras'));
+                transaction.oncomplete = () => resolve(request?.result);
+                transaction.onerror = transaction.onabort = () => reject(transaction.error);
+            });
+        }
+
+        return {
+            all: async () => (await run('readonly', table => table.getAll())).sort((a, b) => a.created - b.created),
+            save: work => run('readwrite', table => table.put(work)),
+            remove: id => run('readwrite', table => table.delete(id))
+        };
+    })();
+
+    // Reduz fotos grandes para o acervo nao lotar o navegador. GIF fica intacto (animacao).
+    async function prepareImage(file) {
+        if (!file.type.startsWith('image/')) throw new Error(`"${file.name}" não é uma imagem.`);
+        let bitmap;
+        try {
+            bitmap = await createImageBitmap(file);
+        } catch (_) {
+            if (file.type === 'image/svg+xml') return file;
+            throw new Error(`Não consegui abrir "${file.name}". Tente salvar como JPG ou PNG.`);
+        }
+        const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+        if (file.type === 'image/gif' || (scale === 1 && file.size <= KEEP_BELOW)) return new Blob([file], { type: file.type });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', .9));
+        return blob && blob.size < file.size ? blob : new Blob([file], { type: file.type });
+    }
+
+    // ---------- 05.2 Estado ----------
+
+    let works = [];
+    let urls = new Map();   // id -> object URL da imagem
+    let query = '';
+    let opened = false;     // aba Obras selecionada
+    let panel = null;
+    let loaded = null;
+
+    function urlOf(work) {
+        if (!urls.has(work.id)) urls.set(work.id, URL.createObjectURL(work.image));
+        return urls.get(work.id);
+    }
+
+    function forget(id) {
+        if (urls.has(id)) URL.revokeObjectURL(urls.get(id));
+        urls.delete(id);
+    }
+
+    async function reload() {
+        works = await store.all();
+        panel?.render();
+    }
+
+    async function persist(work) {
+        await store.save(work);
+        forget(work.id);
+        navigator.storage?.persist?.().catch(() => {});
+        await reload();
+    }
+
+    const explain = error => (error?.name === 'QuotaExceededError'
+        ? 'O navegador está sem espaço para guardar mais imagens.'
+        : error?.message || 'Algo deu errado ao guardar a obra.');
+
+    // Varias imagens de uma vez viram varias obras, com o nome do arquivo como titulo.
+    async function addMany(files) {
+        const failures = [];
+        let added = 0;
+        for (const file of files) {
+            try {
+                const image = await prepareImage(file);
+                await store.save({
+                    id: newId(), created: Date.now() + added, image,
+                    title: titleFromFile(file),
+                    technique: '', elements: [], description: '', frame: frameNames[(works.length + added) % frameNames.length]
+                });
+                added++;
+            } catch (error) {
+                failures.push(explain(error));
+            }
+        }
+        navigator.storage?.persist?.().catch(() => {});
+        await reload();
+        const summary = added ? `${added} ${added === 1 ? 'obra pendurada' : 'obras penduradas'}. Use Inspecionar para completar os dados.` : '';
+        panel?.notify([summary, ...failures].filter(Boolean).join(' '), failures.length > 0);
+    }
+
+    // ---------- 05.3 Pecas visuais ----------
+
+    function framed(work, className = '') {
+        const image = el('img');
+        image.src = urlOf(work);
+        image.alt = work.title;
+        image.draggable = false;
+        const frame = el('div', `primm-frame ${className}`.trim(), image);
+        frame.dataset.frame = frameNames.includes(work.frame) ? work.frame : 'ouro';
+        return frame;
+    }
+
+    const metaOf = work => [work.technique, work.elements.join(' / ')].filter(Boolean).join(' • ');
+
+    function dialog(className, label) {
+        const node = el('dialog', `primm-dialog ${className}`);
+        node.setAttribute('aria-label', label);
+        node.addEventListener('close', () => node.remove());
+        node.addEventListener('mousedown', event => { if (event.target === node) node.close(); });
+        document.body.append(node);
+        return node;
+    }
+
+    // ---------- 05.4 Registrar / editar ----------
+
+    function openForm(work = null, initialFile = null) {
+        const node = dialog('primm-form-dialog', work ? 'Editar obra' : 'Registrar nova obra');
+        const form = el('form', 'primm-form');
+        const error = el('p', 'primm-form-error');
+        error.setAttribute('role', 'alert');
+        let image = work?.image || null;
+        let preview = null;
+
+        const picker = el('input');
+        picker.type = 'file';
+        picker.accept = 'image/*';
+        picker.multiple = !work;
+        picker.hidden = true;
+        const drop = button('', 'primm-drop', () => picker.click());
+
+        const field = (label, input) => el('label', 'primm-field', el('span', '', label), input);
+        const title = el('input');
+        title.maxLength = 80;
+        title.value = work?.title || '';
+        const technique = el('input');
+        technique.maxLength = 60;
+        technique.value = work?.technique || '';
+        technique.setAttribute('list', 'primm-techniques');
+        const suggestions = el('datalist', '', ...TECHNIQUES.map(name => {
+            const option = el('option');
+            option.value = name;
+            return option;
+        }));
+        suggestions.id = 'primm-techniques';
+        const description = el('textarea');
+        description.rows = 4;
+        description.maxLength = 1500;
+        description.value = work?.description || '';
+
+        const choice = (type, name, value, label, checked) => {
+            const input = el('input');
+            Object.assign(input, { type, name, value, checked });
+            return el('label', `primm-choice primm-choice-${plain(value)}`, input, el('span', '', label));
+        };
+        const elements = el('div', 'primm-choices', ...ELEMENTS.map(name =>
+            choice('checkbox', 'element', name, name, !!work?.elements.includes(name))));
+        const current = work?.frame || frameNames[works.length % frameNames.length];
+        const frames = el('div', 'primm-choices', ...frameNames.map(name =>
+            choice('radio', 'frame', name, FRAMES[name], name === current)));
+
+        function showPreview() {
+            drop.replaceChildren();
+            if (preview) URL.revokeObjectURL(preview);
+            preview = image ? URL.createObjectURL(image) : null;
+            if (!preview) {
+                drop.append(el('b', '', 'Escolher imagem'), el('span', '', 'do computador, ou arraste e solte aqui, ou cole com Ctrl/Cmd + V'));
+                return;
+            }
+            const picture = el('img');
+            picture.src = preview;
+            picture.alt = '';
+            const frame = el('div', 'primm-frame', picture);
+            frame.dataset.frame = form.elements.frame?.value || current;
+            drop.append(frame, el('span', '', 'Trocar imagem'));
+        }
+
+        async function take(files) {
+            const list = [...files].filter(file => file.type.startsWith('image/'));
+            error.textContent = list.length ? '' : 'Escolha um arquivo de imagem (JPG, PNG, WEBP ou GIF).';
+            if (!list.length) return;
+            if (list.length > 1 && !work) {
+                node.close();
+                return addMany(list);
+            }
+            try {
+                image = await prepareImage(list[0]);
+                if (!title.value) title.value = titleFromFile(list[0]);
+                showPreview();
+            } catch (problem) {
+                error.textContent = explain(problem);
+            }
+        }
+
+        picker.addEventListener('change', () => { take(picker.files); picker.value = ''; });
+        node.addEventListener('dragover', event => { event.preventDefault(); drop.classList.add('primm-over'); });
+        node.addEventListener('dragleave', () => drop.classList.remove('primm-over'));
+        node.addEventListener('drop', event => {
+            event.preventDefault();
+            drop.classList.remove('primm-over');
+            take(event.dataTransfer.files);
+        });
+        node.addEventListener('paste', event => {
+            if (event.clipboardData.files.length) { event.preventDefault(); take(event.clipboardData.files); }
+        });
+        frames.addEventListener('change', showPreview);
+
+        const submit = el('button', 'button-primary', work ? 'Salvar' : 'Pendurar obra');
+        submit.type = 'submit';
+        form.append(
+            el('h2', '', work ? 'Editar obra' : 'Registrar nova obra'),
+            el('div', 'primm-form-grid',
+                el('div', '', drop, picker, el('div', 'primm-field', el('span', '', 'Moldura'), frames)),
+                el('div', '', field('Título', title), field('Técnica', technique), suggestions,
+                    el('div', 'primm-field', el('span', '', 'Elementos'), elements), field('Descrição e efeito', description))),
+            error,
+            el('div', 'primm-dialog-actions', button('Cancelar', 'primm-ghost', () => node.close()), submit)
+        );
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (!image) return void (error.textContent = 'Falta escolher a imagem da obra.');
+            if (!title.value.trim()) { title.focus(); return void (error.textContent = 'Dê um título para a obra.'); }
+            submit.disabled = true;
+            try {
+                await persist({
+                    id: work?.id || newId(),
+                    created: work?.created || Date.now(),
+                    image,
+                    title: title.value.trim(),
+                    technique: technique.value.trim(),
+                    elements: [...form.querySelectorAll('input[name="element"]:checked')].map(input => input.value),
+                    description: description.value.trim(),
+                    frame: form.elements.frame.value
+                });
+                node.close();
+            } catch (problem) {
+                error.textContent = explain(problem);
+                submit.disabled = false;
+            }
+        });
+        node.addEventListener('close', () => { if (preview) URL.revokeObjectURL(preview); });
+        node.append(form);
+        showPreview();
+        node.showModal();
+        if (initialFile) take([initialFile]);
+    }
+
+    // ---------- 05.5 Inspecionar e exibir ----------
+
+    function openInspect(work) {
+        const node = dialog('primm-inspect', work.title);
+        const remove = button('Apagar', 'primm-ghost primm-danger', async () => {
+            if (!remove.dataset.sure) {
+                remove.dataset.sure = 'true';
+                remove.textContent = 'Apagar mesmo?';
+                setTimeout(() => { delete remove.dataset.sure; remove.textContent = 'Apagar'; }, 4000);
+                return;
+            }
+            await store.remove(work.id);
+            node.close();
+            forget(work.id);
+            reload();
+        });
+        const meta = metaOf(work);
+        node.append(
+            framed(work, 'primm-frame-natural'),
+            el('div', 'primm-inspect-text',
+                el('h2', '', work.title),
+                meta ? el('p', 'primm-work-meta', meta) : null,
+                el('p', 'primm-inspect-description', work.description || 'Sem descrição ainda.'),
+                el('div', 'primm-dialog-actions',
+                    remove,
+                    button('Editar', 'primm-ghost', () => { node.close(); openForm(work); }),
+                    button('Exibir Obra', 'button-primary', () => { node.close(); openExhibit(work); })))
+        );
+        const close = button('×', 'primm-close', () => node.close());
+        close.setAttribute('aria-label', 'Fechar');
+        node.append(close);
+        node.showModal();
+    }
+
+    // Tela cheia, sem nada da ficha: boa para compartilhar a tela com a mesa.
+    function openExhibit(work) {
+        const list = visible().some(item => item.id === work.id) ? visible() : works;
+        let index = list.findIndex(item => item.id === work.id);
+        const node = dialog('primm-exhibit', 'Exibição');
+        const wall = el('div', 'primm-wall');
+        function show() {
+            const item = list[index];
+            const meta = metaOf(item);
+            wall.replaceChildren(
+                framed(item, 'primm-frame-natural'),
+                el('div', 'primm-plaque', el('strong', '', item.title), meta ? el('span', '', meta) : null)
+            );
+        }
+        const step = amount => { index = (index + amount + list.length) % list.length; show(); };
+        const close = button('×', 'primm-close', () => node.close());
+        close.setAttribute('aria-label', 'Fechar');
+        node.append(wall, close);
+        if (list.length > 1) {
+            const previous = button('‹', 'primm-arrow primm-arrow-left', () => step(-1));
+            const next = button('›', 'primm-arrow primm-arrow-right', () => step(1));
+            previous.setAttribute('aria-label', 'Obra anterior');
+            next.setAttribute('aria-label', 'Próxima obra');
+            node.append(previous, next);
+            node.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft') step(-1);
+                if (event.key === 'ArrowRight') step(1);
+            });
+        }
+        wall.addEventListener('click', event => { if (event.target === wall) node.close(); });
+        show();
+        node.showModal();
+    }
+
+    // ---------- 05.6 Copia de seguranca ----------
+
+    const toDataUrl = blob => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+    });
+
+    async function exportBackup() {
+        if (!works.length) return panel?.notify('Ainda não há obras para salvar.');
+        const items = [];
+        for (const work of works) items.push({ ...work, image: await toDataUrl(work.image) });
+        const link = el('a');
+        link.href = URL.createObjectURL(new Blob([JSON.stringify({ type: BACKUP_TYPE, version: 1, items })], { type: 'application/json' }));
+        link.download = `obras-primm-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+        panel?.notify(`Cópia com ${works.length} ${works.length === 1 ? 'obra' : 'obras'} salva nos downloads.`);
+    }
+
+    async function importBackup(file) {
+        try {
+            const data = JSON.parse(await file.text());
+            if (data?.type !== BACKUP_TYPE || !Array.isArray(data.items)) throw new Error();
+            const text = (value, limit) => String(value ?? '').slice(0, limit);
+            let count = 0;
+            for (const item of data.items) {
+                if (!/^data:image\/[\w.+-]+;base64,/.test(item?.image || '')) continue;
+                const id = text(item.id, 60) || newId();
+                await store.save({
+                    id,
+                    created: Number(item.created) || Date.now(),
+                    image: await (await fetch(item.image)).blob(),
+                    title: text(item.title, 80) || 'Sem título',
+                    technique: text(item.technique, 60),
+                    elements: ELEMENTS.filter(name => item.elements?.includes?.(name)),
+                    description: text(item.description, 1500),
+                    frame: frameNames.includes(item.frame) ? item.frame : 'ouro'
+                });
+                forget(id);
+                count++;
+            }
+            await reload();
+            panel?.notify(`${count} ${count === 1 ? 'obra restaurada' : 'obras restauradas'}.`);
+        } catch (_) {
+            panel?.notify('Esse arquivo não é uma cópia do acervo.', true);
+        }
+    }
+
+    // ---------- 05.7 Painel da aba ----------
+
+    function visible() {
+        const words = plain(query).split(/\s+/).filter(Boolean);
+        return works.filter(work => {
+            const text = plain([work.title, work.technique, ...work.elements, work.description].join(' '));
+            return words.every(word => text.includes(word));
+        });
+    }
+
+    function card(work) {
+        const meta = metaOf(work);
+        const picture = framed(work);
+        picture.addEventListener('click', () => openInspect(work));
+        return el('article', 'primm-work',
+            picture,
+            el('h3', '', work.title),
+            meta ? el('p', 'primm-work-meta', meta) : null,
+            work.description ? el('p', 'primm-work-description', work.description) : null,
+            el('div', 'primm-work-actions',
+                button('Inspecionar', 'primm-ghost primm-icon-search', () => openInspect(work)),
+                button('Exibir Obra', 'primm-ghost primm-icon-open', () => openExhibit(work))));
+    }
+
+    function createPanel() {
+        const root = el('section', 'primm-works');
+        root.setAttribute('aria-label', TITLE);
+        const grid = el('div', 'primm-works-grid');
+        const notice = el('p', 'primm-works-notice');
+        notice.setAttribute('role', 'status');
+        const filter = el('input', 'primm-works-filter');
+        filter.type = 'search';
+        filter.placeholder = 'Filtrar obras...';
+        filter.setAttribute('aria-label', 'Filtrar obras');
+        filter.value = query;
+        filter.addEventListener('input', () => { query = filter.value; render(); });
+        const restore = el('input');
+        restore.type = 'file';
+        restore.accept = '.json,application/json';
+        restore.hidden = true;
+        restore.addEventListener('change', () => { if (restore.files[0]) importBackup(restore.files[0]); restore.value = ''; });
+
+        root.append(
+            el('header', 'primm-works-header', el('h2', '', TITLE), el('p', '', SUBTITLE)),
+            grid,
+            notice,
+            el('footer', 'primm-works-footer', button('+ Registrar Nova Obra', 'button-primary', () => openForm()), filter),
+            el('div', 'primm-works-backup', button('Salvar cópia', '', exportBackup), button('Restaurar cópia', '', () => restore.click()), restore)
+        );
+        root.addEventListener('dragover', event => {
+            if (![...event.dataTransfer.types].includes('Files')) return;
+            event.preventDefault();
+            root.classList.add('primm-over');
+        });
+        root.addEventListener('dragleave', event => { if (!root.contains(event.relatedTarget)) root.classList.remove('primm-over'); });
+        root.addEventListener('drop', event => {
+            event.preventDefault();
+            root.classList.remove('primm-over');
+            const files = [...event.dataTransfer.files].filter(file => file.type.startsWith('image/'));
+            if (files.length === 1) openForm(null, files[0]);
+            else if (files.length) addMany(files);
+        });
+
+        let timer = 0;
+        function notify(message, isError = false) {
+            clearTimeout(timer);
+            notice.textContent = message;
+            notice.classList.toggle('primm-error', isError);
+            timer = setTimeout(() => { notice.textContent = ''; }, isError ? 9000 : 6000);
+        }
+
+        function render() {
+            const list = visible();
+            const scroll = grid.scrollTop;
+            if (list.length) {
+                grid.replaceChildren(...list.map(card));
+            } else if (works.length) {
+                grid.replaceChildren(el('p', 'primm-works-empty', 'Nenhuma obra encontrada com esse filtro.'));
+            } else {
+                const first = button('', 'primm-works-first', () => openForm());
+                const frame = el('div', 'primm-frame', el('span', '', '+'));
+                frame.dataset.frame = 'ouro';
+                first.append(frame, el('b', '', 'Pendurar a primeira obra'), el('span', '', 'Clique para escolher uma imagem do computador, ou arraste aqui.'));
+                grid.replaceChildren(first);
+            }
+            grid.scrollTop = scroll;
+        }
+
+        render();
+        return { root, render, notify };
+    }
+
+    // ---------- 05.8 Aba e sincronia com a SPA ----------
+
+    function setOpen(value) {
+        opened = value;
+        sync();
+    }
+
+    function ensureTab(container) {
+        const model = container.querySelector('.tab-nav-container button.tab:not(.primm-works-tab)');
+        if (!model) return null;
+        let tab = container.querySelector('.primm-works-tab');
+        if (!tab) {
+            tab = model.cloneNode(false); // herda o escopo de CSS do CRIS, sem eventos
+            tab.className = 'tab primm-works-tab';
+            tab.type = 'button';
+            tab.textContent = 'OBRAS';
+            tab.addEventListener('click', () => setOpen(true));
+            model.parentElement.append(tab);
+        }
+        tab.classList.toggle('primm-selected', opened);
+        return tab;
+    }
+
+    function sync() {
+        const onSheet = location.pathname.split('/')[2] === AGENT;
+        const container = onSheet ? document.getElementById(AGENT)?.querySelector('.sheet-tab-container') : null;
+        // Sem o tema no Stylus a galeria ficaria sem forma: nem mostra a aba.
+        const themed = getComputedStyle(document.documentElement).getPropertyValue('--primm-frame-ouro').trim() !== '';
+        const tab = container && themed ? ensureTab(container) : null;
+        if (!tab) {
+            if (container) container.querySelector('.primm-works-tab')?.remove();
+            opened = opened && !!container && themed;
+        }
+        if (!tab || !opened) {
+            panel?.root.remove();
+            panel = null;
+            if (container) delete container.dataset.primmWorks;
+            return;
+        }
+        if (panel && container.contains(panel.root)) return;
+        panel?.root.remove();
+        container.dataset.primmWorks = 'open';
+        panel = createPanel();
+        container.append(panel.root);
+        loaded ||= reload().catch(() => {
+            loaded = null;
+            panel?.notify('O navegador bloqueou o armazenamento local (janela anônima?). As obras não poderão ser guardadas.', true);
+        });
+    }
+
+    // Fase de captura: fecha a galeria antes de o CRIS e o grimorio tratarem o clique.
+    document.addEventListener('click', event => {
+        const tab = event.target.closest?.('.tab-nav-container button.tab');
+        if (opened && tab && !tab.classList.contains('primm-works-tab')) setOpen(false);
+    }, true);
     window.addEventListener('popstate', sync);
     window.setInterval(sync, 500);
     sync();
