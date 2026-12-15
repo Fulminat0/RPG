@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.10
+@version      1.7.12
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -81,6 +81,20 @@
     --vivi-int: 0px 0px;
     --vivi-pre: -4px 5px;
     --vivi-vig: 1px 5px;
+
+    --vivi-trained: #00FF79;
+    --vivi-veteran: #26C4FF;
+    --vivi-expert: #FFBA00;
+
+    --vivi-filter-text: #F6E7FF;
+    --vivi-filter-placeholder: #D7A7FF;
+    --vivi-filter-border: #C248FF99;
+
+    --vivi-skill-name-text: #F7EAFF;
+    --vivi-skill-data-text: #F2E6FF;
+    --vivi-skill-bonus-text: #FFD8FA;
+    --vivi-skill-training-text: #44FF72;
+    --vivi-skill-other-text: #6FD0FF;
 }
 
 /* 02 — NEBULOSA, ESTRELAS E CABEÇALHO */
@@ -500,11 +514,6 @@ button.customize-button:not(:disabled):hover {
 
 
 /* 11 — ASTRAL REVERIE: contraste e acabamento */
-:root {
-    --vivi-trained: #00FF79;
-    --vivi-veteran: #26C4FF;
-    --vivi-expert: #FFBA00;
-}
 
 /* As cores de treino continuam distintas, inclusive nos campos numéricos. */
 .skills-table :is(.green-text, .text-green, .trained, .skill-trained) {
@@ -770,17 +779,6 @@ button.customize-button:not(:disabled):hover {
 }
 
 /* 15 — LIMPEZA DAS CORES DAS PERÍCIAS + FILTROS */
-:root {
-    --vivi-filter-text: #F6E7FF;
-    --vivi-filter-placeholder: #D7A7FF;
-    --vivi-filter-border: #C248FF99;
-
-    --vivi-skill-name-text: #F7EAFF;
-    --vivi-skill-data-text: #F2E6FF;
-    --vivi-skill-bonus-text: #FFD8FA;
-    --vivi-skill-training-text: #44FF72;
-    --vivi-skill-other-text: #6FD0FF;
-}
 
 /* FILTROS: "Filtrar itens" e "Filtrar ataques" */
 :is(.filter-input, input[placeholder*="Filtrar"], input[placeholder*="filtrar"]) {
@@ -863,16 +861,15 @@ button.customize-button:not(:disabled):hover {
 .skills-table tbody td:nth-child(2) .naked-button.left span {
     color: inherit !important;
 }
-}
 
 /* 16 — RETRATO GRANDE (estilo "arte de fundo") */
 :root {
-    --vivi-portrait-w: 440px;       /* largura da imagem */
-    --vivi-portrait-h: 560px;       /* altura da imagem */
-    --vivi-portrait-x: -70px;       /* move para esquerda (-) / direita (+) */
-    --vivi-portrait-y: -45px;       /* move para cima (-) / baixo (+) */
-    --vivi-portrait-opacity: .95;   /* 1 = totalmente visível */
-    --vivi-portrait-fade: 22%;      /* tamanho do esmaecido nas bordas */
+    --vivi-portrait-w: 450px;
+    --vivi-portrait-h: 480px;
+    --vivi-portrait-x: -330px;
+    --vivi-portrait-y: -40px;
+    --vivi-portrait-opacity: .80;
+    --vivi-portrait-fade: 30%;
 }
 
 /* Põe estrelas e nebulosa atrás do retrato */
@@ -925,14 +922,4 @@ body::before, body::after { z-index: -2 !important; }
     opacity: var(--vivi-portrait-opacity);
     filter: saturate(1.1) contrast(1.05);
 }
-
-
-/* 16 — RETRATO GRANDE (estilo "arte de fundo") */
-:root {
-    --vivi-portrait-w: 450px;
-    --vivi-portrait-h: 480px;
-    --vivi-portrait-x: -330px;
-    --vivi-portrait-y: -40px;
-    --vivi-portrait-opacity: .80;
-    --vivi-portrait-fade: 30%;
 }
