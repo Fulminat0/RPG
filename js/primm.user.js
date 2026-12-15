@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         PANACEA - Primm | Fundo em video
 // @namespace    github.com/Fulminat0/RPG
-// @version      1.0.0
-// @description  Video de fundo exclusivo da ficha de Primm.
+// @version      1.2.0
+// @description  Video de fundo, barra de impeto e efeito de conclusao, exclusivos da ficha de Primm.
 // @match        https://crisordemparanormal.com/*
 // @run-at       document-idle
 // @grant        none
@@ -10,6 +10,8 @@
 // @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/js/primm.user.js
 // @downloadURL  https://raw.githubusercontent.com/Fulminat0/RPG/main/js/primm.user.js
 // ==/UserScript==
+
+/* 01 — FUNDO EM VIDEO */
 
 (() => {
     'use strict';
@@ -153,4 +155,415 @@
     // O CRIS usa navegacao SPA; detecta mudancas de rota sem interferir no Vue.
     window.setInterval(sync, 500);
     sync();
+})();
+
+/* 02 — IMPETO DO ARTISTA: dano acumulado rumo ao objetivo da Primm */
+
+(() => {
+    'use strict';
+
+    // CONFIGURACAO
+    const AGENT = 'Ogweb5PUssPiFXP9s1Mb';
+    const LABEL = 'ÍMPETO DO ARTISTA';
+    const DONE = 'ÍMPETO CONCLUÍDO!';
+    const GOAL = 100;
+    const STEPS = [-5, -1, 1, 5]; // « ‹ › »
+    const KEY = `primm-impeto-${AGENT}`;
+
+    const clamp = value => Math.max(0, Math.min(GOAL, Math.trunc(Number(value) || 0)));
+    let total = read();
+    let bar = null;
+
+    function read() {
+        try { return clamp(localStorage.getItem(KEY)); } catch (_) { return 0; }
+    }
+
+    function set(value) {
+        const before = total;
+        total = clamp(value);
+        try { localStorage.setItem(KEY, String(total)); } catch (_) {}
+        render();
+        publish(before < GOAL && total === GOAL);
+    }
+
+    // Estado compartilhado com o CSS (atributo) e com a secao 03 (evento).
+    // celebrate so e verdadeiro no instante em que a meta e alcancada.
+    function publish(celebrate = false) {
+        const state = !bar ? '' : total === GOAL ? 'complete' : 'active';
+        const html = document.documentElement;
+        if (state) html.dataset.primmImpeto = state;
+        else delete html.dataset.primmImpeto;
+        document.dispatchEvent(new CustomEvent('primm:impeto', { detail: { total, goal: GOAL, celebrate } }));
+    }
+
+    // "+12" soma, "-3" subtrai, "40" define o total. Texto invalido nao altera nada.
+    function parse(text) {
+        const clean = text.replace(/\s+/g, '');
+        if (!/^[+-]?\d+$/.test(clean)) return total;
+        return /^[+-]/.test(clean) ? total + Number(clean) : Number(clean);
+    }
+
+    function render() {
+        if (!bar) return;
+        const { root, fill, input, buttons, status } = bar;
+        root.dataset.value = String(total);
+        root.toggleAttribute('data-complete', total === GOAL);
+        status.textContent = total === GOAL ? DONE : '';
+        fill.style.width = `${total / GOAL * 100}%`;
+        input.value = String(total);
+        buttons.forEach((button, i) => {
+            button.disabled = STEPS[i] < 0 ? total === 0 : total === GOAL;
+        });
+    }
+
+    // Clona uma barra nativa: herda marcacao, icones e escopo de CSS do CRIS
+    // sem depender dos hashes do build. cloneNode nao copia os eventos do Vue.
+    function build(source) {
+        const root = source.cloneNode(true);
+        const label = root.querySelector('.info-bar-label');
+        const fill = root.querySelector('.info-bar-fill');
+        const [input, goal] = root.querySelectorAll('.info-bar-input');
+        const buttons = [...root.querySelectorAll('.info-bar-button')];
+        if (!label || !fill || !input || !goal || buttons.length !== STEPS.length) return null;
+
+        root.classList.add('primm-impeto');
+        root.setAttribute('role', 'group');
+        root.setAttribute('aria-label', LABEL);
+        label.textContent = LABEL;
+        fill.style.backgroundColor = '#1c6670'; // reserva, caso o Stylus esteja desligado
+
+        input.type = 'text';
+        input.inputMode = 'text';
+        input.autocomplete = 'off';
+        input.disabled = false;
+        input.readOnly = false;
+        input.title = 'Digite +12 para somar, -3 para subtrair ou um número para definir o total';
+        input.setAttribute('aria-label', `Dano acumulado, de ${GOAL}`);
+        input.addEventListener('focus', () => input.select());
+        input.addEventListener('change', () => set(parse(input.value)));
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Escape') input.value = String(total);
+            if (event.key === 'Enter' || event.key === 'Escape') input.blur();
+        });
+
+        goal.type = 'text';
+        goal.value = String(GOAL);
+        goal.disabled = false;
+        goal.readOnly = true;
+        goal.tabIndex = -1;
+        goal.setAttribute('aria-label', 'Objetivo');
+
+        buttons.forEach((button, i) => {
+            const step = STEPS[i];
+            const caption = `${step > 0 ? 'Somar' : 'Subtrair'} ${Math.abs(step)} de dano`;
+            button.type = 'button';
+            button.title = caption;
+            button.setAttribute('aria-label', caption);
+            button.addEventListener('click', () => set(total + step));
+        });
+        const status = document.createElement('div');
+        status.className = 'primm-impeto-status';
+        status.setAttribute('role', 'status');
+        root.append(status);
+        return { root, fill, input, buttons, status };
+    }
+
+    function sync() {
+        const onSheet = location.pathname.split('/')[2] === AGENT;
+        const wrapper = onSheet && document.getElementById(AGENT)?.querySelector('.info-bar-wrapper');
+        if (!wrapper) {
+            if (!bar) return;
+            bar.root.remove();
+            bar = null;
+            publish();
+            return;
+        }
+        if (bar && wrapper.contains(bar.root)) return;
+
+        const natives = [...wrapper.querySelectorAll('.info-bar-container:not(.panacea-infc, .primm-impeto)')];
+        const source = natives.find(el =>
+            el.querySelector('.info-bar-label')?.textContent.trim().toUpperCase() === 'ESFORÇO'
+        ) || natives.at(-1);
+        if (!source) return;
+
+        bar?.root.remove();
+        bar = build(source);
+        if (!bar) return;
+        source.after(bar.root);
+        render();
+        publish();
+    }
+
+    // Mantem duas abas da ficha com o mesmo total.
+    window.addEventListener('storage', event => {
+        if (event.key !== KEY) return;
+        total = read();
+        render();
+        publish();
+    });
+    window.addEventListener('popstate', sync);
+    // Mesmo criterio da secao 01: a SPA pode trocar de rota ou recriar a ficha.
+    window.setInterval(sync, 500);
+    sync();
+})();
+
+/* 03 — EFEITO DE CONCLUSAO: energia na barra e fumaca ao redor da paleta.
+   Escuta o estado publicado pela secao 02; nada roda enquanto o impeto nao estiver completo. */
+
+(() => {
+    'use strict';
+
+    const root = document.documentElement;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const FPS = 40;
+    const TAU = Math.PI * 2;
+    const CYAN = '72,226,222';
+    const GOLD = '255,190,92';
+    const RED = '255,62,70';
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+
+    // Fita de luz: poligono afilado nas pontas, somado em camadas (halo -> nucleo).
+    function ribbon(ctx, point, width, color, alpha, layers) {
+        const N = 34;
+        const pts = Array.from({ length: N + 1 }, (_, i) => point(i / N));
+        for (const [scale, opacity, tone] of layers) {
+            const left = [];
+            const right = [];
+            pts.forEach(([x, y], i) => {
+                const [ax, ay] = pts[Math.max(0, i - 1)];
+                const [bx, by] = pts[Math.min(N, i + 1)];
+                const length = Math.hypot(bx - ax, by - ay) || 1;
+                const half = width * scale * Math.sin(Math.PI * i / N) ** 1.3 / 2;
+                const nx = -(by - ay) / length * half;
+                const ny = (bx - ax) / length * half;
+                left.push([x + nx, y + ny]);
+                right.unshift([x - nx, y - ny]);
+            });
+            ctx.beginPath();
+            [...left, ...right].forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+            ctx.closePath();
+            ctx.fillStyle = `rgba(${tone || color},${alpha * opacity})`;
+            ctx.fill();
+        }
+    }
+
+    const ENERGY = [[7, .05], [4, .10], [2.1, .24], [1, .75], [.4, .9, '255,250,235']];
+    const SMOKE = [[7, .016], [2.8, .028], [.7, .15]];
+
+    // Faiscas reaproveitadas; spawn define a posicao de nascimento.
+    function sparks(count, spawn) {
+        const reset = (p, age) => Object.assign(p, spawn(), {
+            vx: rand(-9, 9), vy: rand(-22, -4), life: rand(1.2, 3.2), age,
+            size: rand(.7, 2), color: pick([CYAN, CYAN, GOLD, GOLD, RED]), phase: rand(0, TAU)
+        });
+        const pool = Array.from({ length: count }, () => reset({}, rand(0, 3)));
+        return (ctx, dt, level) => pool.forEach(p => {
+            p.age += dt;
+            if (p.age > p.life) reset(p, 0);
+            p.x += (p.vx + Math.sin(p.age * 3 + p.phase) * 8) * dt;
+            p.y += p.vy * dt;
+            spark(ctx, p, Math.sin(Math.PI * Math.min(1, p.age / p.life)) * level);
+        });
+    }
+
+    function spark(ctx, p, alpha) {
+        const angle = Math.atan2(p.vy, p.vx);
+        for (const [scale, opacity] of [[3.2, .14], [1, .95]]) {
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, p.size * scale * 1.5, p.size * scale * .8, angle, 0, TAU);
+            ctx.fillStyle = `rgba(${p.color},${alpha * opacity})`;
+            ctx.fill();
+        }
+    }
+
+    // --- Cenas: recebem o tamanho do elemento hospedeiro (w, h) ---
+
+    function barScene(w, h) {
+        // [x0, x1, altura relativa, amplitude, ondas, fase, velocidade, cor, largura]
+        const waves = [
+            [-54, 44, .30, 17, 1.0, 0.4, 1.1, CYAN, 3.4], [-46, 92, .95, 12, .9, 2.2, .9, CYAN, 2.6],
+            [-16, 118, .12, 16, 1.1, 5.2, 1.4, GOLD, 2.5], [44, 158, .98, 10, .9, 1.2, 1.2, GOLD, 2],
+            [-34, 46, .62, 9, 1.3, 3.1, 1.7, GOLD, 1.6],
+            [w - 118, w + 24, .18, 17, 1.1, 1.0, -1.3, GOLD, 2.6], [w - 152, w - 26, .92, 13, 1.0, 4.0, -1.1, GOLD, 2.1],
+            [w - 84, w + 42, .88, 15, 1.0, 2.6, -1.2, RED, 2.2], [w - 66, w + 52, .34, 16, 1.0, 5.6, -.9, CYAN, 3],
+            [w - 142, w - 6, .04, 9, 1.2, .2, -1.5, CYAN, 1.9]
+        ];
+        const ambient = sparks(34, () => {
+            const side = Math.random() < .5 ? rand(-48, w * .26) : rand(w * .74, w + 48);
+            return { x: side, y: rand(-8, h + 16) };
+        });
+        return (ctx, t, dt, level) => {
+            waves.forEach(([x0, x1, y, amp, turns, phase, speed, color, width], i) => {
+                const flicker = .78 + .22 * Math.sin(t * 2.3 + i * 1.9);
+                ribbon(ctx, s => [
+                    x0 + (x1 - x0) * s,
+                    y * h + amp * Math.sin(TAU * turns * s + phase + t * speed) * (.35 + .65 * Math.sin(Math.PI * s))
+                        + 2.5 * Math.sin(s * 15 - t * 2.2 + phase)
+                ], width, color, flicker * level, ENERGY);
+            });
+            ambient(ctx, dt, level);
+        };
+    }
+
+    function paletteScene(w, h) {
+        // [angulo inicial, final, afastamento da borda, cor, intensidade]; 0 = direita, sentido horario
+        const wisps = [
+            [-128, -78, .03, CYAN, .8], [-162, -122, .02, RED, 1], [-48, -8, .04, CYAN, 1],
+            [2, 42, .04, CYAN, 1], [34, 66, .03, RED, 1], [112, 150, .04, CYAN, 1], [160, 190, -.06, CYAN, .9]
+        ].map(([a, b, ...rest]) => [a * TAU / 360, b * TAU / 360, ...rest]);
+        const edge = (angle, scale) => [
+            w * .5 + Math.cos(angle) * w * .49 * scale,
+            h * .5 + Math.sin(angle) * h * .485 * scale
+        ];
+        const ambient = sparks(30, () => {
+            const [x, y] = edge(rand(0, TAU), rand(.98, 1.12));
+            return { x, y };
+        });
+        return (ctx, t, dt, level) => {
+            wisps.forEach(([a0, a1, gap, color, power], i) => {
+                const breath = .75 + .25 * Math.sin(t * .9 + i * 2.1);
+                for (let j = 0; j < 9; j++) {
+                    ribbon(ctx, s => edge(
+                        a0 + (a1 - a0) * s + .05 * Math.sin(t * .5 + i),
+                        1 + gap + .05 * Math.sin(s * 5 + t * .8 + i * 1.7 + j * .11)
+                            + j * .0125 * Math.sin(s * 6 - t * .6 + i + j * .08) + .07 * s * s
+                    ), 3, color, power * breath * level, SMOKE);
+                }
+            });
+            ambient(ctx, dt, level);
+        };
+    }
+
+    // --- Canvas preso a um elemento da ficha, com margem para o brilho vazar ---
+
+    function createAura(selector, padX, padY, scene, blur = 0) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.className = 'primm-aura';
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.cssText = `position:absolute;left:${-padX}px;top:${-padY}px;pointer-events:none;z-index:2;`
+            + (blur ? `filter:blur(${blur}px);` : '');
+        let draw = null;
+        let width = 0;
+        let height = 0;
+        let burst = [];
+        let flash = 0;
+
+        function attach() {
+            const host = document.querySelector(selector);
+            if (!host) return false;
+            if (canvas.parentNode !== host) host.append(canvas);
+            const w = host.clientWidth;
+            const h = host.clientHeight;
+            if (!w || !h) return false;
+            if (w !== width || h !== height || !draw) {
+                width = w;
+                height = h;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round((w + padX * 2) * dpr);
+                canvas.height = Math.round((h + padY * 2) * dpr);
+                canvas.style.width = `${w + padX * 2}px`;
+                canvas.style.height = `${h + padY * 2}px`;
+                ctx.setTransform(dpr, 0, 0, dpr, padX * dpr, padY * dpr);
+                draw = scene(w, h);
+            }
+            return true;
+        }
+
+        function celebrate(count) {
+            flash = 1;
+            burst = Array.from({ length: count }, () => {
+                const angle = rand(0, TAU);
+                const speed = rand(40, 190);
+                return {
+                    x: width * rand(.15, .85), y: height * rand(.2, .8),
+                    vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed * .7 - 30,
+                    age: 0, life: rand(.7, 1.8), size: rand(1, 2.8), color: pick([CYAN, CYAN, GOLD, RED])
+                };
+            });
+        }
+
+        function paint(t, dt, level) {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(-padX, -padY, width + padX * 2, height + padY * 2);
+            ctx.globalCompositeOperation = 'lighter';
+            draw(ctx, t, dt, level);
+            if (flash > .01) {
+                // Elipse ajustada ao canvas: o clarao termina antes da borda.
+                const rx = width / 2 + padX;
+                const ry = height / 2 + padY;
+                ctx.save();
+                ctx.translate(width / 2, height / 2);
+                ctx.scale(rx, ry);
+                const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+                glow.addColorStop(0, `rgba(190,255,250,${.75 * flash})`);
+                glow.addColorStop(.5, `rgba(72,226,222,${.28 * flash})`);
+                glow.addColorStop(1, 'rgba(72,226,222,0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(-1, -1, 2, 2);
+                ctx.restore();
+                flash *= Math.exp(-dt * 3.4);
+            }
+            burst = burst.filter(p => {
+                p.age += dt;
+                p.vy += 70 * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                if (p.age < p.life) spark(ctx, p, 1 - p.age / p.life);
+                return p.age < p.life;
+            });
+        }
+
+        return { attach, paint, celebrate, detach: () => canvas.remove() };
+    }
+
+    const auras = [
+        createAura('.primm-impeto .info-bar', 58, 44, barScene),
+        createAura('.attr-container .image-container', 48, 42, paletteScene, .7)
+    ];
+    let frame = 0;
+    let last = 0;
+    let level = 0;
+
+    const complete = () => root.dataset.primmImpeto === 'complete';
+
+    function loop(now) {
+        frame = requestAnimationFrame(loop);
+        const dt = (now - last) / 1000;
+        if (dt < 1 / FPS) return;
+        last = now;
+        const step = Math.min(dt, .1);
+        level += ((complete() ? 1 : 0) - level) * Math.min(1, step * 3);
+        if (!complete() && level < .02) return stop();
+        auras.forEach(aura => aura.attach() && aura.paint(now / 1000, step, level));
+    }
+
+    function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        level = 0;
+        auras.forEach(aura => aura.detach());
+    }
+
+    function update(event) {
+        if (motion.matches) {
+            // Movimento reduzido: um unico quadro parado, sem loop nem explosao.
+            stop();
+            if (complete()) auras.forEach(aura => aura.attach() && aura.paint(4, 0, 1));
+            return;
+        }
+        if (!complete()) return; // o loop, se ativo, esmaece e para sozinho
+        if (!frame) {
+            last = performance.now();
+            frame = requestAnimationFrame(loop);
+        }
+        if (event?.detail?.celebrate) {
+            auras.forEach((aura, i) => aura.attach() && aura.celebrate(i ? 50 : 90));
+        }
+    }
+
+    document.addEventListener('primm:impeto', update);
+    motion.addEventListener('change', update);
+    update();
 })();
