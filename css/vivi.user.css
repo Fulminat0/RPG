@@ -864,3 +864,64 @@ button.customize-button:not(:disabled):hover {
     color: inherit !important;
 }
 }
+
+/* 16 — RETRATO GRANDE (estilo "arte de fundo") */
+:root {
+    --vivi-portrait-w: 440px;       /* largura da imagem */
+    --vivi-portrait-h: 560px;       /* altura da imagem */
+    --vivi-portrait-x: -70px;       /* move para esquerda (-) / direita (+) */
+    --vivi-portrait-y: -45px;       /* move para cima (-) / baixo (+) */
+    --vivi-portrait-opacity: .95;   /* 1 = totalmente visível */
+    --vivi-portrait-fade: 22%;      /* tamanho do esmaecido nas bordas */
+}
+
+/* Põe estrelas e nebulosa atrás do retrato */
+body::before, body::after { z-index: -2 !important; }
+
+/* Mantém o espaço original do retrato pequeno, para a ficha não deslocar */
+.profile-picture-container {
+    position: relative !important;
+    min-width: 88px;
+    min-height: 90px;
+}
+.profile-picture-container .button-naked { position: static !important; }
+
+/* Moldura vira uma área grande, sem borda */
+.profile-picture-container .button-naked > div:has(> img.profile-picture) {
+    position: absolute !important;
+    top: var(--vivi-portrait-y);
+    left: var(--vivi-portrait-x);
+    width: var(--vivi-portrait-w) !important;
+    height: var(--vivi-portrait-h) !important;
+    z-index: -1;
+    border: none !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    /* Esmaece as quatro bordas */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 var(--vivi-portrait-fade), #000 calc(100% - var(--vivi-portrait-fade)), transparent),
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent, #000 var(--vivi-portrait-fade), #000 calc(100% - var(--vivi-portrait-fade)), transparent),
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* Remove a moldura iridescente antiga */
+.profile-picture-container .button-naked > div:has(> img.profile-picture)::after {
+    display: none !important;
+}
+
+.profile-picture-container img.profile-picture {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: var(--vivi-portrait-opacity);
+    filter: saturate(1.1) contrast(1.05);
+}
