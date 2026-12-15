@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.12
+@version      1.7.13
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -922,4 +922,54 @@ body::before, body::after { z-index: -2 !important; }
     opacity: var(--vivi-portrait-opacity);
     filter: saturate(1.1) contrast(1.05);
 }
+
+
+/* 17 — AVATAR DO CABEÇALHO: restaura o tamanho e o recorte originais
+   Este ajuste atua somente na imagem do cabeçalho; o retrato grande
+   da personagem, definido no bloco 16, permanece inalterado. */
+.header .profile-picture-container {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+}
+
+.header .profile-picture-container .button-naked {
+    position: relative !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.header .profile-picture-container .button-naked > div:has(> img.profile-picture) {
+    position: relative !important;
+    inset: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    z-index: auto !important;
+    overflow: hidden !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: none !important;
+    box-shadow: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+.header .profile-picture-container .button-naked > div:has(> img.profile-picture)::after {
+    display: none !important;
+}
+
+.header .profile-picture-container img.profile-picture,
+.header img.profile-picture {
+    display: block !important;
+    width: 44px !important;
+    height: 44px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: none !important;
+    border-radius: 50% !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
 }
