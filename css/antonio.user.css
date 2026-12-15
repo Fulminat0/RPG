@@ -1,15 +1,15 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Antônio
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.2
-@description  Tema de personagem para C.R.I.S.
+@version      2.0.0
+@description  Antônio Ravena — estratigrafia, Parasita Cinéreo e a ordem absoluta da Magistrada.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/antonio.user.css
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/4yvJUFYfwpDRdnB1mw8k") {
 /* ANTÔNIO RAVENA — PARASITA CINÉREO / MASCARA
-   Aplicar somente à URL da ficha no Stylus. Não contém IDs de personagens.
+   Escopo exclusivo pela URL da ficha no Stylus.
    Requer o userscript compartilhado (panacea.user.js) e seu toggle data-antonio-mask.
    Ajustes de paleta, imagens e movimento nas seções 01 e 02.
    Substitui integralmente o CSS anterior. */
@@ -161,22 +161,22 @@
 
 /* 02 — MODO MAGISTRADA | PALETA E CONFIGURAÇÕES */
 :root[data-antonio-mask="on"] {
-    /* Preto, amarelo emissivo e ouro */
-    --divino-fundo: #080806;
-    --divino-painel: #121008;
-    --divino-painel-claro: #201a0c;
-    --divino-luz: #fff75a;
-    --divino-nucleo: #fffdd2;
-    --divino-ouro: #d5aa29;
-    --divino-ouro-escuro: #8d6e20;
-    --divino-texto: #f8edbd;
-    --divino-texto-suave: #d6c48b;
-    --divino-vida: #b58a24;
-    --divino-sanidade: #f5df39;
-    --divino-esforco: #c4a232;
+    /* Obsidiana, marfim luminoso e ouro ritualístico */
+    --divino-fundo: #090908;
+    --divino-painel: #12110e;
+    --divino-painel-claro: #211d15;
+    --divino-luz: #f8df91;
+    --divino-nucleo: #fff8e4;
+    --divino-ouro: #cfa957;
+    --divino-ouro-escuro: #8b6c35;
+    --divino-texto: #f5ebd4;
+    --divino-texto-suave: #c9b68c;
+    --divino-vida: #9e7531;
+    --divino-sanidade: #d9b969;
+    --divino-esforco: #b29867;
     --divino-metal: linear-gradient(110deg, var(--divino-ouro-escuro), var(--divino-ouro) 28%, var(--divino-luz) 50%, var(--divino-ouro) 73%, var(--divino-ouro-escuro));
-    --divino-glow: 7px;
-    --divino-glow-wide: 20px;
+    --divino-glow: 5px;
+    --divino-glow-wide: 13px;
     --divino-selo: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/magistrada.svg");
     --divino-selo-size: 100%;
     --divino-selo-x: 0px;
@@ -224,7 +224,7 @@
     --selo-pintura: radial-gradient(circle, var(--divino-nucleo), var(--divino-luz) 55%, var(--divino-ouro));
     --selo-animation: none;
     --idle-animation: none;
-    --atributos-filtro: invert(1) sepia(1) saturate(2.5);
+    --atributos-filtro: invert(1) sepia(1) saturate(1.5);
 
     /* Toggle: fundo escuro, contorno e texto luminosos */
     --toggle-bg: var(--divino-fundo);
@@ -284,8 +284,11 @@ body { background: transparent !important; }
     padding-bottom: 4px;
 }
 
-:root,
-:is(body, button, input, select, textarea, table, th, td, label, span, div) {
+:root, body {
+    font-family: var(--antonio-font);
+    letter-spacing: var(--antonio-letter-spacing);
+}
+.sheet-wrapper :is(button,input,select,textarea,table,th,td,label) {
     font-family: var(--antonio-font) !important;
     letter-spacing: var(--antonio-letter-spacing);
 }
@@ -736,7 +739,350 @@ body { background: transparent !important; }
     text-shadow: 0 0 5px color-mix(in srgb, var(--divino-luz) 33%, transparent) !important;
 }
 
-/* 10 — ACESSIBILIDADE */
+/* 10 — CADERNO DE CAMPO / DIREÇÃO ARTÍSTICA.
+   O modo sem máscara é um arquivo arqueológico, não um laboratório.
+   Estratos, coordenadas, escala gráfica e bronze são ornamentos;
+   os dados originais e todos os controles continuam sendo os do CRIS. */
+:root {
+    --antonio-display: Georgia, "Times New Roman", serif;
+    --antonio-ui: "Segoe UI", Arial, sans-serif;
+    --antonio-mono: "Special Elite", "Courier New", monospace;
+    --antonio-paper: color-mix(in srgb,#35271d,#192331 var(--antonio-corruption));
+    --antonio-leather: color-mix(in srgb,#251b15,#101923 var(--antonio-corruption));
+    --antonio-rule: color-mix(in srgb,#a08058,#7593b3 var(--antonio-corruption));
+    --antonio-faint: color-mix(in srgb,#b7946030,#82aee52a var(--antonio-corruption));
+    --antonio-accent: color-mix(in srgb,#e5c295,#c5e5ff var(--antonio-corruption));
+    --antonio-space: 14px;
+    --antonio-heading: "ANTÔNIO RAVENA  /  ARQUIVO DE CAMPO";
+    --antonio-mode-caption: "ARQUEOLOGIA  ·  REGISTRO INDIVIDUAL";
+    --antonio-section-stats: "01 / ANTROPOLOGIA FÍSICA";
+    --antonio-section-skills: "02 / ÍNDICE DE COMPETÊNCIAS";
+    --antonio-section-tab: "03 / CADERNO DE OCORRÊNCIAS";
+    --antonio-strata: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c2a077%22%20stroke-width%3D%22.75%22%3E%3Cpath%20d%3D%22M-40%2015Q90%2062%20170%2028T350%2030T520%2010%20M-40%2033Q90%2080%20170%2046T350%2048T520%2028%20M-40%2053Q90%20100%20170%2066T350%2068T520%2048%20M-40%2076Q90%20123%20170%2089T350%2091T520%2071%20M-40%20104Q90%20151%20170%20117T350%20119T520%2099%20M-40%20132Q90%20179%20170%20145T350%20147T520%20127%20M-40%20161Q90%20208%20170%20174T350%20176T520%20156%20M-40%20187Q90%20234%20170%20200T350%20202T520%20182%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --antonio-compass: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c4a37a%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22112%22%20stroke-dasharray%3D%221%207%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2299%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2291%22%20stroke-dasharray%3D%223%205%22%2F%3E%3Cpath%20d%3D%22M120%206V234M6%20120H234M42%2042L198%20198M42%20198L198%2042%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M120%2016L135%20105%20224%20120%20135%20135%20120%20224%20105%20135%2016%20120%20105%20105Z%22%20opacity%3D%22.6%22%2F%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2210%22%20fill%3D%22%23c4a37a%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22120%22%20y%3D%2235%22%3EN%3C%2Ftext%3E%3Ctext%20x%3D%22120%22%20y%3D%22211%22%3ES%3C%2Ftext%3E%3Ctext%20x%3D%2234%22%20y%3D%22123%22%3EO%3C%2Ftext%3E%3Ctext%20x%3D%22206%22%20y%3D%22123%22%3EL%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --antonio-mandala: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9aa65%22%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22190%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22178%22%20stroke-dasharray%3D%222%206%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22158%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22120%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M200%2010L390%20200%20200%20390%2010%20200Z%20M200%2042L358%20200%20200%20358%2042%20200Z%20M66%2066H334V334H66Z%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M200%2010V390M10%20200H390M66%2066L334%20334M66%20334L334%2066%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2210%22%20r%3D%224%22%20fill%3D%22%23c9aa65%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22200%22%20r%3D%224%22%20fill%3D%22%23c9aa65%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22390%22%20r%3D%224%22%20fill%3D%22%23c9aa65%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%22200%22%20r%3D%224%22%20fill%3D%22%23c9aa65%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --antonio-corner: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2052%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9aa65%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M1%2051V1H51M6%2040V6H40M11%2027V11H27M1%2024L24%201M6%2034L34%206%22%2F%3E%3Cpath%20d%3D%22M12%2012L19%205%2026%2012%2019%2019Z%22%20fill%3D%22%23c9aa65%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --antonio-panel-shadow: 0 6px 22px #0005;
+    --antonio-stat-heading: "MORFOLOGIA / LEVANTAMENTO";
+    --antonio-empty: "∴";
+    color-scheme: dark;
+}
+:root:not([data-antonio-mask="on"]):is([data-panacea-infc="1"],[data-panacea-infc="2"]) {
+    --antonio-mode-caption:"PARASITA CINÉREO  /  VESTÍGIOS";
+}
+:root:not([data-antonio-mask="on"]):is([data-panacea-infc="3"],[data-panacea-infc="4"],[data-panacea-infc="5"]) {
+    --antonio-mode-caption:"PARASITA CINÉREO  /  ANOMALIA";
+}
+.main-content {
+    width:calc(100% - 40px) !important; max-width:1550px !important; margin-inline:auto !important;
+}
+.sheet-wrapper {width:100%;max-width:100%;margin:18px auto 26px !important;}
+.sheet-wrapper .sheet-header {
+    position:relative; min-height:128px; height:auto !important;
+    box-sizing:border-box; padding:44px 18px 15px;
+    margin:0 0 var(--antonio-space) !important;
+    border:1px solid var(--antonio-rule);
+    border-top:3px double var(--antonio-accent);
+    background:linear-gradient(90deg,var(--antonio-leather),var(--antonio-paper));
+    box-shadow:var(--antonio-panel-shadow);
+}
+.sheet-wrapper .sheet-header::before {
+    content:var(--antonio-heading); position:absolute; top:12px; left:18px;
+    color:var(--antonio-accent); font:700 15px/1.25 var(--antonio-display);
+    letter-spacing:.1em; pointer-events:none;
+}
+.sheet-wrapper .sheet-header::after {
+    content:var(--antonio-mode-caption); position:absolute; top:16px;right:18px;
+    color:var(--color-off-white); font:10px/1.1 var(--antonio-mono);
+    letter-spacing:.07em;pointer-events:none;
+}
+.sheet-wrapper .sheet-header-container {flex:1;min-width:0;width:auto !important;max-width:100%;gap:14px;}
+.sheet-wrapper .header-info-container {flex:1;min-width:0;width:auto !important;}
+.sheet-wrapper .header-info-row {flex-wrap:wrap;gap:10px;}
+.sheet-wrapper .profile-picture-container {flex:0 0 auto;}
+.sheet-wrapper .profile-picture {
+    width:74px !important;height:74px !important;object-fit:cover;
+    border:1px solid var(--antonio-rule);border-radius:1px !important;
+}
+.sheet-wrapper .info-line h3 {
+    color:var(--antonio-accent) !important;font:600 10px var(--antonio-mono);
+    letter-spacing:.08em;
+}
+.sheet-wrapper .sheet-input {
+    color:var(--color-white) !important;min-width:0;background:transparent !important;
+    border-bottom-color:var(--antonio-rule) !important;
+}
+.sheet-wrapper .character-sheet {
+    display:grid !important;grid-template-columns:minmax(310px,1.03fr) minmax(300px,.95fr) minmax(350px,1.32fr);
+    grid-template-areas:"body skills record";align-items:start;gap:var(--antonio-space);
+}
+.character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab) {
+    position:relative;min-width:0 !important;width:100% !important;max-width:none !important;
+    max-height:none !important;box-sizing:border-box;padding:13px;margin:0 !important;
+    border:1px solid var(--antonio-rule);border-top:3px double var(--antonio-accent);
+    background-color:var(--antonio-paper);box-shadow:var(--antonio-panel-shadow);
+}
+.character-sheet > .sheet-stats {grid-area:body;}
+.character-sheet > .sheet-skills {grid-area:skills;}
+.character-sheet > .sheet-tab {grid-area:record;}
+.character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab)::before {
+    display:block;color:var(--antonio-accent);font:700 11px/1.3 var(--antonio-mono);
+    letter-spacing:.09em;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--antonio-rule);
+}
+.character-sheet > .sheet-stats::before {content:var(--antonio-section-stats);}
+.character-sheet > .sheet-skills::before {content:var(--antonio-section-skills);}
+.character-sheet > .sheet-tab::before {content:var(--antonio-section-tab);}
+.sheet-wrapper :is(.sheet-stats-container,.sheet-tab-container,.skills-container,.info-view,.info-bar-wrapper,.info-row,.info-row1,.info-bar-container) {
+    width:100% !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box;margin-inline:0 !important;
+}
+.sheet-wrapper :is(.sheet-stats-container,.sheet-tab-container,.skills-container) {padding:0 !important;}
+.sheet-wrapper .info-view {background:transparent !important;}
+.sheet-wrapper .info-row1 {gap:6px;flex-wrap:wrap;}
+.sheet-wrapper .desl-container {margin-inline:0 !important;}
+.sheet-wrapper .defense-container {max-width:100%;gap:8px;flex-wrap:wrap;}
+.sheet-wrapper .other-defenses-container {min-width:0;flex:1 1 auto;}
+/* Escala gráfica de campo e rosa dos ventos em torno da arte já existente. */
+.attr-container {
+    position:relative;isolation:isolate;justify-content:center;
+    padding:19px 6px 8px;margin:0 0 9px;box-sizing:border-box;
+    border:1px solid var(--antonio-rule);
+    background:radial-gradient(ellipse at center,var(--antonio-faint),transparent 65%);
+}
+.attr-container::before {
+    content:var(--antonio-stat-heading);position:absolute;left:7px;top:5px;
+    color:var(--antonio-accent);font:9px var(--antonio-mono);pointer-events:none;
+}
+.attr-container::after {
+    content:"";position:absolute;inset:21px 8px 8px;z-index:-1;pointer-events:none;
+    background:var(--antonio-compass) center / contain no-repeat;opacity:.24;
+}
+.attr-container > .image-container {max-width:100%;margin-inline:auto;}
+.attr-container .attr {font-family:var(--antonio-display) !important;}
+/* Marcas de régua independentes do preenchimento real. */
+.sheet-wrapper .info-bar-wrapper {gap:12px !important;}
+.info-bar-container:not(.panacea-infc) .info-bar-label {
+    font:600 11px/1.2 var(--antonio-mono) !important;letter-spacing:.09em;text-align:left !important;margin-bottom:4px;
+}
+.info-bar-container:not(.panacea-infc) .info-bar {
+    width:100% !important;height:40px !important;max-width:100%;box-sizing:border-box;
+    border:1px solid var(--antonio-rule) !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-fill {
+    top:0 !important;height:100% !important;box-shadow:inset -2px 0 var(--antonio-accent) !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar::after {
+    background:
+      repeating-linear-gradient(90deg,var(--antonio-accent) 0 1px,transparent 1px 10%) top / 100% 4px no-repeat,
+      repeating-linear-gradient(90deg,var(--antonio-accent) 0 1px,transparent 1px 10%) bottom / 100% 4px no-repeat;
+    opacity:.5;z-index:1;
+}
+.info-bar .info-bar-components {
+    position:relative;z-index:2;box-sizing:border-box;height:100% !important;padding:0 4px !important;gap:3px;align-items:center;
+}
+.info-bar .inputs-container {
+    background:var(--antonio-leather) !important;border:1px solid var(--antonio-rule);
+    flex:0 1 auto;min-width:0;gap:0;padding:0 4px !important;border-radius:1px;
+}
+.sheet-wrapper .info-bar .info-bar-input {
+    width:3ch !important;min-width:0;height:26px !important;box-sizing:content-box;padding:0 1px !important;
+    color:var(--color-white) !important; background:transparent !important;text-shadow:none !important;
+    font:600 14px var(--antonio-mono) !important;text-align:left;
+}
+.sheet-wrapper .info-bar .info-bar-input.left-input {text-align:right;}
+.info-bar .input-divider {flex:none;color:var(--color-white) !important;}
+.info-bar .buttons-container {flex:0 0 auto;gap:3px !important;}
+.info-bar .info-bar-button {
+    width:24px !important;height:30px !important;padding:0 !important;
+    background:var(--antonio-leather) !important;border-radius:1px;color:var(--color-white) !important;
+}
+.info-bar .info-bar-button img {width:17px !important;height:17px !important;filter:brightness(0) invert(1) !important;}
+.info-bar .info-bar-button:not(:disabled):hover {background:var(--color-light-black) !important;}
+/* Catálogo: o nível de treino continua identificável por cor. */
+.skills-title {display:none !important;}
+.skills-container .skills-table {width:100% !important;table-layout:auto;border-spacing:0 2px;}
+.skills-table th {font:600 10px var(--antonio-mono) !important;white-space:nowrap;letter-spacing:0 !important;}
+.skills-table tbody td {padding-block:3px;}
+.skills-table tbody tr:nth-child(odd) td {background:var(--antonio-faint) !important;}
+.skills-table tbody tr:hover td {background:color-mix(in srgb,var(--antonio-rule) 22%,transparent) !important;}
+.skills-table td[style*="#fff"] :is(span,h3,input,button:not(.dropdown-content-button)) {color:var(--color-white) !important;}
+.skills-table td[style*="#3d8b40"] :is(span,h3,input,button:not(.dropdown-content-button)) {color:#c9d8a2 !important;font-weight:600;}
+.skills-table td[style*="#0a69b7"] :is(span,h3,input,button:not(.dropdown-content-button)) {color:var(--antonio-accent) !important;font-weight:700;}
+.skills-table .underline-input,.skills-table .dropdown-underline {border-bottom:1px solid var(--antonio-rule) !important;}
+.skills-table .roll-button img {opacity:.8;}
+.skills-table tr:hover .roll-button img {opacity:1;}
+.table-caption {color:var(--color-off-white) !important;}
+.sheet-tab .tab-nav-container.no-gap {display:flex;flex-wrap:wrap;gap:4px !important;margin-bottom:10px;}
+.sheet-tab .tab-nav-container > button.tab {
+    flex:1 1 auto;min-width:0;padding:8px 6px !important;white-space:nowrap;
+    border:1px solid var(--antonio-rule) !important;
+    background:var(--antonio-leather) !important;font-size:10px !important;
+}
+.sheet-tab .tab-nav-container > button.tab.active {
+    background:var(--antonio-accent) !important;color:#231a12 !important;
+    border-color:var(--antonio-accent) !important;
+}
+.sheet-wrapper .sheet-tab-container > .tab {height:auto !important;min-height:0;max-height:none !important;overflow-y:visible !important;padding-right:0 !important;box-sizing:border-box;}
+.sheet-wrapper .roll-dices-container {width:100% !important;box-sizing:border-box;margin:8px 0 !important;padding:9px;border:1px solid var(--antonio-rule);background:var(--antonio-leather);}
+.sheet-wrapper .roll-dice-input {min-width:0;flex:1;width:auto;color:var(--color-white) !important;background:transparent !important;}
+.sheet-wrapper .no-content {display:grid;justify-items:center;align-content:center;gap:12px;min-height:140px;margin:12px 0 0 !important;padding:20px 8px;box-sizing:border-box;}
+.sheet-wrapper .no-content::before {content:var(--antonio-empty);font:32px var(--antonio-display);color:var(--antonio-accent);opacity:.7;}
+.sheet-wrapper .no-content h3 {margin:0 !important;text-align:center;font:400 15px var(--antonio-display) !important;color:var(--color-off-white) !important;}
+.sheet-card-list .card {border:1px solid var(--antonio-rule);border-left:3px double var(--antonio-accent);background-color:var(--antonio-leather) !important;}
+.sheet-card-list .card .title {font-family:var(--antonio-display) !important;}
+.sheet-wrapper .toggle-button-container:has(.toggle-button-img) {height:26px !important;margin:4px 0 8px !important;justify-content:center;}
+.sheet-wrapper .toggle-button-img {height:26px !important;width:auto !important;max-width:100%;object-fit:contain;}
+/* Caderno em camadas: discretas linhas topográficas só no modo mortal. */
+:root:not([data-antonio-mask="on"]) .sheet-header {
+    background:linear-gradient(90deg,var(--antonio-leather) 0%,transparent 65%),var(--antonio-strata) right center / 460px auto no-repeat,var(--antonio-paper);
+}
+:root:not([data-antonio-mask="on"]) .character-sheet > .sheet-skills {
+    background-image:repeating-linear-gradient(0deg,transparent 0 24px,var(--antonio-faint) 24px 25px);
+}
+:root:not([data-antonio-mask="on"]) .sheet-header .profile-picture {
+    filter:sepia(.25);
+}
+/* 11 — MAGISTRADA / ORDEM ABSOLUTA.
+   A mesma ficha vira uma composição litúrgica. Preto de obsidiana, ouro e marfim;
+   a decoração é estática, simétrica e sem animação de pulsação. */
+:root[data-antonio-mask="on"] {
+    --antonio-paper:#15130f;
+    --antonio-leather:#0b0b09;
+    --antonio-rule:var(--divino-ouro-escuro);
+    --antonio-faint:#d6bd8320;
+    --antonio-accent:var(--divino-luz);
+    --antonio-display:Georgia,"Times New Roman",serif;
+    --antonio-mono:Georgia,"Times New Roman",serif;
+    --antonio-heading:"M A G I S T R A D A";
+    --antonio-mode-caption:"CONHECIMENTO  /  ORDEM ABSOLUTA";
+    --antonio-section-stats:"I  ·  A FORMA";
+    --antonio-section-skills:"II  ·  O CONHECIMENTO";
+    --antonio-section-tab:"III  ·  A VONTADE";
+    --antonio-stat-heading:"O SELO";
+    --antonio-empty:"◇";
+    --antonio-panel-shadow:0 0 0 3px #0b0b09,0 0 0 4px #8b6c3566,0 10px 26px #0008;
+    --divino-icon-filter:brightness(0) saturate(100%) invert(88%) sepia(23%) saturate(790%) hue-rotate(345deg);
+    background-image:
+      radial-gradient(ellipse at 50% 0%,#6a4a2229,transparent 65%),
+      linear-gradient(90deg,#080807,#17140e 50%,#080807) !important;
+    background-size:100% 100% !important;
+}
+:root[data-antonio-mask="on"] .sheet-wrapper .sheet-header {
+    min-height:175px;padding:76px 20px 16px;
+    border:3px double var(--divino-ouro);text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 40%,#6c4e252b,transparent 66%),
+      linear-gradient(90deg,#0c0c0a,#1b1812 50%,#0c0c0a);
+}
+:root[data-antonio-mask="on"] .sheet-wrapper .sheet-header::before {
+    top:13px;left:0;right:0;text-align:center;
+    font:400 clamp(20px,2.9vw,40px)/1.05 var(--antonio-display);
+    letter-spacing:.16em;color:var(--divino-nucleo);
+    text-shadow:0 0 14px #cfa95755;
+}
+:root[data-antonio-mask="on"] .sheet-wrapper .sheet-header::after {
+    top:52px;left:0;right:0;text-align:center;font:10px var(--antonio-display);
+    letter-spacing:.24em;color:var(--divino-luz);
+}
+:root[data-antonio-mask="on"] .sheet-wrapper .sheet-header .info-line {text-align:left;}
+:root[data-antonio-mask="on"] .sheet-wrapper .profile-picture {
+    border:2px solid var(--divino-ouro);border-radius:50% !important;filter:grayscale(1) sepia(.3);
+}
+:root[data-antonio-mask="on"] .profile-picture-container {outline:0;box-shadow:none;}
+:root[data-antonio-mask="on"] .sheet-wrapper .character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab) {
+    border:3px double var(--divino-ouro-escuro);
+    background:
+      var(--antonio-corner) left 3px top 3px / 32px 32px no-repeat,
+      linear-gradient(180deg,#201a11,#10100d 230px);
+    padding:14px;
+}
+:root[data-antonio-mask="on"] .character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab)::before {
+    text-align:center;font:600 12px/1.3 var(--antonio-display);letter-spacing:.13em;
+    border-bottom:1px solid var(--divino-ouro-escuro);color:var(--divino-nucleo);
+}
+:root[data-antonio-mask="on"] .attr-container {
+    border:0;background:radial-gradient(circle,#cfa95719,transparent 70%);padding:18px 3px 9px;
+}
+:root[data-antonio-mask="on"] .attr-container::before {
+    text-align:center;left:0;right:0;color:var(--divino-luz);letter-spacing:.24em;font-size:10px;
+}
+:root[data-antonio-mask="on"] .attr-container::after {
+    background:var(--antonio-mandala) center / 96% auto no-repeat;
+    inset:18px 0 4px;opacity:.65;
+}
+:root[data-antonio-mask="on"] .attr-container > .image-container {
+    filter:drop-shadow(0 0 4px #f8df9140) !important;
+}
+:root[data-antonio-mask="on"] .attr-container .attr {
+    font-family:var(--antonio-display) !important;font-weight:500 !important;
+    color:var(--divino-nucleo) !important;text-shadow:0 1px 4px #000 !important;
+}
+:root[data-antonio-mask="on"] .info-bar-container:not(.panacea-infc) .info-bar-label {
+    text-align:center !important;font:600 12px/1.3 var(--antonio-display) !important;letter-spacing:.14em;
+}
+:root[data-antonio-mask="on"] .info-bar-container:not(.panacea-infc) .info-bar {
+    border:3px double var(--divino-ouro-escuro) !important;border-radius:1px !important;
+    background:#0b0b09 !important;
+}
+:root[data-antonio-mask="on"] .info-bar-container:not(.panacea-infc) .info-bar-fill {
+    background-image:linear-gradient(180deg,#fff8e466,transparent 45%,#36230e44),
+      repeating-linear-gradient(135deg,transparent 0 9px,#fff8e419 9px 10px) !important;
+    background-size:100% 100% !important;
+    box-shadow:inset -3px 0 var(--divino-nucleo) !important;
+}
+:root[data-antonio-mask="on"] .info-bar .inputs-container {
+    border:1px solid var(--divino-ouro);background:#0b0b09 !important;
+}
+:root[data-antonio-mask="on"] .info-bar .info-bar-button img {
+    filter:var(--divino-icon-filter) !important;
+}
+:root[data-antonio-mask="on"] .skills-table tbody tr:nth-child(odd) td {background:#d6bd830c !important;}
+:root[data-antonio-mask="on"] .skills-table td[style*="#fff"] :is(span,h3,input,button:not(.dropdown-content-button)) {color:var(--divino-texto-suave) !important;}
+:root[data-antonio-mask="on"] .skills-table td[style*="#3d8b40"] :is(span,h3,input,button:not(.dropdown-content-button)) {color:var(--divino-texto) !important;}
+:root[data-antonio-mask="on"] .skills-table td[style*="#0a69b7"] :is(span,h3,input,button:not(.dropdown-content-button)) {color:var(--divino-luz) !important;font-weight:700;}
+:root[data-antonio-mask="on"] .sheet-tab .tab-nav-container > button.tab {
+    font-family:var(--antonio-display) !important;letter-spacing:.07em;
+    border:1px solid var(--divino-ouro-escuro) !important;background:#100e0b !important;
+}
+:root[data-antonio-mask="on"] .sheet-tab .tab-nav-container > button.tab.active {
+    background:linear-gradient(110deg,#ae8843,#f4dda1,#c6a15c) !important;
+    color:#241b0b !important;border-color:var(--divino-ouro) !important;
+    text-shadow:none !important;
+}
+:root[data-antonio-mask="on"] .sheet-card-list .card {
+    background:#15130e !important;border:3px double var(--divino-ouro-escuro);
+}
+:root[data-antonio-mask="on"] .sheet-card-list .card .title {color:var(--divino-nucleo) !important;letter-spacing:.06em;}
+:root[data-antonio-mask="on"] .panacea-mask-button {
+    background:linear-gradient(110deg,#b48c44,#f2d99a,#c9a45c) !important;
+    border:3px double #251b0b !important;box-shadow:none !important;text-shadow:none !important;
+}
+:root[data-antonio-mask="on"] .panacea-mask-button :is(.panacea-mask-state,.panacea-mask-title) {color:#241b0b !important;}
+:root[data-antonio-mask="on"] .panacea-mask-button:hover {background:#fff0c0 !important;}
+:root[data-antonio-mask="on"] .panacea-biohazard-icon.active {animation:none !important;}
+:root[data-antonio-mask="on"] .attr-container > .image-container,
+:root[data-antonio-mask="on"] .attr-container > .image-container::before {animation:none !important;transition:none !important;}
+:is(button,a,input,textarea,select):focus-visible {outline:2px solid var(--antonio-accent) !important;outline-offset:2px;}
+/* 12 — Responsividade: evita as margens e larguras fixas do layout nativo. */
+@media (max-width:1200px) {
+    .main-content {width:calc(100% - 24px) !important;}
+    .sheet-wrapper .character-sheet {grid-template-columns:minmax(280px,1fr) minmax(300px,1fr);grid-template-areas:"body skills" "record record";}
+}
+@media (max-width:700px) {
+    :root {--antonio-space:10px;}
+    .main-content {width:calc(100% - 16px) !important;}
+    .sheet-wrapper .character-sheet {grid-template-columns:minmax(0,1fr);grid-template-areas:"body" "skills" "record";}
+    .sheet-wrapper .sheet-header {padding:55px 9px 10px;flex-wrap:wrap;}
+    .sheet-wrapper .sheet-header::before {top:9px;left:9px;font-size:12px;}
+    .sheet-wrapper .sheet-header::after {top:29px;left:9px;right:auto;font-size:9px;}
+    .sheet-wrapper .sheet-header-container {flex-wrap:wrap;}
+    .sheet-wrapper .header-info-row {gap:5px;}
+    .sheet-wrapper .info-bar .info-bar-button {width:22px !important;}
+    :root[data-antonio-mask="on"] .sheet-wrapper .sheet-header {padding:67px 9px 10px;}
+    :root[data-antonio-mask="on"] .sheet-wrapper .sheet-header::before {left:0;right:0;top:12px;font-size:22px;letter-spacing:.09em;}
+    :root[data-antonio-mask="on"] .sheet-wrapper .sheet-header::after {top:41px;left:0;right:0;letter-spacing:.12em;font-size:9px;}
+}
+
+/* 13 — ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
     :root { transition: none !important; }
     .attr-container > .image-container,
