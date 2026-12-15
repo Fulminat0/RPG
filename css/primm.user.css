@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.2.1
+@version      1.3.0
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -339,3 +339,170 @@ html body #app .info-view {
     .sheet-tab button,.sheet-card-list .card { transition: none !important; }
 }
 }
+
+
+/* 08 — Direção visual: referência gótica em madeira, bronze e pergaminho. */
+:root {
+    --primm-ink: #100d0b;
+    --primm-umber: #211711;
+    --primm-earth: #493326;
+    --primm-blood: #71352f;
+    --primm-carmine: #a65b49;
+    --primm-copper: #b69a70;
+    --primm-canvas: #ead9bd;
+    --primm-muted: #c4ad8c;
+    --primm-line: #806746;
+    --primm-panel: linear-gradient(135deg,rgba(54,39,27,.94),rgba(24,18,14,.96) 68%,rgba(67,43,29,.92));
+    --color-primary: #9d5140 !important;
+    --color-secondary: #ead9bd !important;
+    --color-tertiary: #b69a70 !important;
+    --color-smoky-black: #100d0b !important;
+    --color-black: #211711 !important;
+    --color-light-black: #38291e !important;
+    --color-dark-gray: #38291e !important;
+    --color-gray: #806746 !important;
+    --color-white: #ead9bd !important;
+    --color-off-white: #c4ad8c !important;
+    --color-health: #873d35 !important;
+    --color-sanity: #625d78 !important;
+    --color-effort: #a16b42 !important;
+    --primm-background-shade: .48;
+    --primm-background-blur: 3px;
+}
+html, body, #app {
+    color: #ead9bd !important;
+}
+html body #app {
+    background:
+      radial-gradient(ellipse at 50% 42%,rgba(17,12,8,.10),rgba(12,8,6,.55) 90%),
+      linear-gradient(90deg,rgba(12,8,6,.18),rgba(12,8,6,.36)) !important;
+}
+.header[data-v-bd6683af] {
+    background: linear-gradient(90deg,rgba(24,17,12,.98),rgba(55,39,27,.96) 52%,rgba(23,16,12,.98)) !important;
+    border-bottom: 1px solid #a88a5c !important;
+    box-shadow: 0 3px 14px #08060499 !important;
+}
+.header-line[data-v-bd6683af] {
+    background: linear-gradient(90deg,#493326,#b69a70,#6e4933,#b69a70,#493326) !important;
+    height: 2px !important;
+}
+:is(.skills-title,.sheet-subtitle) {
+    color: #e8d3ae !important;
+    border-color: #8f7650 !important;
+    text-shadow: 0 1px 4px #090604 !important;
+}
+.skills-title {
+    background: linear-gradient(90deg,transparent,rgba(132,94,54,.48),transparent) !important;
+}
+.sheet-subtitle {
+    background: linear-gradient(90deg,#8e7048,rgba(142,112,72,.15),transparent) left bottom / 100% 1px no-repeat !important;
+}
+.sheet-tab .tab-nav-container > button.tab {
+    color: #c6b18f !important;
+    border-bottom: 1px solid transparent !important;
+    border-radius: 2px !important;
+}
+.sheet-tab .tab-nav-container > button.tab.active {
+    color: #f0dfc0 !important;
+    background: linear-gradient(180deg,rgba(133,91,53,.42),rgba(44,29,20,.20)) !important;
+    border-bottom: 2px solid #c3a16b !important;
+    text-shadow: 0 1px 3px #090604 !important;
+}
+.sheet-tab .tab-nav-container > button.tab:not(.active):hover {
+    color: #f0dfc0 !important;
+    background: rgba(145,111,69,.16) !important;
+}
+:is(.sheet-tab button.button-primary,.sheet-tab button.button-secondary,button.customize-button) {
+    color: #f0dfc0 !important;
+    background: linear-gradient(180deg,#80603d,#4a3323 55%,#302117) !important;
+    border: 1px solid #b69a70 !important;
+    border-radius: 5px !important;
+    box-shadow: inset 0 1px #f4dfb455,0 2px 7px #08060499 !important;
+}
+:is(.sheet-tab button.button-primary,.sheet-tab button.button-secondary,button.customize-button):not(:disabled):hover {
+    background: linear-gradient(180deg,#9b754a,#60432d 60%,#39271b) !important;
+    border-color: #e0c28a !important;
+    box-shadow: 0 0 9px #c3a16b55 !important;
+}
+.sheet-card-list .card {
+    background: linear-gradient(110deg,rgba(83,61,42,.94),rgba(35,26,19,.96)) !important;
+    border: 1px solid #92764f !important;
+    border-left: 3px solid #a65b49 !important;
+    border-radius: 5px !important;
+    box-shadow: inset 0 0 0 1px #d2b78318,0 3px 10px #08060477 !important;
+}
+.sheet-card-list .card:hover {
+    border-color: #c3a16b !important;
+    box-shadow: 0 0 10px #b69a7033 !important;
+}
+.sheet-card-list .card .title {
+    color: #ead9bd !important;
+}
+.skills-table {
+    background: rgba(24,19,14,.76) !important;
+}
+.skills-table :is(tr,td,th) {
+    border-color: #80674688 !important;
+}
+.skills-table tbody tr:nth-child(odd) td { background: rgba(100,76,49,.24) !important; }
+.skills-table tbody tr:nth-child(even) td { background: rgba(22,17,13,.46) !important; }
+.skills-table thead th {
+    color: #d8bd8c !important;
+    background: linear-gradient(90deg,#4b3626,#302218) !important;
+}
+.skills-table tbody tr:hover td {
+    background: rgba(158,119,69,.28) !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar {
+    border: 1px solid #a58a60 !important;
+    background: #17110d !important;
+}
+.info-bar-container:not(.panacea-infc) .info-bar-fill {
+    background-image: linear-gradient(180deg,#ffffff24,transparent 42%,#00000035) !important;
+}
+.info-bar-container .info-bar-label {
+    color: #ead9bd !important;
+}
+.info-view .info-line {
+    background: linear-gradient(90deg,rgba(100,74,48,.32),transparent 90%) !important;
+    border-left: 2px solid #a58a6077 !important;
+}
+.info-view .info-line:focus-within {
+    border-left-color: #d2b783 !important;
+    background-color: rgba(139,103,60,.18) !important;
+}
+:is(input,textarea,select) {
+    color: #ead9bd !important;
+    border-color: #806746 !important;
+}
+:is(input,textarea)::placeholder { color: #bda886 !important; }
+.sheet-tab textarea {
+    background: rgba(29,21,15,.92) !important;
+    border-color: #806746 !important;
+}
+.profile-picture-container .button-naked > div:has(> img.profile-picture) {
+    outline: 1px solid #c3a16b !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 0 6px #2b1e15,0 0 0 7px #a58a60aa,0 7px 22px #080604aa !important;
+}
+.profile-picture-container img.profile-picture {
+    filter: saturate(.86) sepia(.12) contrast(1.06) !important;
+}
+.attr-container .attr-image {
+    filter: sepia(.75) saturate(1.1) hue-rotate(350deg) drop-shadow(0 2px 4px #100b08) !important;
+}
+.attr-container .attr {
+    color: #ead9bd !important;
+    text-shadow: 0 1px 4px #080604,0 0 7px #a58a6044 !important;
+}
+.inventory-info-container {
+    background: linear-gradient(120deg,rgba(68,48,31,.82),rgba(28,20,15,.88)) !important;
+    border: 1px solid #806746 !important;
+}
+:is(.p-dialog,.p-dialog-header,.p-dialog-content,.p-dialog-footer,.p-dropdown-panel) {
+    background-color: #261b13 !important;
+    color: #ead9bd !important;
+    border-color: #806746 !important;
+}
+:root * { scrollbar-color: #806746 #211711 !important; }
+::selection { color: #fff0d6 !important; background: #754337 !important; }
