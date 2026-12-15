@@ -916,8 +916,8 @@ body::before, body::after { z-index: -2 !important; }
 }
 
 .profile-picture-container img.profile-picture {
-    width: 100% !important;
-    height: 100% !important;
+    width: 50% !important;
+    height: 50% !important;
     object-fit: cover !important;
     object-position: center top !important;
     border: none !important;
