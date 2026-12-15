@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.4.0
+@version      1.4.1
 @description  Atelier gotico — madeira, bronze, pergaminho e pigmentos. Exclusivo de Primm.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -94,57 +94,51 @@ html:not([data-primm-video]) body #app .info-view {
     background: transparent !important;
 }
 
-/* 03 — Retrato unico, integrado ao painel de atributos.
-   Sem imagem duplicada no body::before. O avatar original continua disponivel
-   se a estrutura do CRIS nao corresponder ao seletor do painel. */
-html body #app .info-view:has(.attr-container) {
+/* 03 — Retrato da Primm no painel superior esquerdo.
+   A imagem fica ancorada no proprio container de atributos, que existe na ficha,
+   evitando depender de um .info-view que pode nao envolver esse painel. */
+html body #app .attr-container {
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
 }
-html body #app .info-view:has(.attr-container)::before {
+html body #app .attr-container::before {
     content: "";
     position: absolute;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
-    top: 0;
-    left: -18px;
-    width: calc(100% + 18px);
-    height: var(--primm-portrait-height);
+    top: -108px;
+    left: -112px;
+    width: 520px;
+    height: 570px;
     background-image:
-        linear-gradient(90deg,rgba(16,13,11,.02) 0%,rgba(16,13,11,.08) 58%,rgba(16,13,11,.78) 100%),
-        linear-gradient(180deg,rgba(16,13,11,.05) 0%,rgba(16,13,11,.02) 55%,rgba(16,13,11,.94) 100%),
+        linear-gradient(90deg,rgba(16,13,11,.20) 0%,rgba(16,13,11,.12) 55%,rgba(16,13,11,.72) 100%),
+        linear-gradient(180deg,rgba(16,13,11,.12) 0%,rgba(16,13,11,.08) 58%,rgba(16,13,11,.88) 100%),
         var(--primm-portrait);
-    background-position: center,center,center 12%;
+    background-position: center,center,center 10%;
     background-size: cover;
     background-repeat: no-repeat;
-    opacity: .96;
+    opacity: .88;
+    filter: saturate(.88) sepia(.12) contrast(1.04);
 }
-html body #app .info-view:has(.attr-container) > * {
-    position: relative !important;
-    z-index: 1 !important;
-}
-html body #app .info-view:has(.attr-container) .profile-picture-container {
-    display: none !important;
-}
-.attr-container,.info-view {
-    text-shadow: 0 1px 4px rgba(0,0,0,.95) !important;
-}
-.profile-picture-container .button-naked > div:has(> img.profile-picture) {
+html body #app .profile-picture-container .button-naked > div:has(> img.profile-picture) {
     outline: 1px solid var(--primm-gold) !important;
     outline-offset: 4px !important;
     box-shadow: 0 0 0 6px #2b1e15,0 0 0 7px #a58a60aa,0 7px 22px #080604aa !important;
 }
-.profile-picture-container img.profile-picture {
+html body #app .profile-picture-container img.profile-picture {
     filter: saturate(.86) sepia(.12) contrast(1.06) !important;
 }
-.attr-container .attr-image {
+html body #app .attr-container .attr-image {
     filter: sepia(.75) saturate(1.1) hue-rotate(350deg) drop-shadow(0 2px 4px #100b08) !important;
 }
-.attr-container .attr {
+html body #app .attr-container .attr {
     color: var(--primm-canvas) !important;
     font-family: var(--primm-serif) !important;
     text-shadow: 0 1px 4px #080604,0 0 7px #a58a6044 !important;
+}
+html body #app .attr-container {
+    text-shadow: 0 1px 4px rgba(0,0,0,.95) !important;
 }
 
 /* 04 — Cabecalho, titulos, informacoes e defesa */
