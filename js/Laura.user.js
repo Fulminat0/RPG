@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Laura — Dualidade
 // @namespace    https://github.com/Fulminat0/RPG
-// @version      2.0.1
+// @version      2.0.2
 // @description  REFLEXO: díptico interativo, facetas, índice de perícias e passagem entre identidades.
 // @match        https://crisordemparanormal.com/*
 // @grant        none
@@ -217,8 +217,12 @@
     const themed=getComputedStyle(html).getPropertyValue('--laura-paper').trim();
     if(!themed) { if(hero || wrapper) reset(); return; }
     if(switching) return;
-    const candidate=document.querySelector('.sheet-wrapper:has(.character-sheet)');
-    if(!candidate) return;
+    // Confirma o ID real do agente, inclusive durante a troca de rota do Vue.
+    const candidate=document.getElementById(id)?.querySelector('.sheet-wrapper:has(.character-sheet)');
+    if(!candidate) {
+      restoreFacets(); clearSkills(); hero?.remove(); hero=null; wrapper=null;
+      return;
+    }
     if(wrapper!==candidate || !hero?.isConnected) {
       restoreFacets(); clearSkills(); hero?.remove();
       wrapper=candidate; hero=buildHero(identity);
