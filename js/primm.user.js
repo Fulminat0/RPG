@@ -17,7 +17,6 @@
     const SHEET = '/agente/Ogweb5PUssPiFXP9s1Mb';
     const SOURCE = 'https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/Video%20defundo.mp4';
     const POSTER = 'https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/FUndoPrimm.png';
-    const PORTRAIT = 'https://raw.githubusercontent.com/Fulminat0/RPG/main/img/Visual%20-%20Primm.png';
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let layer = null;
     let video = null;
@@ -128,16 +127,6 @@
         layer = video = style = null;
     }
 
-    function applyPortrait() {
-        if (!onSheet()) return;
-        document.querySelectorAll('img.profile-picture').forEach((img) => {
-            if (img.getAttribute('src') !== PORTRAIT) {
-                img.setAttribute('src', PORTRAIT);
-            }
-            img.alt = 'Retrato de Primm';
-        });
-    }
-
     function sync() {
         const next = onSheet() && !motion.matches;
         if (next !== active) {
@@ -147,7 +136,6 @@
         } else if (active && !layer) {
             mount();
         }
-        if (active) applyPortrait();
     }
 
     document.addEventListener('visibilitychange', () => {
