@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.4.4
+@version      1.4.5
 @description  Atelier gotico — madeira, bronze, pergaminho e pigmentos. Exclusivo de Primm.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -109,14 +109,14 @@ html body #app .sheet-header-container::before {
     pointer-events: none;
     top: 0;
     left: -132px;
-    width: 652px;
+    width: 520px;
     height: 570px;
     background-image:
         linear-gradient(90deg,rgba(16,13,11,.20) 0%,rgba(16,13,11,.12) 55%,rgba(16,13,11,.72) 100%),
         linear-gradient(180deg,rgba(16,13,11,.12) 0%,rgba(16,13,11,.08) 58%,rgba(16,13,11,.88) 100%),
         var(--primm-portrait);
-    background-position: center,center,center 10%;
-    background-size: cover;
+    background-position: center,center,-170px 0px;
+    background-size: cover,cover,auto 760px;
     background-repeat: no-repeat;
     opacity: .66;
     filter: saturate(.88) sepia(.12) contrast(1.04);
