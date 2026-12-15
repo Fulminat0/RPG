@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         PANACEA - Primm | Fundo em video
 // @namespace    github.com/Fulminat0/RPG
-// @version      1.2.0
-// @description  Video de fundo, barra de impeto e efeito de conclusao, exclusivos da ficha de Primm.
+// @version      1.3.0
+// @description  Video de fundo, barra de impeto, efeito de conclusao e grimorio, exclusivos da ficha de Primm.
 // @match        https://crisordemparanormal.com/*
 // @run-at       document-idle
 // @grant        none
@@ -566,4 +566,469 @@
     document.addEventListener('primm:impeto', update);
     motion.addEventListener('change', update);
     update();
+})();
+
+/* 04 — GRIMORIO: a aba Rituais abre como um livro.
+   Os dados saem dos cartoes nativos do CRIS; a lista original continua acessivel
+   pelo botao "editar na lista", para criar, editar, remover e rolar dados. */
+
+(() => {
+    'use strict';
+
+    // CONFIGURACAO
+    const AGENT = 'Ogweb5PUssPiFXP9s1Mb';
+    const TAB = 'RITUAIS';
+    const QUOTE = ['A arte exige sangue.', 'Minhas pinturas ganham vida.'];
+    const PE_BY_CIRCLE = { 1: 1, 2: 3, 3: 6, 4: 10 };
+    const ELEMENTS = {
+        sangue: '#9a1b1b', morte: '#372b45', conhecimento: '#98650f',
+        energia: '#7427b8', medo: '#4f6670'
+    };
+    const NEUTRAL = '#4a2c20';
+    const OPEN_MS = 1250;
+    const TURN_MS = 850;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+    };
+
+    let book = null;       // instancia montada
+    let listMode = false;  // true = usuario pediu a lista original
+    let lastPage = 0;      // reabre onde parou
+
+    // ---------- 04.1 Leitura dos cartoes ----------
+
+    const cardsOf = container => [...container.querySelectorAll('.sheet-card-list .card')];
+    const titleOf = card => card.querySelector('.sheet-title, .title')?.textContent.trim() || '';
+    const signatureOf = container => cardsOf(container).map(titleOf).join('|');
+    const isOpen = card => !!card.querySelector('.ritual-info-container, .description');
+
+    // O CRIS so cria o conteudo de um cartao quando ele e expandido:
+    // expande os fechados, le e devolve cada um ao estado em que estava.
+    async function readRituals(container) {
+        const cards = cardsOf(container);
+        const closed = cards.filter(card => !isOpen(card));
+        const toggle = card => card.querySelector('.show-more')?.click();
+        closed.forEach(toggle);
+        for (let i = 0; i < 40 && !cards.every(isOpen); i++) await wait(25);
+        const rituals = cards.map(parseCard);
+        closed.filter(isOpen).forEach(toggle);
+        return rituals;
+    }
+
+    function parseCard(card) {
+        const badge = card.querySelector('.ritual-circle')?.textContent.trim() || '';
+        const plain = badge.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        const circle = Number(badge.match(/\d+/)?.[0]) || 0;
+        const key = Object.keys(ELEMENTS).find(name => plain.includes(name));
+        const info = [...card.querySelectorAll('.ritual-info')].map(node => {
+            const [name, ...rest] = node.textContent.trim().split(':');
+            return [name.trim(), capitalize(rest.join(':').trim())];
+        }).filter(([, value]) => value);
+        return {
+            title: titleOf(card),
+            circle,
+            element: capitalize(badge.replace(/\d+/g, '').trim().toLowerCase()),
+            color: ELEMENTS[key] || NEUTRAL,
+            ink: key || 'neutro',
+            image: card.querySelector('img.card-image')?.src || '',
+            info,
+            sections: parseDescription(card.querySelector('.description'))
+        };
+    }
+
+    const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+    // Separa o texto base das versoes Discente e Verdadeiro, venham elas
+    // em paragrafos proprios ou no meio de um mesmo paragrafo.
+    function parseDescription(node) {
+        if (!node) return [];
+        const blocks = [...node.querySelectorAll('p, li')].filter(item => !item.querySelector('p, li'));
+        const lines = (blocks.length ? blocks : [node]).flatMap(item =>
+            (item.innerText || item.textContent).split(/\n+/)
+        );
+        const sections = [{ kind: 'base', label: '', lines: [] }];
+        lines.flatMap(line => line.split(/(?=\b(?:Discente|Verdadeiro)\s*(?:\(|:))/i)).forEach(raw => {
+            const line = raw.trim();
+            if (!line) return;
+            const match = line.match(/^(Discente|Verdadeiro)\s*(\([^)]*\))?\s*[:.–—-]?\s*/i);
+            if (!match) return void sections.at(-1).lines.push(line);
+            const rest = capitalize(line.slice(match[0].length));
+            sections.push({
+                kind: match[1].toLowerCase(),
+                label: capitalize(match[1].toLowerCase()),
+                cost: (match[2] || '').replace(/[()]/g, ''),
+                lines: rest ? [rest] : []
+            });
+        });
+        return sections.filter(section => section.lines.length || section.kind !== 'base');
+    }
+
+    // ---------- 04.2 Escrita nas paginas ----------
+
+    function headingBlock(circle) {
+        const title = circle ? `Rituais conhecidos — ${circle}º círculo` : 'Rituais conhecidos';
+        return el('h2', 'primm-book-heading', title);
+    }
+
+    function introBlock(ritual) {
+        const head = el('div', 'primm-ritual-head');
+        const symbol = el('div', 'primm-ritual-symbol');
+        if (ritual.image) {
+            const image = el('img');
+            image.src = ritual.image;
+            image.alt = '';
+            image.style.filter = `url(#primm-ink-${ritual.ink})`;
+            symbol.append(image);
+        }
+        const text = el('div', 'primm-ritual-text');
+        const cost = PE_BY_CIRCLE[ritual.circle];
+        text.append(
+            el('h3', 'primm-ritual-title', ritual.title),
+            el('div', 'primm-ritual-element', [ritual.element, cost && `${cost} PE`].filter(Boolean).join(' / '))
+        );
+        ritual.info.forEach(([name, value]) => {
+            const row = el('div', 'primm-ritual-info');
+            row.append(el('b', '', `${name}: `), value);
+            text.append(row);
+        });
+        head.append(symbol, text);
+        return head;
+    }
+
+    function sectionBlock(section) {
+        const block = el('div', `primm-ritual-section primm-${section.kind}`);
+        section.lines.forEach((line, i) => {
+            const paragraph = el('p');
+            if (!i && section.label) {
+                paragraph.append(el('b', '', section.label), section.cost ? ` (${section.cost}) ` : ' ');
+            }
+            paragraph.append(line);
+            block.append(paragraph);
+        });
+        return block;
+    }
+
+    function ritualNode(ritual, blocks) {
+        const node = el('article', 'primm-ritual');
+        node.style.setProperty('--ink', ritual.color);
+        node.append(...blocks);
+        return node;
+    }
+
+    // Tira frases do fim do bloco ate ele caber; devolve um novo bloco com o que saiu.
+    function splitBlock(block, fits) {
+        const rest = block.cloneNode(false);
+        while (!fits()) {
+            const paragraph = block.lastElementChild;
+            const text = paragraph?.lastChild;
+            const sentences = text?.nodeType === Node.TEXT_NODE ? text.data.match(/.+?(?:[.!?;]+\s+|$)/gs) || [] : [];
+            if (sentences.length > 1) {
+                const moved = sentences.pop();
+                text.data = sentences.join('');
+                if (rest.firstElementChild?.dataset.from === 'split') {
+                    rest.firstElementChild.prepend(moved);
+                } else {
+                    const tail = el('p');
+                    tail.dataset.from = 'split';
+                    tail.append(moved);
+                    rest.prepend(tail);
+                }
+            } else if (block.childElementCount > 1) {
+                rest.firstElementChild?.removeAttribute('data-from');
+                rest.prepend(paragraph);
+            } else {
+                break;
+            }
+        }
+        return rest.childElementCount ? rest : null;
+    }
+
+    // Distribui os rituais medindo a altura real. Um ritual so e dividido
+    // quando nao cabe inteiro nem em uma pagina vazia.
+    function paginate(rituals, ruler) {
+        const pages = [];
+        let page;
+        const fits = () => ruler.scrollHeight <= ruler.clientHeight + 1;
+        const turn = () => { ruler.replaceChildren(); page = []; pages.push(page); };
+        const put = node => { ruler.append(node); page.push(node); };
+        const drop = node => { node.remove(); page.pop(); };
+
+        const ordered = rituals.map((ritual, i) => [ritual, i])
+            .sort(([a, i], [b, j]) => (a.circle || 99) - (b.circle || 99) || i - j)
+            .map(([ritual]) => ritual);
+        let circle = null;
+        ordered.forEach(ritual => {
+            const blocks = () => [introBlock(ritual), ...ritual.sections.map(sectionBlock)];
+            if (ritual.circle !== circle) {
+                circle = ritual.circle;
+                turn();
+                put(headingBlock(circle));
+            }
+            const whole = ritualNode(ritual, blocks());
+            put(whole);
+            if (fits()) return;
+            drop(whole);
+            if (page.some(node => node.classList.contains('primm-ritual'))) {
+                turn();
+                put(whole);
+                if (fits()) return;
+                drop(whole);
+            }
+            // Maior que uma pagina: flui bloco a bloco e, se preciso, frase a frase.
+            let part = ritualNode(ritual, []);
+            put(part);
+            const continuation = () => {
+                turn();
+                part = ritualNode(ritual, [el('h3', 'primm-ritual-title primm-ritual-more', `${ritual.title} (continuação)`)]);
+                put(part);
+            };
+            blocks().forEach((block, i) => {
+                part.append(block);
+                if (fits() || !i) return;
+                block.remove();
+                continuation();
+                part.append(block);
+                while (!fits()) {
+                    const rest = splitBlock(block, fits);
+                    if (!rest) break;
+                    block = rest;
+                    continuation();
+                    part.append(block);
+                }
+            });
+        });
+        if (!pages.length) pages.push([el('p', 'primm-book-empty', 'Nenhum ritual anotado ainda...')]);
+        ruler.replaceChildren();
+        return pages;
+    }
+
+    // Filtros que transformam o simbolo do ritual em tinta da cor do elemento.
+    // A luminancia vira opacidade: serve para PNG transparente e para fundo preto.
+    function inkFilters() {
+        const channel = (hex, i) => (parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3);
+        const holder = el('div');
+        holder.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${
+            Object.entries({ ...ELEMENTS, neutro: NEUTRAL }).map(([name, hex]) => `
+            <filter id="primm-ink-${name}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+                <feColorMatrix values="0 0 0 0 ${channel(hex, 0)} 0 0 0 0 ${channel(hex, 1)} 0 0 0 0 ${channel(hex, 2)} .4 .5 .3 0 -.05" result="ink"/>
+                <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/>
+                <feDisplacementMap in="ink" scale="2.4"/>
+            </filter>`).join('')}</svg>`;
+        return holder.firstElementChild;
+    }
+
+    // ---------- 04.3 O livro ----------
+
+    function createBook(container) {
+        const root = el('section', 'primm-book');
+        const stage = el('div', 'primm-book-stage');
+        const side = name => {
+            const half = el('div', `primm-half primm-half-${name}`);
+            const page = el('div', 'primm-page');
+            half.append(page);
+            return { half, page };
+        };
+        const left = side('left');
+        const right = side('right');
+        const cover = el('div', 'primm-book-cover');
+        const rings = el('div', 'primm-book-rings');
+        const ruler = el('div', 'primm-page primm-page-ruler');
+        const footer = el('div', 'primm-book-footer');
+        const quote = el('p', 'primm-book-quote');
+        const nav = el('nav', 'primm-book-nav');
+        const previous = el('button', '', '‹');
+        const counter = el('span', 'primm-book-counter');
+        const next = el('button', '', '›');
+        const toList = el('button', 'primm-book-tolist', 'editar na lista');
+
+        root.tabIndex = 0;
+        root.dataset.state = 'closed';
+        root.setAttribute('aria-label', 'Grimório de rituais');
+        counter.setAttribute('aria-live', 'polite');
+        previous.setAttribute('aria-label', 'Página anterior');
+        next.setAttribute('aria-label', 'Próxima página');
+        [previous, next, toList].forEach(button => { button.type = 'button'; });
+        quote.append(QUOTE[0], el('br'), QUOTE[1]);
+        nav.append(previous, counter, next);
+        footer.append(quote, nav);
+        stage.append(left.half, right.half, cover, rings);
+        root.append(inkFilters(), stage, ruler, footer, toList);
+
+        let pages = [];
+        let rituals = [];
+        let index = 0;        // primeira pagina visivel
+        let busy = false;
+        let alive = true;
+        let measured = 0;
+
+        const perView = () => (wide.matches ? 2 : 1);
+        const views = () => Math.max(1, Math.ceil(pages.length / perView()));
+        const fill = (page, i) => page.replaceChildren(...(pages[i] || []).map(node => node.cloneNode(true)));
+
+        function show() {
+            if (perView() === 2) {
+                fill(left.page, index);
+                fill(right.page, index + 1);
+            } else {
+                fill(right.page, index);
+            }
+            controls();
+        }
+
+        function controls() {
+            const view = Math.floor(index / perView());
+            counter.textContent = `${view + 1} / ${views()}`;
+            previous.disabled = view === 0;
+            next.disabled = view >= views() - 1;
+            lastPage = index;
+        }
+
+        function layout() {
+            const width = stage.clientWidth;
+            if (!width || !rituals) return;
+            measured = width;
+            root.style.setProperty('--u', `${width / (perView() === 2 ? 600 : 300)}px`);
+            pages = paginate(rituals, ruler);
+            index = Math.min(index, pages.length - 1);
+            index -= index % perView();
+            show();
+        }
+
+        // Vira uma folha: a frente leva a pagina que sai; o verso, a que chega.
+        async function go(direction) {
+            const target = index + direction * perView();
+            if (busy || target < 0 || target >= pages.length) return;
+            if (motion.matches || perView() === 1) {
+                index = target;
+                show();
+                return;
+            }
+            busy = true;
+            const forward = direction > 0;
+            const from = index;
+            index = target;
+            const leaf = el('div', 'primm-leaf');
+            const face = (name, i) => {
+                const node = el('div', `primm-half primm-half-${name} primm-leaf-face`);
+                const page = el('div', 'primm-page');
+                fill(page, i);
+                node.append(page, el('div', 'primm-leaf-shade'));
+                return node;
+            };
+            // A folha sempre mora no lado direito: frente = pagina direita, verso = esquerda.
+            leaf.append(face('right', forward ? from + 1 : target + 1), face('left', forward ? target : from));
+            leaf.dataset.turn = forward ? 'next' : 'previous';
+            stage.append(leaf);
+            fill(forward ? right.page : left.page, forward ? target + 1 : target);
+            controls();
+            await wait(TURN_MS);
+            if (!alive) return;
+            show();
+            leaf.remove();
+            busy = false;
+        }
+
+        async function load() {
+            busy = true;
+            const signature = signatureOf(container);
+            rituals = await readRituals(container);
+            if (!alive) return;
+            root.dataset.signature = signature;
+            const dc = container.querySelector('.ritual-dc-container input')?.value;
+            root.querySelector('.primm-book-dc')?.remove();
+            if (dc) footer.append(el('span', 'primm-book-dc', `DT dos rituais: ${dc}`));
+            await Promise.race([
+                Promise.all(['400', '700'].map(weight => document.fonts.load(`${weight} 18px "Primm Hand"`))
+                    .concat(document.fonts.load('18px "Primm Brush"'))).catch(() => {}),
+                wait(1200)
+            ]);
+            if (!alive) return;
+            index = lastPage;
+            layout();
+            if (root.dataset.state === 'closed') {
+                root.dataset.state = motion.matches ? 'open' : 'opening';
+                if (!motion.matches) await wait(OPEN_MS);
+                root.dataset.state = 'open';
+            }
+            busy = false;
+        }
+
+        previous.addEventListener('click', () => go(-1));
+        next.addEventListener('click', () => go(1));
+        toList.addEventListener('click', () => { listMode = true; sync(); });
+        root.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            go(event.key === 'ArrowRight' ? 1 : -1);
+        });
+        const resize = new ResizeObserver(() => {
+            if (!busy && pages.length && Math.abs(stage.clientWidth - measured) > 1) layout();
+        });
+
+        container.append(root);
+        container.dataset.primmBook = 'open';
+        resize.observe(stage);
+        load();
+
+        return {
+            root,
+            container,
+            refresh() {
+                if (!busy && root.dataset.signature !== signatureOf(container)) load();
+            },
+            destroy() {
+                alive = false;
+                resize.disconnect();
+                root.remove();
+                delete container.dataset.primmBook;
+            }
+        };
+    }
+
+    // ---------- 04.4 Sincronia com a SPA ----------
+
+    function openButton(container, visible) {
+        let button = container.querySelector('.primm-book-reopen');
+        if (!visible) return void button?.remove();
+        if (button) return;
+        button = el('button', 'button-primary primm-book-reopen', 'Abrir o grimório');
+        button.type = 'button';
+        button.addEventListener('click', () => { listMode = false; sync(); });
+        container.querySelector('.tab-nav-container')?.after(button);
+    }
+
+    function sync() {
+        const onSheet = location.pathname.split('/')[2] === AGENT;
+        const container = onSheet ? document.getElementById(AGENT)?.querySelector('.sheet-tab-container') : null;
+        const active = container?.querySelector('.tab-nav-container button.tab.active');
+        const onTab = active?.textContent.trim().toUpperCase() === TAB;
+        // Sem o tema no Stylus o livro ficaria sem forma: mantem a lista nativa.
+        const themed = getComputedStyle(document.documentElement).getPropertyValue('--primm-book').trim() !== '';
+        const wanted = onTab && themed && !listMode;
+
+        if (book && (!wanted || book.container !== container || !container.contains(book.root))) {
+            book.destroy();
+            book = null;
+        }
+        if (container) openButton(container, onTab && themed && listMode);
+        if (!onTab) listMode = false;
+        if (!wanted) return;
+        if (book) book.refresh();
+        else book = createBook(container);
+    }
+
+    // Reage ao clique na aba antes da proxima pintura, para a lista nao piscar.
+    document.addEventListener('click', event => {
+        if (event.target.closest?.('.tab-nav-container')) requestAnimationFrame(sync);
+    });
+    window.addEventListener('popstate', sync);
+    window.setInterval(sync, 500);
+    sync();
 })();
