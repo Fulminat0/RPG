@@ -507,55 +507,61 @@ html body #app {
 :root * { scrollbar-color: #806746 #211711 !important; }
 ::selection { color: #fff0d6 !important; background: #754337 !important; }
 
-/* 09 — Retrato amplo de Primm no painel esquerdo, como na referência. */
+/* 09 — Retrato amplo integrado ao painel esquerdo. */
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/Ogweb5PUssPiFXP9s1Mb") {
-    html body #app {
-        position: relative !important;
-        isolation: isolate !important;
+    html, body {
+        background: transparent !important;
     }
 
-    html body #app::before {
+    html body::before {
         content: "" !important;
+        display: block !important;
         position: fixed !important;
         z-index: 0 !important;
         pointer-events: none !important;
-        left: 0 !important;
         top: 70px !important;
-        width: min(36vw, 530px) !important;
-        height: min(68vh, 590px) !important;
-        background:
-            linear-gradient(90deg, rgba(16,13,11,.02) 48%, rgba(16,13,11,.42) 78%, rgba(16,13,11,.88) 100%),
-            linear-gradient(0deg, rgba(16,13,11,.94) 0%, rgba(16,13,11,.10) 26%, rgba(16,13,11,.06) 78%, rgba(16,13,11,.48) 100%),
-            url("https://raw.githubusercontent.com/Fulminat0/RPG/main/img/Visual%20-%20Primm.png")
-            center 18% / cover no-repeat !important;
-        opacity: .96 !important;
+        left: 0 !important;
+        width: min(38vw, 555px) !important;
+        height: calc(100vh - 70px) !important;
+        background-image:
+            linear-gradient(90deg, rgba(16,13,11,.02) 0%, rgba(16,13,11,.06) 58%, rgba(16,13,11,.78) 100%),
+            linear-gradient(0deg, rgba(16,13,11,.72), transparent 38%, rgba(16,13,11,.12)),
+            url("https://raw.githubusercontent.com/Fulminat0/RPG/main/img/Visual%20-%20Primm.png") !important;
+        background-position: center, center, center 18% !important;
+        background-size: cover, cover, cover !important;
+        background-repeat: no-repeat !important;
+        opacity: .98 !important;
     }
 
-    /* Mantem os elementos interativos da ficha acima do retrato. */
-    html body #app .sheet-tab,
-    html body #app .info-view,
-    html body #app > main {
+    html body #app {
         position: relative !important;
         z-index: 1 !important;
+        background: transparent !important;
     }
 
-    /* O avatar pequeno deixa de competir com o retrato ampliado. */
+    html body #app > main,
+    html body #app .sheet-tab,
+    html body #app .info-view {
+        background-color: transparent !important;
+    }
+
+    /* Esconde somente o avatar pequeno; o retrato grande fica como arte de fundo. */
     .profile-picture-container {
         visibility: hidden !important;
     }
 
-    /* A coluna de atributos continua legivel sobre a imagem. */
-    .attr-container {
+    /* Evita que os elementos do painel esquerdo percam legibilidade. */
+    .attr-container,
+    .info-view {
         position: relative !important;
         z-index: 2 !important;
-        filter: drop-shadow(0 2px 5px rgba(0,0,0,.85));
+        text-shadow: 0 1px 4px rgba(0,0,0,.95) !important;
     }
 
     @media (max-width: 900px) {
-        html body #app::before {
+        html body::before {
             width: 48vw !important;
-            height: 48vh !important;
-            opacity: .55 !important;
+            opacity: .62 !important;
         }
     }
 }
