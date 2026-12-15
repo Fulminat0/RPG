@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.4.1
+@version      1.4.2
 @description  Atelier gotico — madeira, bronze, pergaminho e pigmentos. Exclusivo de Primm.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -102,10 +102,15 @@ html body #app .attr-container {
     isolation: isolate !important;
     overflow: visible !important;
 }
+/* Mantem textos, campos e indicadores acima da fotografia. */
+html body #app .attr-container > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
 html body #app .attr-container::before {
     content: "";
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
     top: -108px;
     left: -112px;
@@ -118,7 +123,7 @@ html body #app .attr-container::before {
     background-position: center,center,center 10%;
     background-size: cover;
     background-repeat: no-repeat;
-    opacity: .88;
+    opacity: .66;
     filter: saturate(.88) sepia(.12) contrast(1.04);
 }
 html body #app .profile-picture-container .button-naked > div:has(> img.profile-picture) {
