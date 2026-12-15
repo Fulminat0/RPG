@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PANACEA - Primm | Fundo em video
 // @namespace    github.com/Fulminat0/RPG
-// @version      1.3.0
+// @version      1.3.1
 // @description  Video de fundo, barra de impeto, efeito de conclusao e grimorio, exclusivos da ficha de Primm.
 // @match        https://crisordemparanormal.com/*
 // @run-at       document-idle
@@ -585,12 +585,22 @@
         energia: '#7427b8', medo: '#4f6670'
     };
     const NEUTRAL = '#4a2c20';
+    // Nome do ritual -> --primm-symbol-* no Stylus. Fora desta lista, usa a imagem da ficha.
+    const SYMBOLS = {
+        'amaldicoar arma': 'arma', 'amaldicoar tecnologia': 'tecnologia', 'armadura de sangue': 'armadura',
+        'chamas do caos': 'chamas', 'cicatrizacao': 'cicatrizacao', 'decadencia': 'decadencia',
+        'definhar': 'definhar', 'descarnar': 'descarnar', 'distorcer aparencia': 'distorcer',
+        'eco espiral': 'eco', 'eletrocussao': 'eletrocussao'
+    };
+    // Imagens da ficha com traco escuro sobre papel claro (o normal e o contrario).
+    const DARK_ON_LIGHT = ['aurora da verdade'];
     const OPEN_MS = 1250;
     const TURN_MS = 850;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const wide = window.matchMedia('(min-width: 1024px)');
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const plainText = text => text.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
     const el = (tag, className, text) => {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -624,7 +634,7 @@
 
     function parseCard(card) {
         const badge = card.querySelector('.ritual-circle')?.textContent.trim() || '';
-        const plain = badge.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        const plain = plainText(badge);
         const circle = Number(badge.match(/\d+/)?.[0]) || 0;
         const key = Object.keys(ELEMENTS).find(name => plain.includes(name));
         const info = [...card.querySelectorAll('.ritual-info')].map(node => {
@@ -645,6 +655,9 @@
 
     const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
 
+    // "Discente (+2 PE):" ou "O Discente (+3 PE) aumenta...", em qualquer ponto do texto.
+    const MARK = /(?:\bO\s+)?\b(Discente|Verdadeiro)(?=\s*(?:\(|:))/gi;
+
     // Separa o texto base das versoes Discente e Verdadeiro, venham elas
     // em paragrafos proprios ou no meio de um mesmo paragrafo.
     function parseDescription(node) {
@@ -654,7 +667,7 @@
             (item.innerText || item.textContent).split(/\n+/)
         );
         const sections = [{ kind: 'base', label: '', lines: [] }];
-        lines.flatMap(line => line.split(/(?=\b(?:Discente|Verdadeiro)\s*(?:\(|:))/i)).forEach(raw => {
+        lines.flatMap(line => line.replace(MARK, '\n$1').split('\n')).forEach(raw => {
             const line = raw.trim();
             if (!line) return;
             const match = line.match(/^(Discente|Verdadeiro)\s*(\([^)]*\))?\s*[:.–—-]?\s*/i);
@@ -680,11 +693,18 @@
     function introBlock(ritual) {
         const head = el('div', 'primm-ritual-head');
         const symbol = el('div', 'primm-ritual-symbol');
-        if (ritual.image) {
-            const image = el('img');
+        const name = plainText(ritual.title);
+        const own = SYMBOLS[name] && `--primm-symbol-${SYMBOLS[name]}`;
+        if (own && getComputedStyle(document.documentElement).getPropertyValue(own)) {
+            const drawing = el('span', 'primm-ritual-drawing');
+            drawing.style.setProperty('--symbol', `var(${own})`);
+            symbol.append(drawing);
+        } else if (ritual.image) {
+            const dark = DARK_ON_LIGHT.includes(name);
+            const image = el('img', dark ? 'primm-ritual-scan' : '');
             image.src = ritual.image;
             image.alt = '';
-            image.style.filter = `url(#primm-ink-${ritual.ink})`;
+            image.style.filter = `url(#primm-ink-${ritual.ink}${dark ? '-dark' : ''})`;
             symbol.append(image);
         }
         const text = el('div', 'primm-ritual-text');
@@ -709,7 +729,10 @@
             if (!i && section.label) {
                 paragraph.append(el('b', '', section.label), section.cost ? ` (${section.cost}) ` : ' ');
             }
-            paragraph.append(line);
+            // Opcoes do texto base, como "Chamejar: ...", ganham destaque no nome.
+            const option = section.kind === 'base' && line.match(/^(\p{Lu}[\p{L} ]{2,22}:)\s+(.+)$/su);
+            if (option) paragraph.append(el('b', '', option[1]), ` ${option[2]}`);
+            else paragraph.append(line);
             block.append(paragraph);
         });
         return block;
@@ -765,7 +788,10 @@
             .map(([ritual]) => ritual);
         let circle = null;
         ordered.forEach(ritual => {
-            const blocks = () => [introBlock(ritual), ...ritual.sections.map(sectionBlock)];
+            const blocks = () => [introBlock(ritual), ...ritual.sections.flatMap(section =>
+                // O texto base flui paragrafo a paragrafo; Discente e Verdadeiro ficam inteiros.
+                section.kind === 'base' ? section.lines.map(line => sectionBlock({ ...section, lines: [line] })) : sectionBlock(section)
+            )];
             if (ritual.circle !== circle) {
                 circle = ritual.circle;
                 turn();
@@ -781,6 +807,11 @@
                 if (fits()) return;
                 drop(whole);
             }
+            // Passou por poucas linhas: letra um pouco menor evita uma pagina quase vazia.
+            whole.classList.add('primm-compact');
+            put(whole);
+            if (fits()) return;
+            drop(whole);
             // Maior que uma pagina: flui bloco a bloco e, se preciso, frase a frase.
             let part = ritualNode(ritual, []);
             put(part);
@@ -809,18 +840,19 @@
         return pages;
     }
 
-    // Filtros que transformam o simbolo do ritual em tinta da cor do elemento.
-    // A luminancia vira opacidade: serve para PNG transparente e para fundo preto.
+    // Filtros que transformam a imagem da ficha em tinta da cor do elemento:
+    // a luminancia vira opacidade (ou o inverso dela, no traco escuro sobre papel).
     function inkFilters() {
         const channel = (hex, i) => (parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255).toFixed(3);
+        const filter = (id, hex, alpha) => `
+            <filter id="primm-ink-${id}" color-interpolation-filters="sRGB">
+                <feColorMatrix values="${[0, 1, 2].map(i => `0 0 0 0 ${channel(hex, i)}`).join(' ')} ${alpha}"/>
+            </filter>`;
         const holder = el('div');
         holder.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${
-            Object.entries({ ...ELEMENTS, neutro: NEUTRAL }).map(([name, hex]) => `
-            <filter id="primm-ink-${name}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-                <feColorMatrix values="0 0 0 0 ${channel(hex, 0)} 0 0 0 0 ${channel(hex, 1)} 0 0 0 0 ${channel(hex, 2)} .4 .5 .3 0 -.05" result="ink"/>
-                <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/>
-                <feDisplacementMap in="ink" scale="2.4"/>
-            </filter>`).join('')}</svg>`;
+            Object.entries({ ...ELEMENTS, neutro: NEUTRAL }).map(([name, hex]) =>
+                filter(name, hex, '.4 .5 .3 0 -.05') + filter(`${name}-dark`, hex, '-1.6 -2.1 -1.2 0 3.15')
+            ).join('')}</svg>`;
         return holder.firstElementChild;
     }
 
