@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.3.1
+@version      1.3.2
 @description  Sangue, pintura a oleo e pigmentos — tema exclusivo de Primm
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -610,30 +610,5 @@ html body #app {
             height: 460px !important;
             opacity: .72 !important;
         }
-    }
-}
-
-
-/* 11 — Tipografia preta em toda a ficha. */
-@-moz-document url-prefix("https://crisordemparanormal.com/agente/Ogweb5PUssPiFXP9s1Mb") {
-    html body #app,
-    html body #app *:not(svg):not(path):not(img):not(video),
-    html body #app *:not(svg):not(path):not(img):not(video)::before,
-    html body #app *:not(svg):not(path):not(img):not(video)::after {
-        color: #000000 !important;
-        text-shadow: none !important;
-    }
-
-    html body #app input,
-    html body #app textarea,
-    html body #app select {
-        color: #000000 !important;
-        caret-color: #000000 !important;
-    }
-
-    html body #app input::placeholder,
-    html body #app textarea::placeholder {
-        color: #000000 !important;
-        opacity: .7 !important;
     }
 }
