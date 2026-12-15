@@ -506,3 +506,21 @@ html body #app {
 }
 :root * { scrollbar-color: #806746 #211711 !important; }
 ::selection { color: #fff0d6 !important; background: #754337 !important; }
+
+/* 09 — Retrato de Primm integrado ao quadro da ficha (Stylus). */
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/Ogweb5PUssPiFXP9s1Mb") {
+    .profile-picture-container .button-naked > div:has(> img.profile-picture) {
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+        background:
+            linear-gradient(145deg, rgba(20,13,10,.10), rgba(20,13,10,.35)),
+            url("https://raw.githubusercontent.com/Fulminat0/RPG/main/img/Visual%20-%20Primm.png")
+            center 28% / cover no-repeat !important;
+    }
+
+    .profile-picture-container .button-naked > div:has(> img.profile-picture) > img.profile-picture {
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+}
