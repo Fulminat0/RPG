@@ -3,7 +3,8 @@ html[data-laura="clara"] {
   --laura-bg: #e8e5de;
   --laura-surface: #f6f3ed;
   --laura-ink: #202023;
-  --laura-line: #aaa7a1;
+  --laura-muted: #49464a;
+  --laura-line: #77736e;
   --laura-inverse: #161619;
   --laura-inverse-ink: #f6f3ed;
   --laura-direction: 1;
@@ -82,4 +83,27 @@ html[data-laura] #laura-transition.cover { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-laura] #laura-switch svg, html[data-laura] #laura-transition { transition: none; }
+}
+
+/* Correção seletiva: somente cores claras sobre superfícies claras. */
+html[data-laura="clara"] [data-laura-contrast~="text"] {
+  color: var(--laura-ink) !important;
+  -webkit-text-fill-color: var(--laura-ink) !important;
+}
+html[data-laura="clara"] [data-laura-contrast~="border"] {
+  border-color: var(--laura-line) !important;
+}
+html[data-laura="clara"] [data-laura-contrast~="fill"] {
+  fill: var(--laura-ink) !important;
+}
+html[data-laura="clara"] [data-laura-contrast~="stroke"] {
+  stroke: var(--laura-ink) !important;
+}
+html[data-laura="clara"] [data-laura-contrast~="placeholder"]::placeholder {
+  color: var(--laura-muted) !important;
+  opacity: 1;
+}
+html[data-laura="clara"] #app {
+  --text-color-secondary: var(--laura-muted);
+  --surface-border: var(--laura-line);
 }
