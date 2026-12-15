@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Laura — Dualidade
 // @namespace    https://github.com/Fulminat0/RPG
-// @version      2.0.0
+// @version      2.0.1
 // @description  REFLEXO: díptico interativo, facetas, índice de perícias e passagem entre identidades.
 // @match        https://crisordemparanormal.com/*
 // @grant        none
@@ -39,6 +39,7 @@
   let overlayTimer = 0;
   let filter = { query:'', trained:false };
   let lastSkillSignature = '';
+  let previousRows = [];
   let attrBox = null;
   let table = null;
   let wrapper = null;
@@ -124,6 +125,13 @@
     const src=native?.currentSrc || native?.src;
     const image=hero.querySelector('.laura-portrait img');
     if (safeSrc(src) && image && image.getAttribute('src')!==src) image.src=src;
+    const nativeName=wrapper.querySelector('.sheet-header .info-line input.sheet-input')?.value || '';
+    const identityName=nativeName.match(/\(([^()]+)\)\s*$/)?.[1];
+    const label=hero.querySelector('.laura-identity');
+    if (label) {
+      const next=identityName || identities[current]?.name || '';
+      if (label.textContent!==next) label.textContent=next;
+    }
   }
 
   // 03 — Facetas. O CSS só altera os botões originais quando todos existem.
@@ -156,7 +164,9 @@
     const rows=skillRows();
     const info=rows.map(rowInfo);
     const signature=JSON.stringify([filter.query,filter.trained,info]);
-    if (!force && signature===lastSkillSignature) return;
+    const sameRows=rows.length===previousRows.length && rows.every((row,i)=>row===previousRows[i]);
+    if (!force && sameRows && signature===lastSkillSignature) return;
+    previousRows=rows;
     lastSkillSignature=signature;
     let count=0;
     rows.forEach((row,i)=>{
@@ -173,7 +183,7 @@
   }
   function clearSkills() {
     table?.querySelectorAll('[data-laura-hidden],[data-laura-rank]').forEach(row=>{delete row.dataset.lauraHidden;delete row.dataset.lauraRank;});
-    tools?.remove(); tools=null; table=null; lastSkillSignature='';
+    tools?.remove(); tools=null; table=null; lastSkillSignature=''; previousRows=[];
   }
   function syncSkills() {
     const next=wrapper?.querySelector('.skills-table');
