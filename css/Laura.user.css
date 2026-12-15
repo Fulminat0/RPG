@@ -1,0 +1,198 @@
+/* ==UserStyle==
+@name         Laura — Dualidade
+@namespace    github.com/Fulminat0/RPG
+@version      1.2.0
+@description  Identidades espelhadas da Laura no C.R.I.S.
+@author       Fulminat0
+@updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/Laura.user.css
+==/UserStyle== */
+
+/* 01 — Paletas, independentes do JavaScript */
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/bnswzLDs8fdyMeTpmXuC") {
+  :root {
+    --laura-bg: #e8e5de;
+    --laura-surface: #f6f3ed;
+    --laura-ink: #202023;
+    --laura-muted: #49464a;
+    --laura-line: #77736e;
+    --laura-inverse: #161619;
+    --laura-inverse-ink: #f6f3ed;
+    --laura-direction: 1;
+    --laura-icon-filter: invert(1) grayscale(1);
+    --laura-track: #353438;
+    color-scheme: light;
+  }
+  /* O Vue define cores dinâmicas para as perícias.
+     Mantemos a matiz e escurecemos somente o que estiver claro demais. */
+  .skills-table :is(.naked-button,.skill-bonus,.underline-input) {
+    color: var(--laura-ink) !important;
+    color: hsl(from var(--45097c96, var(--laura-ink)) h s min(l, 35) / alpha) !important;
+  }
+  .skills-table :is(.span,.dropdown-button) {
+    color: var(--laura-ink) !important;
+    color: hsl(from var(--2c89ebb8, var(--laura-ink)) h s min(l, 35) / alpha) !important;
+  }
+  .skills-table :is(.underline-input,.dropdown-underline) {
+    border-bottom-color: currentColor !important;
+  }
+  .skills-table .naked-button span { color: inherit !important; }
+  .sheet-wrapper :is(.attr-image,.defense-img,.roll-button img,.dice-icon,.share-button img,.share-button svg) {
+    filter: var(--laura-icon-filter);
+  }
+  .sheet-wrapper :is(.pe,.desl-input-container,.nex-container .dropdown-button) {
+    border-color: var(--laura-line) !important;
+  }
+}
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/p3BYWngf4ckCc72EyCt3") {
+  :root {
+    --laura-bg: #151517;
+    --laura-surface: #222225;
+    --laura-ink: #eeeae3;
+    --laura-muted: #b5b1b4;
+    --laura-line: #77747b;
+    --laura-inverse: #e8e5de;
+    --laura-inverse-ink: #202023;
+    --laura-direction: -1;
+    --laura-icon-filter: none;
+    --laura-track: #353438;
+    color-scheme: dark;
+  }
+  #laura-switch { right: auto !important; left: 24px !important; }
+  @media (max-width: 600px) {
+    #laura-switch { left: 12px !important; }
+  }
+}
+
+/* 02 — Estrutura compartilhada (somente as duas fichas) */
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/bnswzLDs8fdyMeTpmXuC"),
+               url-prefix("https://crisordemparanormal.com/agente/p3BYWngf4ckCc72EyCt3") {
+  :root {
+    --color-white: var(--laura-ink);
+    --color-off-white: var(--laura-ink);
+    --color-primary: var(--laura-ink);
+    --color-secondary: var(--laura-line);
+    --color-gray: var(--laura-line);
+    --color-dark-gray: var(--laura-surface);
+    --color-light-black: var(--laura-surface);
+    --color-smoky-black: var(--laura-bg);
+    --color-black: var(--laura-bg);
+    --text-color: var(--laura-ink);
+    --surface-ground: var(--laura-bg);
+    --surface-card: var(--laura-surface);
+    --surface-border: var(--laura-line);
+    background-color: var(--laura-bg) !important;
+  }
+  body, #app {
+    color: var(--laura-ink);
+    background-color: var(--laura-bg) !important;
+  }
+  /* A navegação do CRIS continua escura nas duas identidades. */
+  .header {
+    --color-white: #fff;
+    --color-off-white: #eee;
+    --color-primary: #eee;
+    --color-black: #0a0a0a;
+    --color-light-black: #1f1f1f;
+    --color-dark-gray: #1e1e1e;
+    --color-smoky-black: #121212;
+    --color-gray: rgba(255,255,255,.1);
+    color: #eee !important;
+    background-color: #0c0c0c !important;
+  }
+  .header .nav-link { color: #eee !important; }
+  .sheet-wrapper {
+    color: var(--laura-ink);
+    scrollbar-color: var(--laura-line) transparent;
+  }
+  .sheet-wrapper :is(.sheet-input,.attr,.skills-title,.table-caption,.roll-dice-input,.defense-value h3,.no-content h3,.share-button) {
+    color: var(--laura-ink) !important;
+  }
+  .sheet-wrapper :is(.sheet-input,.roll-dice-input,.underline-input) {
+    caret-color: var(--laura-ink);
+  }
+  .sheet-wrapper :is(.sheet-input,.roll-dice-input)::placeholder {
+    color: var(--laura-muted) !important;
+    opacity: 1;
+  }
+  .sheet-wrapper :is(.sheet-input,.roll-dice-input,.pe,.desl-input-container,.nex-container .dropdown-button) {
+    border-color: var(--laura-line) !important;
+  }
+  .sheet-wrapper :is(.dropdown-content,.p-dialog,.p-panel,.p-card),
+  :is(.modal-body,.modal-header,.modal-content) {
+    background-color: var(--laura-surface) !important;
+    color: var(--laura-ink);
+    border-color: var(--laura-line);
+  }
+  .sheet-wrapper .dropdown-content .dropdown-content-button {
+    color: var(--laura-ink) !important;
+  }
+  .sheet-wrapper .tab-nav-container button.tab {
+    color: var(--laura-muted) !important;
+  }
+  .sheet-wrapper .tab-nav-container button.tab.active {
+    color: var(--laura-ink) !important;
+    border-bottom-color: var(--laura-ink) !important;
+  }
+  /* Fundo escuro constante sob os números e setas, inclusive nas partes vazias. */
+  .sheet-wrapper .info-bar {
+    --color-white: #fff;
+    background-color: var(--laura-track) !important;
+    border-color: var(--laura-line) !important;
+  }
+  .sheet-wrapper .info-bar :is(.info-bar-input,.input-divider,.info-bar-input-mark,.info-bar-button) {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  .sheet-wrapper .info-bar .info-bar-fill { filter: brightness(.78); }
+  .sheet-wrapper .info-bar .invert-icon { filter: brightness(0) invert(1); }
+  .sheet-wrapper .tab { scrollbar-color: var(--laura-line) transparent; }
+  .sheet-wrapper .tab::-webkit-scrollbar-track { background: transparent; }
+  .sheet-wrapper .tab::-webkit-scrollbar-thumb { background: var(--laura-line); }
+
+  /* 03 — Geometria espelhada, sem alterar imagens de personagem */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .13;
+    transform: scaleX(var(--laura-direction));
+    background:
+      linear-gradient(117deg,transparent 0 12%,var(--laura-ink) 12% 12.12%,transparent 12.12% 15%,var(--laura-ink) 15% 15.10%,transparent 15.10%),
+      linear-gradient(117deg,transparent 0 4%,var(--laura-ink) 4% 4.2%,transparent 4.2%);
+  }
+  /* 04 — Botão e animação: aparência no Stylus, interação no userscript */
+  #laura-switch {
+    position: fixed; bottom: 24px; right: 24px;
+    z-index: 2147483645;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 17px;
+    border: 1px solid var(--laura-line);
+    border-radius: 3px; cursor: pointer;
+    background: var(--laura-inverse); color: var(--laura-inverse-ink);
+    box-shadow: 0 5px 18px #0003;
+    font: 600 12px/1.3 system-ui,sans-serif;
+    letter-spacing: .13em; text-transform: uppercase;
+  }
+  #laura-switch svg {
+    width: 26px; height: 26px; flex-shrink: 0;
+    transform: scaleX(var(--laura-direction));
+    transition: transform .45s ease;
+  }
+  #laura-switch:hover svg { transform: scaleX(var(--laura-direction)) rotate(180deg); }
+  #laura-switch:focus-visible { outline: 2px solid var(--laura-ink); outline-offset: 4px; }
+  #laura-transition {
+    position: fixed; inset: 0; z-index: 2147483647;
+    pointer-events: none;
+    background: var(--laura-next,var(--laura-inverse));
+    transform: scaleX(0);
+    transform-origin: var(--laura-edge,left) center;
+    transition: transform .45s cubic-bezier(.65,0,.35,1);
+  }
+  #laura-transition.cover { transform: scaleX(1); }
+  @media (max-width: 600px) { #laura-switch { bottom: 12px; right: 12px; } }
+  @media (prefers-reduced-motion: reduce) {
+    #laura-switch svg,#laura-transition { transition: none; }
+  }
+}
