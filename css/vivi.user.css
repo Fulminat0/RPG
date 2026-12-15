@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.9
+@version      1.7.10
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
@@ -916,12 +916,23 @@ body::before, body::after { z-index: -2 !important; }
 }
 
 .profile-picture-container img.profile-picture {
-    width: 50% !important;
-    height: 50% !important;
+    width: 100% !important;
+    height: 100% !important;
     object-fit: cover !important;
     object-position: center top !important;
     border: none !important;
     border-radius: 0 !important;
     opacity: var(--vivi-portrait-opacity);
     filter: saturate(1.1) contrast(1.05);
+}
+
+
+/* 16 — RETRATO GRANDE (estilo "arte de fundo") */
+:root {
+    --vivi-portrait-w: 450px;
+    --vivi-portrait-h: 480px;
+    --vivi-portrait-x: -330px;
+    --vivi-portrait-y: -40px;
+    --vivi-portrait-opacity: .80;
+    --vivi-portrait-fade: 30%;
 }
