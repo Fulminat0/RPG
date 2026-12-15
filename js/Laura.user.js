@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Laura — Dualidade
 // @namespace    https://github.com/Fulminat0/RPG
-// @version      1.2.0
+// @version      1.3.0
 // @description  Duas identidades espelhadas e troca entre as fichas da Laura.
 // @match        https://crisordemparanormal.com/*
 // @grant        none
@@ -23,7 +23,7 @@
 
   const removeUI = () => {
     delete root.dataset.laura;
-    ['laura-switch','laura-transition'].forEach(id => document.getElementById(id)?.remove());
+    ['laura-switch','laura-transition','laura-portrait'].forEach(id => document.getElementById(id)?.remove());
   };
   function overlay(edge, color, covered = false) {
     document.getElementById('laura-transition')?.remove();
@@ -35,9 +35,25 @@
     document.body.append(el);
     return el;
   }
+  function syncPortrait() {
+    const avatar = document.querySelector('.sheet-header .profile-picture');
+    const src = avatar?.currentSrc || avatar?.src;
+    if (!src || !/^https?:|^data:image\//i.test(src)) return;
+    let portrait = document.getElementById('laura-portrait');
+    if (!portrait) {
+      portrait = document.createElement('div');
+      portrait.id = 'laura-portrait';
+      portrait.setAttribute('aria-hidden','true');
+      document.body.append(portrait);
+    }
+    if (portrait.dataset.source !== src) {
+      portrait.dataset.source = src;
+      portrait.style.setProperty('--laura-portrait-image', 'url(' + JSON.stringify(src) + ')');
+    }
+  }
   function mount() {
     const id = getID();
-    if (id === active && (id !== CLARA && id !== ESCURA || document.getElementById('laura-switch'))) return;
+    if (id === active && (id !== CLARA && id !== ESCURA || document.getElementById('laura-switch'))) { if (id === CLARA || id === ESCURA) syncPortrait(); return; }
     active = id;
     switching = false;
     removeUI();
@@ -52,13 +68,14 @@
     button.setAttribute('aria-label', clara ? 'Mudar para a personalidade escura' : 'Mudar para a personalidade clara');
     button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M16 2L30 16 16 30 2 16Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 2L30 16 16 30Z" fill="currentColor"/><path d="M16 2V30" stroke="currentColor" stroke-width="1"/></svg><span>Outra identidade</span>';
     document.body.append(button);
+    syncPortrait();
     button.addEventListener('click', () => {
       if (switching) return;
       switching = true;
       button.disabled = true;
       const target = clara ? ESCURA : CLARA;
       const edge = clara ? 'left' : 'right';
-      const color = clara ? '#151517' : '#e8e5de';
+      const color = clara ? '#141519' : '#e9e7e2';
       try { sessionStorage.setItem(KEY, JSON.stringify({target, edge, color, time: Date.now()})); } catch {}
       const go = () => location.assign('/agente/' + target);
       if (reduced()) { go(); return; }
