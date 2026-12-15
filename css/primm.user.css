@@ -507,20 +507,55 @@ html body #app {
 :root * { scrollbar-color: #806746 #211711 !important; }
 ::selection { color: #fff0d6 !important; background: #754337 !important; }
 
-/* 09 — Retrato de Primm integrado ao quadro da ficha (Stylus). */
+/* 09 — Retrato amplo de Primm no painel esquerdo, como na referência. */
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/Ogweb5PUssPiFXP9s1Mb") {
-    .profile-picture-container .button-naked > div:has(> img.profile-picture) {
+    html body #app {
         position: relative !important;
-        overflow: hidden !important;
         isolation: isolate !important;
-        background:
-            linear-gradient(145deg, rgba(20,13,10,.10), rgba(20,13,10,.35)),
-            url("https://raw.githubusercontent.com/Fulminat0/RPG/main/img/Visual%20-%20Primm.png")
-            center 28% / cover no-repeat !important;
     }
 
-    .profile-picture-container .button-naked > div:has(> img.profile-picture) > img.profile-picture {
-        opacity: 0 !important;
+    html body #app::before {
+        content: "" !important;
+        position: fixed !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+        left: 0 !important;
+        top: 70px !important;
+        width: min(36vw, 530px) !important;
+        height: min(68vh, 590px) !important;
+        background:
+            linear-gradient(90deg, rgba(16,13,11,.02) 48%, rgba(16,13,11,.42) 78%, rgba(16,13,11,.88) 100%),
+            linear-gradient(0deg, rgba(16,13,11,.94) 0%, rgba(16,13,11,.10) 26%, rgba(16,13,11,.06) 78%, rgba(16,13,11,.48) 100%),
+            url("https://raw.githubusercontent.com/Fulminat0/RPG/main/img/Visual%20-%20Primm.png")
+            center 18% / cover no-repeat !important;
+        opacity: .96 !important;
+    }
+
+    /* Mantem os elementos interativos da ficha acima do retrato. */
+    html body #app .sheet-tab,
+    html body #app .info-view,
+    html body #app > main {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    /* O avatar pequeno deixa de competir com o retrato ampliado. */
+    .profile-picture-container {
         visibility: hidden !important;
+    }
+
+    /* A coluna de atributos continua legivel sobre a imagem. */
+    .attr-container {
+        position: relative !important;
+        z-index: 2 !important;
+        filter: drop-shadow(0 2px 5px rgba(0,0,0,.85));
+    }
+
+    @media (max-width: 900px) {
+        html body #app::before {
+            width: 48vw !important;
+            height: 48vh !important;
+            opacity: .55 !important;
+        }
     }
 }
