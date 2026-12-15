@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Antônio
 @namespace    github.com/Fulminat0/RPG
-@version      2.0.0
+@version      2.0.1
 @description  Antônio Ravena — estratigrafia, Parasita Cinéreo e a ordem absoluta da Magistrada.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/antonio.user.css
@@ -753,6 +753,11 @@ body { background: transparent !important; }
     --antonio-faint: color-mix(in srgb,#b7946030,#82aee52a var(--antonio-corruption));
     --antonio-accent: color-mix(in srgb,#e5c295,#c5e5ff var(--antonio-corruption));
     --antonio-space: 14px;
+    --antonio-paper-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%20viewBox%3D%220%200%20480%20480%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.021%20.035%22%20numOctaves%3D%223%22%20seed%3D%2221%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.27%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.31%20.72%22%20numOctaves%3D%222%22%20seed%3D%2212%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.19%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23c8ad84%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23p)%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20filter%3D%22url(%23f)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23795331%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%22.7%22%3E%3Cpath%20d%3D%22M17%2043q-3%203%202%204%22%2F%3E%3Cpath%20d%3D%22M106%20180q-2%203%203%204%22%2F%3E%3Cpath%20d%3D%22M195%20317q-1%203%204%204%22%2F%3E%3Cpath%20d%3D%22M284%20454q0%203%205%204%22%2F%3E%3Cpath%20d%3D%22M373%20111q1%203%206%204%22%2F%3E%3Cpath%20d%3D%22M462%20248q2%203%207%204%22%2F%3E%3Cpath%20d%3D%22M71%20385q3%203%208%204%22%2F%3E%3Cpath%20d%3D%22M160%2042q-3%203%209%204%22%2F%3E%3Cpath%20d%3D%22M249%20179q-2%203%2010%204%22%2F%3E%3Cpath%20d%3D%22M338%20316q-1%203%2011%204%22%2F%3E%3Cpath%20d%3D%22M427%20453q0%203%2012%204%22%2F%3E%3Cpath%20d%3D%22M36%20110q1%203%2013%204%22%2F%3E%3Cpath%20d%3D%22M125%20247q2%203%202%204%22%2F%3E%3Cpath%20d%3D%22M214%20384q3%203%203%204%22%2F%3E%3Cpath%20d%3D%22M303%2041q-3%203%204%204%22%2F%3E%3Cpath%20d%3D%22M392%20178q-2%203%205%204%22%2F%3E%3Cpath%20d%3D%22M1%20315q-1%203%206%204%22%2F%3E%3Cpath%20d%3D%22M90%20452q0%203%207%204%22%2F%3E%3Cpath%20d%3D%22M179%20109q1%203%208%204%22%2F%3E%3Cpath%20d%3D%22M268%20246q2%203%209%204%22%2F%3E%3Cpath%20d%3D%22M357%20383q3%203%2010%204%22%2F%3E%3Cpath%20d%3D%22M446%2040q-3%203%2011%204%22%2F%3E%3Cpath%20d%3D%22M55%20177q-2%203%2012%204%22%2F%3E%3Cpath%20d%3D%22M144%20314q-1%203%2013%204%22%2F%3E%3Cpath%20d%3D%22M233%20451q0%203%202%204%22%2F%3E%3Cpath%20d%3D%22M322%20108q1%203%203%204%22%2F%3E%3Cpath%20d%3D%22M411%20245q2%203%204%204%22%2F%3E%3Cpath%20d%3D%22M20%20382q3%203%205%204%22%2F%3E%3Cpath%20d%3D%22M109%2039q-3%203%206%204%22%2F%3E%3Cpath%20d%3D%22M198%20176q-2%203%207%204%22%2F%3E%3Cpath%20d%3D%22M287%20313q-1%203%208%204%22%2F%3E%3Cpath%20d%3D%22M376%20450q0%203%209%204%22%2F%3E%3Cpath%20d%3D%22M465%20107q1%203%2010%204%22%2F%3E%3Cpath%20d%3D%22M74%20244q2%203%2011%204%22%2F%3E%3Cpath%20d%3D%22M163%20381q3%203%2012%204%22%2F%3E%3Cpath%20d%3D%22M252%2038q-3%203%2013%204%22%2F%3E%3Cpath%20d%3D%22M341%20175q-2%203%202%204%22%2F%3E%3Cpath%20d%3D%22M430%20312q-1%203%203%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --antonio-paper-tint: color-mix(in srgb,#39291ddd,#142131ee var(--antonio-corruption));
+    --antonio-paper-tint-deep: color-mix(in srgb,#241a12d9,#0e1520f2 var(--antonio-corruption));
+    --antonio-paper-scale: 480px 480px;
+    --magistrada-transition-time: 1.15s;
     --antonio-heading: "ANTÔNIO RAVENA  /  ARQUIVO DE CAMPO";
     --antonio-mode-caption: "ARQUEOLOGIA  ·  REGISTRO INDIVIDUAL";
     --antonio-section-stats: "01 / ANTROPOLOGIA FÍSICA";
@@ -844,17 +849,18 @@ body { background: transparent !important; }
 /* Escala gráfica de campo e rosa dos ventos em torno da arte já existente. */
 .attr-container {
     position:relative;isolation:isolate;justify-content:center;
-    padding:19px 6px 8px;margin:0 0 9px;box-sizing:border-box;
-    border:1px solid var(--antonio-rule);
-    background:radial-gradient(ellipse at center,var(--antonio-faint),transparent 65%);
+    padding:16px 0 4px;margin:0 0 9px;box-sizing:border-box;
+    border:0 !important;
+    background:transparent;
+    box-shadow:none !important;
 }
 .attr-container::before {
-    content:var(--antonio-stat-heading);position:absolute;left:7px;top:5px;
+    content:var(--antonio-stat-heading);position:absolute;left:0;top:0;
     color:var(--antonio-accent);font:9px var(--antonio-mono);pointer-events:none;
 }
 .attr-container::after {
-    content:"";position:absolute;inset:21px 8px 8px;z-index:-1;pointer-events:none;
-    background:var(--antonio-compass) center / contain no-repeat;opacity:.24;
+    content:"";position:absolute;inset:16px 0 4px;z-index:-1;pointer-events:none;
+    background:var(--antonio-compass) center / contain no-repeat;opacity:.14;
 }
 .attr-container > .image-container {max-width:100%;margin-inline:auto;}
 .attr-container .attr {font-family:var(--antonio-display) !important;}
@@ -931,12 +937,37 @@ body { background: transparent !important; }
 .sheet-card-list .card .title {font-family:var(--antonio-display) !important;}
 .sheet-wrapper .toggle-button-container:has(.toggle-button-img) {height:26px !important;margin:4px 0 8px !important;justify-content:center;}
 .sheet-wrapper .toggle-button-img {height:26px !important;width:auto !important;max-width:100%;object-fit:contain;}
-/* Caderno em camadas: discretas linhas topográficas só no modo mortal. */
-:root:not([data-antonio-mask="on"]) .sheet-header {
-    background:linear-gradient(90deg,var(--antonio-leather) 0%,transparent 65%),var(--antonio-strata) right center / 460px auto no-repeat,var(--antonio-paper);
+/* Caderno em camadas: imagem de papel envelhecido sob tinta e terra.
+   A tonalidade esfria com a infecção. A Magistrada não usa papel. */
+:root:not([data-antonio-mask="on"]) .sheet-wrapper .sheet-header {
+    background:
+      var(--antonio-strata) right center / 460px auto no-repeat,
+      linear-gradient(110deg,var(--antonio-paper-tint-deep),var(--antonio-paper-tint)),
+      var(--antonio-paper-image) 0 0 / var(--antonio-paper-scale) repeat,
+      var(--antonio-paper) !important;
+    background-blend-mode: soft-light,normal,normal,normal;
+}
+:root:not([data-antonio-mask="on"]) .character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab) {
+    background:
+      radial-gradient(ellipse at center,transparent 35%,#1b120d45 100%),
+      linear-gradient(135deg,var(--antonio-paper-tint),var(--antonio-paper-tint-deep)),
+      var(--antonio-paper-image) 0 0 / var(--antonio-paper-scale) repeat,
+      var(--antonio-paper) !important;
 }
 :root:not([data-antonio-mask="on"]) .character-sheet > .sheet-skills {
-    background-image:repeating-linear-gradient(0deg,transparent 0 24px,var(--antonio-faint) 24px 25px);
+    background:
+      repeating-linear-gradient(0deg,transparent 0 24px,var(--antonio-faint) 24px 25px),
+      linear-gradient(135deg,var(--antonio-paper-tint),var(--antonio-paper-tint-deep)),
+      var(--antonio-paper-image) 0 0 / var(--antonio-paper-scale) repeat,
+      var(--antonio-paper) !important;
+}
+:root:not([data-antonio-mask="on"]) .sheet-card-list .card,
+:root:not([data-antonio-mask="on"]) .sheet-wrapper .roll-dices-container {
+    background:
+      linear-gradient(120deg,var(--antonio-paper-tint-deep),var(--antonio-paper-tint)),
+      var(--antonio-paper-image) 0 0 / var(--antonio-paper-scale) repeat,
+      var(--antonio-leather) !important;
+    background-blend-mode: normal;
 }
 :root:not([data-antonio-mask="on"]) .sheet-header .profile-picture {
     filter:sepia(.25);
@@ -1082,14 +1113,65 @@ body { background: transparent !important; }
     :root[data-antonio-mask="on"] .sheet-wrapper .sheet-header::after {top:41px;left:0;right:0;letter-spacing:.12em;font-size:9px;}
 }
 
-/* 13 — ACESSIBILIDADE */
+
+/* 13 — RITO DE PASSAGEM.
+   A mudança de data-antonio-mask dispara uma única passagem de luz.
+   A camada não captura cliques, não altera o layout e desaparece ao terminar.
+   Nada pulsa enquanto a máscara permanece ativa. */
+:root:is([data-antonio-mask="on"],[data-antonio-mask="off"]) body::after {
+    content:"";position:fixed;inset:0;z-index:2147483646;
+    pointer-events:none;opacity:0;
+    background:
+      linear-gradient(104deg,transparent 18%,#bf994a24 38%,#f9e5ae70 49%,#fff8df88 50%,#bf994a22 62%,transparent 83%);
+    transform:translateX(-110%);
+    animation:antonio-rite-enter var(--magistrada-transition-time) cubic-bezier(.22,.72,.24,1) both;
+}
+:root[data-antonio-mask="off"] body::after {
+    background:linear-gradient(104deg,transparent 20%,#1b120d66 46%,#7e5e3f55 55%,transparent 80%);
+    animation:antonio-rite-return .85s ease-in-out both;
+}
+@keyframes antonio-rite-enter {
+    0% {transform:translateX(-110%);opacity:0;}
+    22% {opacity:.72;}
+    70% {opacity:.58;}
+    100% {transform:translateX(110%);opacity:0;}
+}
+@keyframes antonio-rite-return {
+    0% {transform:translateX(110%);opacity:0;}
+    28% {opacity:.64;}
+    70% {opacity:.42;}
+    100% {transform:translateX(-110%);opacity:0;}
+}
+@keyframes antonio-rite-seal {
+    0% {opacity:0;transform:scale(.86) rotate(-12deg);}
+    100% {opacity:.65;transform:scale(1) rotate(0);}
+}
+:root[data-antonio-mask="on"] .attr-container::after {
+    animation:antonio-rite-seal var(--magistrada-transition-time) cubic-bezier(.16,1,.3,1) both;
+}
+/* Molduras mudam de tom, mas os campos e botões não se deslocam. */
+.sheet-wrapper .sheet-header,
+.character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab),
+.sheet-card-list .card,
+.sheet-tab .tab-nav-container > button.tab {
+    transition:background-color .5s ease,border-color .5s ease,color .5s ease,box-shadow .5s ease;
+}
+
+/* 14 — ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
     :root { transition: none !important; }
     .attr-container > .image-container,
     .attr-container > .image-container::before,
-    .panacea-biohazard-icon.active {
+    .panacea-biohazard-icon.active,
+    body::after,
+    .attr-container::after,
+    .sheet-wrapper .sheet-header,
+    .character-sheet > :is(.sheet-stats,.sheet-skills,.sheet-tab),
+    .sheet-card-list .card,
+    .sheet-tab .tab-nav-container > button.tab {
         animation: none !important;
         transition: none !important;
     }
+    body::after {display:none !important;}
 }
 }
