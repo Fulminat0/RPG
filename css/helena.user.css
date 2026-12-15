@@ -1,17 +1,17 @@
 /* ==UserStyle==
-@name         PANACEA - Helena
+@name         C.R.I.S. — Helena
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.2
+@version      1.0.3
 @description  Tema de consultório e investigação — Conhecimento / Sangue
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/helena.user.css
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/lORxYpC6j58e5snR1GPC") {
-/* PANACEA | HELENA — CONHECIMENTO / SANGUE
+/* HELENA — CONHECIMENTO / SANGUE
    Tema de consultório, arquivo investigativo e tensão contida.
    Aplicar somente à ficha lORxYpC6j58e5snR1GPC.
-   CSS independente: não requer alterações no PANACEA.
+   CSS independente: não requer alterações nos outros temas.
    01: paleta | 02: interface | 03: abas e fichas | 04: barras
    05: perícias | 06: retrato e atributos | 07: acessibilidade
 */
@@ -214,7 +214,7 @@ body::before {
     color: var(--helena-paper) !important;
     text-shadow: 0 1px 3px #110D0B;
 }
-/* Preparado para a barra do PANACEA, caso habilitada futuramente. */
+/* Preparado para a barra de infecção, caso habilitada futuramente. */
 .panacea-infc { --166941fd: var(--color-infection) !important; }
 .panacea-infc :is(.info-bar-label, .panacea-infc-value) { color: var(--helena-copper) !important; }
 .panacea-infc .panacea-biohazard-icon { color: var(--helena-line) !important; }
