@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Primm
 @namespace    github.com/Fulminat0/RPG
-@version      1.4.2
+@version      1.4.3
 @description  Atelier gotico — madeira, bronze, pergaminho e pigmentos. Exclusivo de Primm.
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/primm.user.css
@@ -94,26 +94,21 @@ html:not([data-primm-video]) body #app .info-view {
     background: transparent !important;
 }
 
-/* 03 — Retrato da Primm no painel superior esquerdo.
-   A imagem fica ancorada no proprio container de atributos, que existe na ficha,
-   evitando depender de um .info-view que pode nao envolver esse painel. */
-html body #app .attr-container {
+/* 03 — Retrato da Primm no cabecalho.
+   O HTML confirma que a foto e os campos ficam dentro de .sheet-header-container,
+   como elementos irmaos. A imagem fica no pseudo-elemento do pai, atras dos dois. */
+html body #app .sheet-header-container {
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
 }
-/* Mantem textos, campos e indicadores acima da fotografia. */
-html body #app .attr-container > * {
-    position: relative !important;
-    z-index: 1 !important;
-}
-html body #app .attr-container::before {
+html body #app .sheet-header-container::before {
     content: "";
     position: absolute;
     z-index: 0;
     pointer-events: none;
-    top: -108px;
-    left: -112px;
+    top: 0;
+    left: 0;
     width: 520px;
     height: 570px;
     background-image:
@@ -125,6 +120,11 @@ html body #app .attr-container::before {
     background-repeat: no-repeat;
     opacity: .66;
     filter: saturate(.88) sepia(.12) contrast(1.04);
+}
+/* Foto de perfil e informacoes permanecem acima da imagem decorativa. */
+html body #app .sheet-header-container > * {
+    position: relative !important;
+    z-index: 1 !important;
 }
 html body #app .profile-picture-container .button-naked > div:has(> img.profile-picture) {
     outline: 1px solid var(--primm-gold) !important;
@@ -373,10 +373,6 @@ html body #app .attr-container {
     outline-offset: 2px;
 }
 @media (max-width: 900px) {
-    html body #app .info-view:has(.attr-container)::before {
-        height: var(--primm-portrait-height-mobile);
-        opacity: .72;
-    }
 }
 @media (prefers-reduced-motion: reduce) {
     .panacea-infc .panacea-biohazard-icon.active.critical { animation: none !important; }
