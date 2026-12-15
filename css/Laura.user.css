@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Laura — Dualidade
 @namespace    github.com/Fulminat0/RPG
-@version      1.2.0
+@version      1.3.0
 @description  Identidades espelhadas da Laura no C.R.I.S.
 @author       Fulminat0
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/Laura.user.css
@@ -10,32 +10,25 @@
 /* 01 — Paletas, independentes do JavaScript */
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/bnswzLDs8fdyMeTpmXuC") {
   :root {
-    --laura-bg: #e8e5de;
-    --laura-surface: #f6f3ed;
-    --laura-ink: #202023;
-    --laura-muted: #49464a;
-    --laura-line: #77736e;
+    --laura-bg: #e9e7e2;
+    --laura-surface: #f5f3ee;
+    --laura-ink: #24252a;
+    --laura-muted: #595a60;
+    --laura-line: #929097;
     --laura-inverse: #161619;
     --laura-inverse-ink: #f6f3ed;
     --laura-direction: 1;
     --laura-icon-filter: invert(1) grayscale(1);
-    --laura-track: #353438;
+    --laura-track: #d2d0cb;
     color-scheme: light;
+    --laura-gold: #806331;
+    --laura-metal: #b69a61;
+    --laura-bar: #34353a;
+    --laura-portrait-opacity: .30;
+    --laura-portrait-mask: linear-gradient(to right, transparent, #000 65%);
+    --laura-portrait-left: auto;
+    --laura-portrait-right: 0;
   }
-  /* O Vue define cores dinâmicas para as perícias.
-     Mantemos a matiz e escurecemos somente o que estiver claro demais. */
-  .skills-table :is(.naked-button,.skill-bonus,.underline-input) {
-    color: var(--laura-ink) !important;
-    color: hsl(from var(--45097c96, var(--laura-ink)) h s min(l, 35) / alpha) !important;
-  }
-  .skills-table :is(.span,.dropdown-button) {
-    color: var(--laura-ink) !important;
-    color: hsl(from var(--2c89ebb8, var(--laura-ink)) h s min(l, 35) / alpha) !important;
-  }
-  .skills-table :is(.underline-input,.dropdown-underline) {
-    border-bottom-color: currentColor !important;
-  }
-  .skills-table .naked-button span { color: inherit !important; }
   .sheet-wrapper :is(.attr-image,.defense-img,.roll-button img,.dice-icon,.share-button img,.share-button svg) {
     filter: var(--laura-icon-filter);
   }
@@ -45,17 +38,24 @@
 }
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/p3BYWngf4ckCc72EyCt3") {
   :root {
-    --laura-bg: #151517;
-    --laura-surface: #222225;
-    --laura-ink: #eeeae3;
-    --laura-muted: #b5b1b4;
-    --laura-line: #77747b;
+    --laura-bg: #141519;
+    --laura-surface: #202126;
+    --laura-ink: #e9e7e2;
+    --laura-muted: #b2b1b7;
+    --laura-line: #77767e;
     --laura-inverse: #e8e5de;
     --laura-inverse-ink: #202023;
     --laura-direction: -1;
     --laura-icon-filter: none;
-    --laura-track: #353438;
+    --laura-track: #3a3b42;
     color-scheme: dark;
+    --laura-gold: #d0b57e;
+    --laura-metal: #a88b52;
+    --laura-bar: #e0ddd6;
+    --laura-portrait-opacity: .38;
+    --laura-portrait-mask: linear-gradient(to left, transparent, #000 65%);
+    --laura-portrait-left: 0;
+    --laura-portrait-right: auto;
   }
   #laura-switch { right: auto !important; left: 24px !important; }
   @media (max-width: 600px) {
@@ -149,19 +149,6 @@
   .sheet-wrapper .tab::-webkit-scrollbar-track { background: transparent; }
   .sheet-wrapper .tab::-webkit-scrollbar-thumb { background: var(--laura-line); }
 
-  /* 03 — Geometria espelhada, sem alterar imagens de personagem */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: .13;
-    transform: scaleX(var(--laura-direction));
-    background:
-      linear-gradient(117deg,transparent 0 12%,var(--laura-ink) 12% 12.12%,transparent 12.12% 15%,var(--laura-ink) 15% 15.10%,transparent 15.10%),
-      linear-gradient(117deg,transparent 0 4%,var(--laura-ink) 4% 4.2%,transparent 4.2%);
-  }
   /* 04 — Botão e animação: aparência no Stylus, interação no userscript */
   #laura-switch {
     position: fixed; bottom: 24px; right: 24px;
@@ -195,4 +182,187 @@
   @media (prefers-reduced-motion: reduce) {
     #laura-switch svg,#laura-transition { transition: none; }
   }
+
+  /* 05 — REFLEXO / retrato lateral. Somente a camada decorativa se move. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .55;
+    background:
+      radial-gradient(ellipse at 12% 34%, color-mix(in srgb,var(--laura-ink) 11%,transparent),transparent 38%),
+      repeating-linear-gradient(112deg,transparent 0 8%,color-mix(in srgb,var(--laura-ink) 7%,transparent) 10%,transparent 13% 22%),
+      radial-gradient(ellipse at 85% 75%,color-mix(in srgb,var(--laura-metal) 15%,transparent),transparent 42%);
+    transform: scaleX(var(--laura-direction));
+    background-size: 140% 135%, 160% 150%, 120% 120%;
+    animation: laura-reflection 28s ease-in-out infinite alternate;
+  }
+  @keyframes laura-reflection {
+    from { background-position: 0% 20%, 10% 30%, 0% 50%; }
+    to { background-position: 35% 60%, 55% 48%, 30% 20%; }
+  }
+  #laura-portrait {
+    position: fixed;
+    z-index: 0;
+    top: 12vh;
+    bottom: 4vh;
+    left: var(--laura-portrait-left);
+    right: var(--laura-portrait-right);
+    width: min(23vw, 390px);
+    pointer-events: none;
+    background: center / cover no-repeat var(--laura-portrait-image, none);
+    mask-image: var(--laura-portrait-mask);
+    opacity: var(--laura-portrait-opacity);
+    filter: grayscale(.8) contrast(.95);
+  }
+  .sheet-wrapper { position: relative; z-index: 1; }
+  .header { position: relative; z-index: 2; }
+  @media (max-width: 1450px) { #laura-portrait { opacity: .12; width: 21vw; } }
+  @media (max-width: 900px) { #laura-portrait { display: none; } }
+  @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+  /* 06 — Ouro envelhecido, estrutura editorial e separadores */
+  .sheet-wrapper :is(.skills-title,.table-caption,.sheet-subtitle,.info-bar-label,.other-defense-label) {
+    color: var(--laura-gold) !important;
+    letter-spacing: .065em;
+  }
+  .sheet-wrapper .sheet-header {
+    border-bottom: 1px solid var(--laura-metal);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .sheet-wrapper .profile-picture { border: 1px solid var(--laura-metal); }
+  .sheet-wrapper :is(.sheet-skills,.sheet-tab-container) {
+    border-inline-start: 1px solid color-mix(in srgb,var(--laura-line) 50%,transparent);
+    padding-inline-start: 12px;
+  }
+  .sheet-wrapper .tab-nav-container button.tab.active {
+    color: var(--laura-gold) !important;
+    border-bottom: 2px solid var(--laura-metal) !important;
+  }
+  .sheet-wrapper .tab-nav-container button.tab:hover { color: var(--laura-gold) !important; }
+  .sheet-wrapper :is(.header-line,.info-line,.dropdown-underline,.underline-input) {
+    border-color: var(--laura-line) !important;
+  }
+  #laura-switch { border-color: var(--laura-metal); }
+  #laura-switch:hover { box-shadow: 0 0 0 1px var(--laura-metal),0 5px 18px #0004; }
+  #laura-transition::after {
+    content:""; position:absolute; inset:0;
+    border-inline: 2px solid var(--laura-metal);
+    background: linear-gradient(90deg,transparent 47%,#b69a6122 50%,transparent 53%);
+    pointer-events:none;
+  }
+
+  /* 07 — Perícias: monocromia e destaque de treinamento.
+     As variáveis Vue originais ainda distinguem as graduações. */
+  .skills-table :is(.naked-button,.skill-bonus,.underline-input,.span,.dropdown-button) {
+    color: var(--laura-muted) !important;
+  }
+  .skills-table :is(.naked-button,.skill-bonus,.underline-input) {
+    color: hsl(from var(--45097c96,var(--laura-muted)) 40 calc(s * .34) var(--laura-skill-lightness) / 1) !important;
+  }
+  .skills-table :is(.span,.dropdown-button) {
+    color: hsl(from var(--2c89ebb8,var(--laura-muted)) 40 calc(s * .34) var(--laura-skill-lightness) / 1) !important;
+  }
+  .skills-table .naked-button span { color: inherit !important; }
+  .skills-table tr:nth-child(even) td { background-color: color-mix(in srgb,var(--laura-ink) 3%,transparent); }
+  .skills-table tr:hover td { background-color: color-mix(in srgb,var(--laura-metal) 10%,transparent); }
+  .skills-table .skill-bonus { font-variant-numeric: tabular-nums; }
+  .skills-table :is(.naked-button,.underline-input,.dropdown-button):hover { color: var(--laura-gold) !important; }
+
+  /* 08 — Barras de status: preserva largura dinâmica, números e controles. */
+  .sheet-wrapper .info-bar {
+    background: var(--laura-track) !important;
+    border: 1px solid var(--laura-line) !important;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .sheet-wrapper .info-bar .info-bar-fill {
+    background: var(--laura-bar) !important;
+    filter: none !important;
+    box-shadow: inset -2px 0 var(--laura-metal);
+  }
+  .sheet-wrapper .info-bar .inputs-container {
+    background: #24252a;
+    border: 1px solid #b69a6180;
+    border-radius: 2px;
+    padding-inline: 3px;
+    position: relative;
+    z-index: 2;
+  }
+  .sheet-wrapper .info-bar :is(.info-bar-button,.info-bar-input,.input-divider) {
+    color: #fff !important;
+    -webkit-text-fill-color:#fff !important;
+  }
+  .sheet-wrapper .info-bar .info-bar-button {
+    position: relative;
+    z-index: 2;
+    background: #24252a !important;
+    border-radius: 2px;
+  }
+  .sheet-wrapper .info-bar .info-bar-button img { filter: brightness(0) invert(1); }
+
+  /* 09 — Atributos geométricos: a imagem original mantém o espaço.
+     A arte nova usa os próprios botões do CRIS para valores e interação. */
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) {
+    isolation: isolate;
+  }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > .attr-image {
+    visibility:hidden;
+  }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre)::before {
+    content:"";
+    position:absolute;
+    inset: 0;
+    background: center / 100% 100% no-repeat var(--laura-attribute-art);
+    pointer-events:none;
+    z-index:-1;
+  }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr {
+    width: 18% !important;
+    height: 18% !important;
+    transform: translate(-50%,-50%);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    color:var(--laura-ink) !important;
+    background:var(--laura-surface) !important;
+    border:1px solid var(--laura-metal) !important;
+    border-radius:50%;
+    font-size:clamp(16px, 1.6vw, 25px);
+    font-family: Georgia,serif;
+    line-height:1;
+  }
+  .attr-container .image-container > button.attr.str { --laura-label:"FOR"; }
+  .attr-container .image-container > button.attr.dex { --laura-label:"AGI"; }
+  .attr-container .image-container > button.attr.int { --laura-label:"INT"; }
+  .attr-container .image-container > button.attr.con { --laura-label:"VIG"; }
+  .attr-container .image-container > button.attr.pre { --laura-label:"PRE"; }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr::after {
+    content:var(--laura-label);
+    font: 600 9px/1.2 system-ui,sans-serif;
+    letter-spacing:.11em;
+    color:var(--laura-gold);
+    margin-top:4px;
+  }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr.str { top:39%;left:19%; }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr.dex { top:16%;left:50%; }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr.int { top:39%;left:81%; }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr.con { top:75%;left:70%; }
+  .attr-container .image-container:has(button.attr.str):has(button.attr.dex):has(button.attr.int):has(button.attr.con):has(button.attr.pre) > button.attr.pre { top:75%;left:30%; }
+  /* Oculta anúncios, sem ocultar os controles de edição de regras. */
+  .ads-container { display:none !important; }
+  .toggle-button-container:has(.toggle-button-img) { opacity:.65; }
+
+}
+
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/bnswzLDs8fdyMeTpmXuC") {
+  :root { --laura-attribute-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23929097%22%20stroke-width%3D%221%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22155%22%20r%3D%22111%22%20stroke-dasharray%3D%222%205%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22155%22%20r%3D%2294%22%2F%3E%3Cpath%20d%3D%22M160%2051L259%20125%20224%20240%2096%20240%2061%20125Z%20M61%20125L224%20240%20160%2051%2096%20240%20259%20125Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(160%20155)%20scale(1%201)%22%3E%3Cpath%20d%3D%22M0%20-33L33%200%200%2033%20-33%200Z%22%20fill%3D%22none%22%20stroke%3D%22%23b69a61%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M0%20-30L30%200%200%2030Z%22%20fill%3D%22%2324252a%22%2F%3E%3Cpath%20d%3D%22M0%20-30L-30%200%200%2030Z%22%20fill%3D%22%23f5f3ee%22%2F%3E%3Ccircle%20r%3D%226%22%20fill%3D%22%23b69a61%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M160%208V22M160%20288V302M8%20155H22M298%20155H312%22%20stroke%3D%22%23b69a61%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E"); --laura-skill-lightness: 34%; }
+  .sheet-wrapper .info-bar .info-bar-fill { transition:width .2s ease; }
+}
+
+@-moz-document url-prefix("https://crisordemparanormal.com/agente/p3BYWngf4ckCc72EyCt3") {
+  :root { --laura-attribute-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2377767e%22%20stroke-width%3D%221%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22155%22%20r%3D%22111%22%20stroke-dasharray%3D%222%205%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22155%22%20r%3D%2294%22%2F%3E%3Cpath%20d%3D%22M160%2051L259%20125%20224%20240%2096%20240%2061%20125Z%20M61%20125L224%20240%20160%2051%2096%20240%20259%20125Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(160%20155)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%20-33L33%200%200%2033%20-33%200Z%22%20fill%3D%22none%22%20stroke%3D%22%23a88b52%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M0%20-30L30%200%200%2030Z%22%20fill%3D%22%23e9e7e2%22%2F%3E%3Cpath%20d%3D%22M0%20-30L-30%200%200%2030Z%22%20fill%3D%22%23202126%22%2F%3E%3Ccircle%20r%3D%226%22%20fill%3D%22%23a88b52%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M160%208V22M160%20288V302M8%20155H22M298%20155H312%22%20stroke%3D%22%23a88b52%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E"); --laura-skill-lightness: 76%; }
+  .sheet-wrapper .info-bar .info-bar-fill { left:auto !important; right:0 !important; box-shadow:inset 2px 0 var(--laura-metal); }
+  .sheet-wrapper .info-bar .info-bar-fill { transition:width .2s ease; }
 }
