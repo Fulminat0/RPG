@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         PANACEA - Primm | Fundo em video
 // @namespace    github.com/Fulminat0/RPG
-// @version      1.4.0
-// @description  Video de fundo, barra de impeto, efeito de conclusao, grimorio e galeria de obras, exclusivos da ficha de Primm.
+// @version      1.5.0
+// @description  Video de fundo, barra de impeto, efeito de conclusao, grimorio, galeria de obras e aba de combate, exclusivos da ficha de Primm.
 // @match        https://crisordemparanormal.com/*
 // @run-at       document-idle
 // @grant        none
@@ -1639,6 +1639,276 @@
         const tab = event.target.closest?.('.tab-nav-container button.tab');
         if (opened && tab && !tab.classList.contains('primm-works-tab')) setOpen(false);
     }, true);
+    window.addEventListener('popstate', sync);
+    window.setInterval(sync, 500);
+    sync();
+})();
+
+/* 06 — COMBATE: arma ilustrada, teste e alcance a vista em cada ataque.
+   Os cartoes continuam sendo os do CRIS (rolar, abrir, editar); aqui so acrescentamos
+   o que ja existe dentro deles. A municao e um contador local, guardado neste navegador. */
+
+(() => {
+    'use strict';
+
+    // CONFIGURACAO
+    const AGENT = 'Ogweb5PUssPiFXP9s1Mb';
+    const TAB = 'COMBATE';
+    const TITLE = 'Combate & Ataques';
+    const SUBTITLE = 'A Arte da Violência Paranormal';
+    const DEFAULT_AMMO = 6;
+    const AMMO_KEY = `primm-municao-${AGENT}`;
+    // Palavra no nome do ataque -> desenho (--primm-weapon-* no Stylus). Vale a primeira que bater.
+    const WEAPONS = [
+        ['revolver', /pistola|revolver|garrucha/],
+        ['fuzil', /fuzil|rifle|espingarda|metralhadora|escopeta|carabina|bazuca/],
+        ['punhal', /punhal|faca|adaga|canivete|navalha|estilete|bisturi|pincel/],
+        ['espada', /espada|katana|sabre|florete|machete|facao|gladio/],
+        ['machado', /machad|martelo|marreta|picareta|foice/],
+        ['arco', /\barco\b|besta|balestra|flecha/]
+    ];
+
+    const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+    };
+
+    let details = new Map();  // assinatura do cartao -> dados lidos de dentro dele
+    let reading = false;
+    let wasOnTab = false;
+
+    // ---------- 06.1 Leitura ----------
+
+    const bodyOf = card => card.querySelector('.only-sheet-content-container, .content');
+    const titleOf = card => card.querySelector('.title')?.textContent.trim() || '';
+    const signatureOf = card => [titleOf(card), ...[...card.querySelectorAll('.header .item-info:not(.primm-extra) span')]
+        .map(node => node.textContent.trim())].join('|');
+
+    function readBody(card) {
+        const data = {};
+        bodyOf(card).querySelectorAll('.item-info').forEach(node => {
+            const [name, ...value] = node.textContent.split(':');
+            data[plain(name)] = value.join(':').trim();
+        });
+        return {
+            bonus: Number.parseInt(data['ataque bonus'], 10) || 0,
+            damage: data['tipo de dano'] || '',
+            range: data.alcance || '',
+            skill: data.pericia || ''
+        };
+    }
+
+    // O CRIS so cria os detalhes com o cartao aberto: abre escondido, le e fecha de novo.
+    async function readClosed(cards) {
+        reading = true;
+        const toggle = card => card.querySelector('.show-more')?.click();
+        try {
+            cards.forEach(card => { card.dataset.primmReading = ''; toggle(card); });
+            for (let i = 0; i < 40 && !cards.every(bodyOf); i++) await wait(25);
+            cards.filter(bodyOf).forEach(card => {
+                details.set(signatureOf(card), readBody(card));
+                toggle(card);
+            });
+            await wait(60);
+        } finally {
+            cards.forEach(card => {
+                delete card.dataset.primmReading;
+                if (!details.has(signatureOf(card))) details.set(signatureOf(card), null);
+            });
+            reading = false;
+        }
+    }
+
+    // Bonus atual da pericia, direto da tabela da ficha; null se ela nao estiver la.
+    function skillBonus(name) {
+        const wanted = plain(name);
+        const row = [...document.querySelectorAll('.skills-table tbody tr')].find(item =>
+            plain(item.querySelector('.naked-button')?.textContent || '').replace(/[*+]/g, '').trim() === wanted);
+        if (!row) return null;
+        return Number.parseInt(row.querySelector('.skill-bonus')?.textContent.replace(/[^\d-]/g, ''), 10) || 0;
+    }
+
+    function weaponOf(title, data) {
+        const name = plain(title);
+        const match = WEAPONS.find(([, pattern]) => pattern.test(name));
+        if (match) return match[0];
+        if (isFirearm(data)) return 'revolver';
+        return plain(data?.skill || '') === 'pontaria' ? 'arco' : 'cruzadas';
+    }
+
+    const isFirearm = data => plain(data?.damage || '') === 'balistico';
+
+    function kindOf(data) {
+        const skill = plain(data.skill);
+        const kind = isFirearm(data) ? 'Arma de Fogo' : skill === 'luta' ? 'Corpo a Corpo' : skill === 'pontaria' ? 'À Distância' : '';
+        return [kind, data.damage].filter(value => value && value !== '-').join(' • ');
+    }
+
+    // ---------- 06.2 Municao ----------
+
+    function ammoStore() {
+        try { return JSON.parse(localStorage.getItem(AMMO_KEY)) || {}; } catch (_) { return {}; }
+    }
+
+    function ammoOf(title) {
+        const saved = ammoStore()[title];
+        const max = Math.max(1, Number(saved?.max) || DEFAULT_AMMO);
+        return { max, now: Math.max(0, Math.min(max, Number(saved?.now ?? max))) };
+    }
+
+    function saveAmmo(title, now, max) {
+        const limit = Math.max(1, Math.min(999, Math.trunc(max) || 1));
+        const all = ammoStore();
+        all[title] = { max: limit, now: Math.max(0, Math.min(limit, Math.trunc(now) || 0)) };
+        try { localStorage.setItem(AMMO_KEY, JSON.stringify(all)); } catch (_) {}
+    }
+
+    function ammoRow(card) {
+        const row = el('div', 'item-info primm-extra primm-ammo');
+        const action = (label, hint, change) => {
+            const button = el('button', '', label);
+            button.type = 'button';
+            button.title = hint;
+            button.setAttribute('aria-label', hint);
+            button.addEventListener('click', () => {
+                const { now, max } = ammoOf(titleOf(card));
+                saveAmmo(titleOf(card), ...change(now, max));
+                renderAmmo(card);
+            });
+            return button;
+        };
+        const field = (className, hint, apply) => {
+            const input = el('input', className);
+            input.inputMode = 'numeric';
+            input.maxLength = 3;
+            input.setAttribute('aria-label', hint);
+            input.title = hint;
+            input.addEventListener('focus', () => input.select());
+            input.addEventListener('keydown', event => { if (event.key === 'Enter') input.blur(); });
+            input.addEventListener('change', () => {
+                const { now, max } = ammoOf(titleOf(card));
+                const value = /^\d+$/.test(input.value.trim()) ? Number(input.value) : null;
+                if (value !== null) saveAmmo(titleOf(card), ...apply(value, now, max));
+                renderAmmo(card);
+            });
+            return input;
+        };
+        row.append(
+            el('h3', '', 'Munição:'),
+            action('−', 'Gastar uma bala', (now, max) => [now - 1, max]),
+            field('primm-ammo-now', 'Balas restantes', (value, now, max) => [value, max]),
+            el('span', '', '/'),
+            field('primm-ammo-max', 'Capacidade da arma', (value, now, max) => [now === max ? value : now, value]),
+            action('↻', 'Recarregar', (now, max) => [max, max])
+        );
+        // O cabecalho do CRIS abre e fecha o cartao ao ser clicado.
+        row.addEventListener('click', event => event.stopPropagation());
+        return row;
+    }
+
+    function renderAmmo(card) {
+        const row = card.querySelector('.primm-ammo');
+        if (!row) return;
+        const { now, max } = ammoOf(titleOf(card));
+        const [current, limit] = row.querySelectorAll('input');
+        if (document.activeElement !== current) current.value = String(now);
+        if (document.activeElement !== limit) limit.value = String(max);
+        row.querySelector('button').disabled = now === 0;
+        row.classList.toggle('primm-empty', now === 0);
+    }
+
+    // ---------- 06.3 Cartao ----------
+
+    function setText(parent, className, text, create) {
+        let node = parent.querySelector(`.${className}`);
+        if (!text) return void node?.remove();
+        if (!node) {
+            node = create();
+            node.classList.add(className);
+        }
+        const target = node.querySelector('span') || node;
+        if (target.textContent !== text) target.textContent = text;
+    }
+
+    function decorate(card) {
+        const rows = card.querySelector('.header .item-info-container');
+        const firstRow = card.querySelector('.header .first-row');
+        if (!rows || !firstRow) return;
+        const signature = signatureOf(card);
+        if (bodyOf(card) && !reading) details.set(signature, readBody(card)); // aberto: acompanha edicoes
+        const data = details.get(signature);
+
+        let art = card.querySelector('.primm-attack-art');
+        if (!art) {
+            art = el('div', 'primm-attack-art');
+            art.setAttribute('aria-hidden', 'true');
+            card.prepend(art);
+        }
+        const weapon = weaponOf(titleOf(card), data);
+        if (art.dataset.weapon !== weapon) art.dataset.weapon = weapon;
+
+        setText(firstRow.parentElement, 'primm-attack-kind', data ? kindOf(data) : '', () => {
+            const node = el('p');
+            firstRow.after(node);
+            return node;
+        });
+        const extra = (className, label, value) => setText(rows, className, value, () => {
+            const node = el('div', 'item-info primm-extra');
+            const heading = el('h3', '', `${label}: `);
+            heading.append(el('span'));
+            node.append(heading);
+            rows.insertBefore(node, rows.querySelector('.primm-ammo'));
+            return node;
+        });
+        const skill = data?.skill && data.skill !== '-' ? data.skill : '';
+        const base = skill ? skillBonus(skill) : null;
+        const total = (base || 0) + (data?.bonus || 0);
+        const shown = base === null && !total ? '' : ` (${total < 0 ? '−' : '+'}${Math.abs(total)})`;
+        extra('primm-attack-test', 'Teste', skill && skill + shown);
+        extra('primm-attack-range', 'Alcance', data ? (data.range && data.range !== '-' ? data.range : '—') : '');
+
+        const ammo = rows.querySelector('.primm-ammo');
+        if (isFirearm(data) && !ammo) rows.append(ammoRow(card));
+        else if (!isFirearm(data)) ammo?.remove();
+        renderAmmo(card);
+    }
+
+    // ---------- 06.4 Sincronia com a SPA ----------
+
+    function sync() {
+        const onSheet = location.pathname.split('/')[2] === AGENT;
+        const container = onSheet ? document.getElementById(AGENT)?.querySelector('.sheet-tab-container') : null;
+        const active = container?.querySelector('.tab-nav-container button.tab.active');
+        const themed = getComputedStyle(document.documentElement).getPropertyValue('--primm-weapon-punhal').trim() !== '';
+        const onTab = !!active && themed && active.textContent.trim().toUpperCase() === TAB && container.dataset.primmWorks !== 'open';
+        if (!onTab) {
+            if (container) delete container.dataset.primmCombat;
+            wasOnTab = false;
+            return;
+        }
+        const tab = [...container.children].find(node => node.matches('div.tab'));
+        if (!tab) return;
+        container.dataset.primmCombat = '';
+        if (!wasOnTab && !reading) details = new Map(); // ao voltar para a aba, rele tudo
+        wasOnTab = true;
+        if (!tab.querySelector('.primm-combat-header')) {
+            const header = el('header', 'primm-combat-header');
+            header.append(el('h2', '', TITLE), el('p', '', SUBTITLE));
+            tab.prepend(header);
+        }
+        const cards = [...tab.querySelectorAll('.align-card .card')];
+        cards.forEach(decorate);
+        const unread = cards.filter(card => !bodyOf(card) && !details.has(signatureOf(card)));
+        if (unread.length && !reading) readClosed(unread).then(sync);
+    }
+
+    document.addEventListener('click', event => {
+        if (event.target.closest?.('.tab-nav-container')) requestAnimationFrame(sync);
+    });
     window.addEventListener('popstate', sync);
     window.setInterval(sync, 500);
     sync();
