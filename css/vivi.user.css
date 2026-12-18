@@ -1,12 +1,12 @@
 /* ==UserStyle==
 @name         C.R.I.S. — Vivi
 @namespace    github.com/Fulminat0/RPG
-@version      1.7.13
+@version      1.7.14
 @description  Vivi — Astral Reverie / chaotic neon energy
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/vivi.user.css
 ==/UserStyle== */
 
-@-moz-document url-prefix("https://crisordemparanormal.com/agente/3vAVwoSo5UP77t4PaiGj") {
+@-moz-document url-prefix("http://191.4.204.169:8080/agente/3vAVwoSo5UP77t4PaiGj") {
 
 /* 01 — CONFIGURAÇÕES / PALETA */
 :root {
