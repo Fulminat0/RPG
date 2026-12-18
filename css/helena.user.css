@@ -1,288 +1,828 @@
+
 /* ==UserStyle==
-@name         C.R.I.S. — Helena
+@name         C.R.I.S. — Helena Dutra
 @namespace    github.com/Fulminat0/RPG
-@version      1.0.3
-@description  Tema de consultório e investigação — Conhecimento / Sangue
+@version      1.0.1
+@description  Sangue & Conhecimento — Identidade paranormal de Helena Dutra
 @homepageURL  https://github.com/Fulminat0/RPG
 @updateURL    https://raw.githubusercontent.com/Fulminat0/RPG/main/css/helena.user.css
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://crisordemparanormal.com/agente/lORxYpC6j58e5snR1GPC") {
-/* HELENA — CONHECIMENTO / SANGUE
-   Tema de consultório, arquivo investigativo e tensão contida.
-   Aplicar somente à ficha lORxYpC6j58e5snR1GPC.
-   CSS independente: não requer alterações nos outros temas.
-   01: paleta | 02: interface | 03: abas e fichas | 04: barras
-   05: perícias | 06: retrato e atributos | 07: acessibilidade
-*/
 
-/* 01 — PALETA E CONFIGURAÇÕES */
+/* =====================================================
+   HELENA DUTRA — SANGUE & CONHECIMENTO
+
+   Direção artística:
+   Investigação paranormal, ocultismo e transformação.
+
+   01. Paleta e configurações
+   02. Fundo e texturas
+   03. Cabeçalho
+   04. Tipografia
+   05. Abas e navegação
+   06. Cartões e painéis
+   07. Botões e interações
+   08. Barras de atributos
+   09. Perícias
+   10. Retrato e atributos
+   11. Campos e diálogos
+   12. Detalhes decorativos
+   13. Acessibilidade
+===================================================== */
+
+
+/* =====================================================
+   01 — PALETA E CONFIGURAÇÕES
+===================================================== */
+
 :root {
-    --helena-ink: #1C1A16;
-    --helena-walnut: #2B241E;
-    --helena-surface: #353229;
-    --helena-olive-dark: #414832;
-    --helena-olive: #69744D;
-    --helena-sage: #AAB58A;
-    --helena-blood: #74362E;
-    --helena-rust: #AE604B;
-    --helena-copper: #D18B72;
-    --helena-paper: #E9E0D1;
-    --helena-muted: #C2B6A3;
-    --helena-brass: #B99A64;
-    --helena-line: #625D4C;
-    --helena-serif: Georgia, "Times New Roman", serif;
-    --helena-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-    --helena-radius: 4px;
-    --helena-grain-opacity: .18;
-    --helena-attributes-image: url("https://raw.githubusercontent.com/Fulminat0/Design-Elements/main/Atributos%20Helena.png");
-    /* Offsets X/Y dos valores, calibrados pela captura da ficha. */
-    --helena-agi: -2px 15px;
-    --helena-for: 14px 7px;
-    --helena-int: -20px 4px;
-    --helena-pre: 8px -17px;
-    --helena-vig: -8px -17px;
-    --helena-idle-time: 9s;
-    --helena-idle-distance: 2px;
-    --helena-idle-tilt: .8deg;
 
-    --color-primary: var(--helena-sage) !important;
+    --helena-black: #10090B;
+    --helena-ink: #190D10;
+    --helena-wine: #340B12;
+    --helena-blood-dark: #57101A;
+    --helena-blood: #851A27;
+    --helena-crimson: #C42B3B;
+    --helena-red-light: #E34A53;
+
+    --helena-olive-dark: #343C28;
+    --helena-olive: #515D3C;
+    --helena-olive-light: #87936B;
+
+    --helena-silver: #AFA9A5;
+    --helena-paper: #E8DEDA;
+    --helena-muted: #A99A96;
+
+    --helena-border: #57252B;
+    --helena-border-light: #87414A;
+
+    --helena-serif: "Cinzel", "Times New Roman", serif;
+    --helena-sans: "Inter", system-ui, sans-serif;
+
+    --helena-radius: 5px;
+
+    --helena-panel:
+        linear-gradient(
+            145deg,
+            #281317,
+            #1A0E11 75%,
+            #211014
+        );
+
+    --helena-panel-hover:
+        linear-gradient(
+            145deg,
+            #35151B,
+            #211014
+        );
+
+    --helena-metal:
+        linear-gradient(
+            90deg,
+            #515D3C,
+            #AFA9A5,
+            #851A27
+        );
+
+    /* Variáveis originais do C.R.I.S. */
+
+    --color-primary: var(--helena-crimson) !important;
     --color-secondary: var(--helena-paper) !important;
-    --color-tertiary: var(--helena-brass) !important;
-    --color-smoky-black: var(--helena-ink) !important;
-    --color-black: var(--helena-walnut) !important;
-    --color-light-black: var(--helena-surface) !important;
-    --color-dark-gray: var(--helena-surface) !important;
-    --color-gray: var(--helena-line) !important;
+    --color-tertiary: var(--helena-olive-light) !important;
+
+    --color-smoky-black: var(--helena-black) !important;
+    --color-black: var(--helena-ink) !important;
+    --color-light-black: #261519 !important;
+    --color-dark-gray: #302024 !important;
+    --color-gray: #574047 !important;
+
     --color-white: var(--helena-paper) !important;
     --color-off-white: var(--helena-muted) !important;
-    --color-red: var(--helena-copper) !important;
-    --color-green: var(--helena-sage) !important;
 
-    --color-health: var(--helena-blood);
-    --color-sanity: #8D784B;
-    --color-effort: var(--helena-olive);
-    --color-infection: var(--helena-rust);
+    --color-red: var(--helena-crimson) !important;
+    --color-green: var(--helena-olive-light) !important;
 
-    --helena-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
-    --helena-panel: linear-gradient(135deg, #39372C, #2C2922 72%, #30241F);
-    --helena-rule: linear-gradient(90deg, var(--helena-olive), var(--helena-brass), var(--helena-blood));
+    --color-health: #A51D2D;
+    --color-sanity: #515D3C;
+    --color-effort: #AFA9A5;
 }
 
-/* 02 — FUNDO E INTERFACE */
+
+/* =====================================================
+   02 — FUNDO E TEXTURAS
+===================================================== */
+
 :root {
+
     color-scheme: dark;
-    background-color: var(--helena-ink) !important;
+
+    background-color: var(--helena-black) !important;
+
     background-image:
-        radial-gradient(ellipse at 14% 12%, #77734A30, transparent 55%),
-        radial-gradient(ellipse at 95% 83%, #7E362B24, transparent 53%),
-        linear-gradient(125deg, #201E18, #1A1916 58%, #251C19) !important;
+        radial-gradient(
+            ellipse at 15% 15%,
+            #851A2728,
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 90% 75%,
+            #515D3C20,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            #340B1218,
+            transparent 70%
+        ),
+        linear-gradient(
+            135deg,
+            #10090B,
+            #1A0C10 55%,
+            #11090B
+        ) !important;
+
     background-attachment: fixed !important;
+
     color: var(--helena-paper);
-    scrollbar-color: #AAB58A88 #2B241E40 !important;
+
+    scrollbar-color:
+        var(--helena-blood) var(--helena-black) !important;
 }
+
 body {
+
     background: transparent !important;
+
+    color: var(--helena-paper) !important;
+
     font-family: var(--helena-sans);
 }
+
+/* Granulação */
+
 body::before {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
-    background: var(--helena-grain);
-    opacity: var(--helena-grain-opacity);
+
     pointer-events: none;
+
     z-index: 0;
+
+    opacity: .10;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
 }
-:root * { scrollbar-color: #AAB58A88 #2B241E40 !important; }
-::selection { background: var(--helena-sage); color: var(--helena-ink); }
+
+/* Linhas decorativas de sangue */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--helena-blood),
+        var(--helena-crimson),
+        var(--helena-blood),
+        transparent
+    );
+
+    opacity: .75;
+}
+
+:root * {
+
+    scrollbar-color:
+        #851A27AA #190D10 !important;
+}
+
+::selection {
+
+    background: var(--helena-crimson);
+
+    color: white;
+}
+
+
+/* =====================================================
+   03 — CABEÇALHO
+===================================================== */
 
 .header[data-v-bd6683af] {
-    background: linear-gradient(100deg, var(--helena-walnut), #35372A) !important;
+
+    background:
+        linear-gradient(
+            100deg,
+            #19090D,
+            #340B12 50%,
+            #211014
+        ) !important;
+
+    border-bottom: 1px solid var(--helena-border) !important;
+
+    box-shadow:
+        0 4px 18px #00000055;
 }
+
 .header-line[data-v-bd6683af] {
-    background: var(--helena-rule) !important;
-}
-:is(.skills-title, .sheet-subtitle) {
-    font-family: var(--helena-serif) !important;
-    color: var(--helena-paper) !important;
-    letter-spacing: .055em;
-    border-bottom: 1px solid var(--helena-line);
-    padding-bottom: 5px;
-}
-:is(.defense-value h3, .defense-text h3) {
-    font-family: var(--helena-serif) !important;
-    color: var(--helena-brass) !important;
-}
-.other-defense-label { color: var(--helena-muted) !important; }
 
-:is(input, textarea, select) {
-    color: var(--helena-paper) !important;
-    caret-color: var(--helena-sage);
-    border-color: var(--helena-line);
-}
-:is(input, textarea)::placeholder { color: var(--helena-muted); }
-:is(.p-dialog, .p-dialog-header, .p-dialog-content, .p-dialog-footer, .p-dropdown-panel) {
-    background-color: var(--helena-walnut) !important;
-    color: var(--helena-paper) !important;
-    border-color: var(--helena-line) !important;
+    background: var(--helena-metal) !important;
+
+    opacity: .8;
 }
 
-/* 03 — ABAS, BOTÕES E CARTÕES
-   As regras são locais: sem inclinar containers nem mudar a geometria da ficha. */
-.sheet-tab .tab-nav-container { gap: 4px; }
-.sheet-tab .tab-nav-container > button.tab {
+
+/* =====================================================
+   04 — TIPOGRAFIA
+===================================================== */
+
+:is(
+    .skills-title,
+    .sheet-subtitle
+) {
+
     font-family: var(--helena-serif) !important;
+
+    color: var(--helena-paper) !important;
+
+    letter-spacing: .07em;
+
+    text-transform: uppercase;
+
+    border-bottom: 1px solid var(--helena-border);
+
+    padding-bottom: 7px;
+}
+
+:is(
+    .defense-value h3,
+    .defense-text h3
+) {
+
+    font-family: var(--helena-serif) !important;
+
+    color: var(--helena-crimson) !important;
+}
+
+.other-defense-label {
+
     color: var(--helena-muted) !important;
-    border-bottom: 2px solid transparent !important;
+}
+
+
+/* =====================================================
+   05 — ABAS E NAVEGAÇÃO
+===================================================== */
+
+.sheet-tab .tab-nav-container {
+
+    gap: 5px;
+}
+
+.sheet-tab .tab-nav-container > button.tab {
+
+    position: relative;
+
+    font-family: var(--helena-serif) !important;
+
+    font-size: .9rem;
+
+    letter-spacing: .045em;
+
+    color: var(--helena-muted) !important;
+
     background: transparent !important;
-    border-radius: var(--helena-radius) var(--helena-radius) 0 0;
-    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+    border-bottom: 2px solid transparent !important;
+
+    border-radius:
+        var(--helena-radius)
+        var(--helena-radius)
+        0 0;
+
+    transition:
+        color .25s ease,
+        background .25s ease,
+        border-color .25s ease;
 }
+
 .sheet-tab .tab-nav-container > button.tab.active {
+
     color: var(--helena-paper) !important;
-    background: linear-gradient(0deg, #69744D40, transparent) !important;
-    border-bottom-color: var(--helena-sage) !important;
+
+    background:
+        linear-gradient(
+            0deg,
+            #851A273D,
+            transparent
+        ) !important;
+
+    border-bottom-color:
+        var(--helena-crimson) !important;
+
+    text-shadow:
+        0 0 10px #C42B3B55;
 }
+
 .sheet-tab .tab-nav-container > button.tab:not(.active):hover {
-    color: var(--helena-paper) !important;
-    background: #69744D24 !important;
+
+    color: white !important;
+
+    background: #851A271F !important;
 }
-:is(.sheet-tab button.button-primary, .sheet-tab button.button-secondary, button.customize-button) {
-    border: 1px solid var(--helena-olive) !important;
-    background: linear-gradient(180deg, #48513A, #353D2C) !important;
-    color: var(--helena-paper) !important;
-    border-radius: var(--helena-radius) !important;
-    box-shadow: 0 2px 5px #100E0B35;
-    transition: color .2s ease, border-color .2s ease, background-color .2s ease;
-}
-.sheet-tab button.button-secondary {
-    background: var(--helena-walnut) !important;
-    border-color: var(--helena-line) !important;
-}
-:is(.sheet-tab button.button-primary, .sheet-tab button.button-secondary, button.customize-button):not(:disabled):hover {
-    border-color: var(--helena-brass) !important;
-    background: #57533B !important;
-    color: var(--helena-paper) !important;
-}
-.sheet-tab button:disabled { opacity: .55; }
+
+
+/* =====================================================
+   06 — CARTÕES E PAINÉIS
+===================================================== */
 
 .sheet-card-list .card {
+
+    position: relative;
+
     background: var(--helena-panel) !important;
-    border: 1px solid #B99A642B !important;
-    border-left: 3px solid var(--helena-olive) !important;
+
+    border: 1px solid #87414A38 !important;
+
+    border-left: 3px solid var(--helena-blood) !important;
+
     border-radius: var(--helena-radius) !important;
-    box-shadow: 0 3px 10px #100E0B38;
-    transition: border-color .2s ease;
-}
-.sheet-card-list .card:hover { border-left-color: var(--helena-rust) !important; }
-.sheet-card-list .card .title {
-    color: var(--helena-paper) !important;
-    font-family: var(--helena-serif) !important;
-    letter-spacing: .025em;
+
+    box-shadow:
+        0 3px 12px #00000045;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
 }
 
-/* 04 — BARRAS: SANGUE / CONHECIMENTO / CONTROLE */
+.sheet-card-list .card:hover {
+
+    background: var(--helena-panel-hover) !important;
+
+    border-left-color:
+        var(--helena-crimson) !important;
+
+    box-shadow:
+        0 4px 16px #851A2725;
+}
+
+.sheet-card-list .card .title {
+
+    font-family: var(--helena-serif) !important;
+
+    color: var(--helena-paper) !important;
+
+    letter-spacing: .035em;
+}
+
+
+/* =====================================================
+   07 — BOTÕES E INTERAÇÕES
+===================================================== */
+
+:is(
+    .sheet-tab button.button-primary,
+    .sheet-tab button.button-secondary,
+    button.customize-button
+) {
+
+    border: 1px solid var(--helena-blood) !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            #681923,
+            #3A1017
+        ) !important;
+
+    color: var(--helena-paper) !important;
+
+    border-radius: var(--helena-radius) !important;
+
+    box-shadow:
+        0 2px 7px #00000045;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.sheet-tab button.button-secondary {
+
+    background: #211115 !important;
+
+    border-color: var(--helena-border) !important;
+}
+
+:is(
+    .sheet-tab button.button-primary,
+    .sheet-tab button.button-secondary,
+    button.customize-button
+):not(:disabled):hover {
+
+    background:
+        linear-gradient(
+            180deg,
+            #A51D2D,
+            #681923
+        ) !important;
+
+    border-color:
+        var(--helena-red-light) !important;
+
+    box-shadow:
+        0 0 12px #C42B3B35;
+}
+
+.sheet-tab button:disabled {
+
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   08 — BARRAS DE ATRIBUTOS
+===================================================== */
+
+/* Vida */
+
 .info-bar-wrapper > .info-bar-container:nth-child(1):not(.panacea-infc) {
+
     --166941fd: var(--color-health) !important;
 }
+
+/* Sanidade */
+
 .info-bar-wrapper > .info-bar-container:nth-child(2):not(.panacea-infc) {
+
     --166941fd: var(--color-sanity) !important;
 }
+
+/* Esforço */
+
 .info-bar-wrapper > .info-bar-container:nth-child(3):not(.panacea-infc) {
+
     --166941fd: var(--color-effort) !important;
 }
+
 .info-bar-container:not(.panacea-infc) .info-bar {
+
     position: relative;
+
     overflow: hidden;
-    border: 1px solid var(--helena-line) !important;
-    border-radius: var(--helena-radius) !important;
-    background-color: var(--helena-ink) !important;
+
+    border: 1px solid var(--helena-border) !important;
+
+    border-radius: 3px !important;
+
+    background-color:
+        var(--helena-black) !important;
 }
+
 .info-bar-container:not(.panacea-infc) .info-bar-fill {
-    background-color: var(--166941fd) !important;
-    background-image: linear-gradient(180deg, #FFFFFF14, transparent 45%, #00000022) !important;
+
+    background-color:
+        var(--166941fd) !important;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            #FFFFFF18,
+            transparent 45%,
+            #00000035
+        ) !important;
+
     border-radius: 0 !important;
-    box-shadow: none !important;
+
+    box-shadow:
+        inset 0 0 8px #00000025 !important;
 }
+
 .info-bar-container .info-bar-label {
+
     color: var(--helena-paper) !important;
+
     font-family: var(--helena-serif) !important;
+
     letter-spacing: .045em;
 }
-.info-bar-container:not(.panacea-infc) :is(.info-bar-input, .info-bar-components, .info-bar button) {
-    color: var(--helena-paper) !important;
-    text-shadow: 0 1px 3px #110D0B;
-}
-/* Preparado para a barra de infecção, caso habilitada futuramente. */
-.panacea-infc { --166941fd: var(--color-infection) !important; }
-.panacea-infc :is(.info-bar-label, .panacea-infc-value) { color: var(--helena-copper) !important; }
-.panacea-infc .panacea-biohazard-icon { color: var(--helena-line) !important; }
-.panacea-infc .panacea-biohazard-icon.active { color: var(--helena-rust) !important; }
-.panacea-infc .panacea-biohazard-icon.active.critical { color: var(--helena-copper) !important; }
 
-/* 05 — PERÍCIAS: CADERNO CLÍNICO */
-.skills-table { background: transparent !important; }
-.skills-table :is(tr, td, th) {
+.info-bar-container:not(.panacea-infc) :is(
+    .info-bar-input,
+    .info-bar-components,
+    .info-bar button
+) {
+
+    color: var(--helena-paper) !important;
+
+    text-shadow: 0 1px 3px #000000;
+}
+
+/* Infecção, se disponível */
+
+.panacea-infc {
+
+    --166941fd: var(--helena-blood) !important;
+}
+
+.panacea-infc :is(
+    .info-bar-label,
+    .panacea-infc-value
+) {
+
+    color: var(--helena-red-light) !important;
+}
+
+.panacea-infc .panacea-biohazard-icon {
+
+    color: var(--helena-border) !important;
+}
+
+.panacea-infc .panacea-biohazard-icon.active {
+
+    color: var(--helena-crimson) !important;
+}
+
+.panacea-infc .panacea-biohazard-icon.active.critical {
+
+    color: var(--helena-red-light) !important;
+}
+
+
+/* =====================================================
+   09 — PERÍCIAS
+===================================================== */
+
+.skills-table {
+
     background: transparent !important;
-    border-color: #B99A6429 !important;
+}
+
+.skills-table :is(tr, td, th) {
+
+    background: transparent !important;
+
+    border-color: #87414A35 !important;
+
     box-shadow: none !important;
 }
-.skills-table tbody tr { border-bottom: 1px solid #B99A6429 !important; }
+
+.skills-table tbody tr {
+
+    border-bottom:
+        1px solid #87414A35 !important;
+}
+
 .skills-table thead th {
-    color: var(--helena-brass) !important;
+
+    color: var(--helena-red-light) !important;
+
     font-family: var(--helena-serif) !important;
-    letter-spacing: .045em;
+
+    letter-spacing: .05em;
 }
-.skills-table tbody tr:hover td { background: #69744D18 !important; }
-.skills-table :is(.blue-text, .green-text) { color: var(--helena-sage) !important; }
-.skills-table .roll-button { color: var(--helena-sage) !important; }
-.skills-table .roll-button:hover { color: var(--helena-brass) !important; }
+
+.skills-table tbody tr:hover td {
+
+    background: #851A271C !important;
+}
+
+.skills-table :is(.blue-text, .green-text) {
+
+    color: var(--helena-olive-light) !important;
+}
+
+.skills-table .roll-button {
+
+    color: var(--helena-red-light) !important;
+
+    transition: color .2s ease;
+}
+
+.skills-table .roll-button:hover {
+
+    color: white !important;
+
+    text-shadow:
+        0 0 8px #C42B3B88;
+}
+
 :is(.roll-button, .change-button) img {
-    filter: brightness(0) saturate(100%) invert(81%) sepia(13%) saturate(589%) hue-rotate(25deg) brightness(90%) contrast(87%);
+
+    filter:
+        brightness(0)
+        saturate(100%)
+        invert(28%)
+        sepia(55%)
+        saturate(2154%)
+        hue-rotate(319deg)
+        brightness(90%)
+        contrast(95%);
 }
 
-/* 06 — RETRATO E ATRIBUTOS
-   Imagem personalizada dos atributos da Helena; valores continuam nativos. */
+
+/* =====================================================
+   10 — RETRATO E ATRIBUTOS
+===================================================== */
+
+/* Moldura do retrato */
+
 .profile-picture-container .button-naked > div:has(> img.profile-picture) {
-    outline: 1px solid var(--helena-brass);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 5px #41483288, 0 5px 17px #100E0B66;
+
+    outline: 1px solid var(--helena-crimson);
+
+    outline-offset: 4px;
+
+    box-shadow:
+        0 0 0 7px #340B1270,
+        0 0 20px #851A2735,
+        0 5px 20px #00000070;
 }
+
+/* Imagem dos atributos */
+
 .attr-container .attr-image {
-    content: var(--helena-attributes-image);
-    object-fit: fill;
-    filter: none !important;
-    animation: none !important;
+
+    filter:
+        sepia(.15)
+        saturate(.8)
+        brightness(.9) !important;
 }
+
 .attr-container .attr {
+
     color: var(--helena-paper) !important;
+
     font-family: var(--helena-serif) !important;
-    text-shadow: 0 1px 3px #100D0A;
-}
-.attr-container .attr.dex { translate: var(--helena-agi) !important; }
-.attr-container .attr.str { translate: var(--helena-for) !important; }
-.attr-container .attr.int { translate: var(--helena-int) !important; }
-.attr-container .attr.pre { translate: var(--helena-pre) !important; }
-.attr-container .attr.con { translate: var(--helena-vig) !important; }
 
-.attr-container:has(.change-button img[alt="editar"]):not(:has(input)) > .image-container {
-    transform-origin: center;
-    animation: helena-idle var(--helena-idle-time) ease-in-out infinite alternate;
-}
-@keyframes helena-idle {
-    from { transform: perspective(700px) translateY(calc(-1 * var(--helena-idle-distance))) rotateY(calc(-1 * var(--helena-idle-tilt))); }
-    to { transform: perspective(700px) translateY(var(--helena-idle-distance)) rotateY(var(--helena-idle-tilt)); }
+    text-shadow:
+        0 1px 4px #000000,
+        0 0 8px #851A2740;
 }
 
-/* 07 — ACESSIBILIDADE */
-:is(button, a, input, textarea, select):focus-visible {
-    outline: 2px solid var(--helena-sage);
-    outline-offset: 2px;
+
+/* =====================================================
+   11 — CAMPOS E DIÁLOGOS
+===================================================== */
+
+:is(input, textarea, select) {
+
+    color: var(--helena-paper) !important;
+
+    caret-color: var(--helena-crimson);
+
+    border-color: var(--helena-border) !important;
+
+    background-color: #190D10 !important;
+
+    accent-color: var(--helena-crimson);
 }
+
+:is(input, textarea, select):focus {
+
+    border-color:
+        var(--helena-crimson) !important;
+
+    box-shadow:
+        0 0 0 2px #851A2725 !important;
+}
+
+:is(input, textarea)::placeholder {
+
+    color: var(--helena-muted) !important;
+}
+
+:is(
+    .p-dialog,
+    .p-dialog-header,
+    .p-dialog-content,
+    .p-dialog-footer,
+    .p-dropdown-panel
+) {
+
+    background-color:
+        var(--helena-ink) !important;
+
+    color: var(--helena-paper) !important;
+
+    border-color:
+        var(--helena-border) !important;
+}
+
+.p-dialog-header {
+
+    font-family: var(--helena-serif) !important;
+
+    border-bottom: 1px solid var(--helena-border);
+}
+
+
+/* =====================================================
+   12 — DETALHES DECORATIVOS
+===================================================== */
+
+/* Ícones e elementos selecionados */
+
+:is(
+    .sheet-tab button.active,
+    .roll-button:hover
+) {
+
+    text-shadow:
+        0 0 8px #C42B3B55;
+}
+
+/* Linhas de separação */
+
+hr {
+
+    border-color:
+        var(--helena-border) !important;
+
+    opacity: .7;
+}
+
+/* Links */
+
+a {
+
+    color: var(--helena-red-light);
+
+    transition: color .2s ease;
+}
+
+a:hover {
+
+    color: white;
+}
+
+/* Elementos com transições suaves */
+
+:is(
+    .sheet-card-list .card,
+    .sheet-tab button,
+    .roll-button
+) {
+
+    transition-duration: .2s;
+}
+
+
+/* =====================================================
+   13 — ACESSIBILIDADE
+===================================================== */
+
+:is(
+    button,
+    a,
+    input,
+    textarea,
+    select
+):focus-visible {
+
+    outline: 2px solid var(--helena-red-light) !important;
+
+    outline-offset: 3px;
+}
+
+/* Respeitar preferência por movimento reduzido */
+
 @media (prefers-reduced-motion: reduce) {
-    .attr-container > .image-container { animation: none !important; }
-    .sheet-tab button, .sheet-card-list .card { transition: none !important; }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+    }
 }
 
 }
