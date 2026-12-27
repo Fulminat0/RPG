@@ -6,11 +6,10 @@
 <title>Transmissão</title>
 <style>
 @font-face {font-family:"Sinais Local";src:url("./fonts/SinaisEstrangeiro.ttf") format("truetype"),local("Sinais Estrangeiro");font-display:swap}
-@font-face {font-family:"Gabriele Local";src:url("./fonts/GabrieleBadAH.ttf") format("truetype"),local("Gabriele Bad AH");font-display:swap}
 :root { color-scheme:dark; --green:#66f565; --ink:#e6e7e0; --alphabet:url("./img/sinais-alfabeto.webp"); }
 * {box-sizing:border-box}
 html {min-height:100%;background:#1b1d1b}
-body {margin:0;color:var(--ink);font-family:"Gabriele Local",Georgia,"Times New Roman",serif;background:
+body {margin:0;color:var(--ink);font-family:"Cascadia Mono",Consolas,"Lucida Console","Liberation Mono",monospace;background:
   linear-gradient(rgba(16,19,17,.18),rgba(16,19,17,.28)),
   url("https://ordemparanormal.fandom.com/wiki/Especial:Redirecionar/file/TRANSMISS%C3%83O-Background.jpg") center/cover fixed no-repeat,
   radial-gradient(ellipse at 50% 20%,#2d312e,#171917 85%);
@@ -24,6 +23,7 @@ blockquote {font-size:clamp(16px,2.1vw,19px);line-height:1.48;margin:0;padding:9
 .reference {display:block;width:min(100%,650px);height:auto;margin:34px auto 0}
 .reference + .reference {margin-top:40px}
 .decode{position:relative}
+html:not(.encoding) .decode{text-align:left;overflow-wrap:break-word}
 .runes .word {display:inline-block;white-space:nowrap}
 .glyph {display:inline-block;width:.82em;height:1.08em;background-image:var(--alphabet);background-repeat:no-repeat;background-size:10em 10em;background-position:var(--x) var(--y);vertical-align:-.20em}
 .foreign,.runes {display:none}
