@@ -61,12 +61,6 @@ textarea::placeholder{color:#607562}
 .action.primary{border-color:var(--green);background:var(--green);color:#102010}
 .action:hover:not(:disabled){filter:brightness(1.13)}
 .animation-panel{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}.animation-panel .section-head{margin-bottom:0}.animation-mini{display:flex;flex-wrap:wrap;gap:6px}.animation-panel .action{font-size:11px;padding:9px 7px;min-height:38px}.animation-panel .action.primary{font-size:13px}.footer-note{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.65}
-.whatsapp-panel{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
-.whatsapp-actions{display:flex;flex-wrap:wrap;gap:8px}
-.whatsapp-actions .action{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;flex:1 1 155px;white-space:normal}
-.whatsapp-actions [hidden]{display:none!important}
-.whatsapp-panel .option{max-width:100%}
-.whatsapp-panel .action:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:840px){.workspace{grid-template-columns:1fr}.preview-panel{position:static;grid-row:2}.reference{margin-top:20px}.stage{aspect-ratio:auto;min-height:300px;height:55vw;max-height:420px}.left{display:contents}.editor{grid-row:1}.reference{grid-row:3}}
 @media(max-width:480px){header{align-items:flex-start;flex-direction:column;gap:10px}.shell{padding-top:20px}.panel{border-radius:4px}.stage{min-height:270px}.glyph-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.structure{font-size:11px;padding:7px 8px}.editor,.reference,.export{padding:14px}.options{gap:8px}.actions{flex-wrap:wrap}}
 </style>
@@ -144,17 +138,6 @@ textarea::placeholder{color:#607562}
 <div class="actions"><button class="action" id="gif-preview" type="button">Ver animação</button><button class="action" id="gif-static" type="button" disabled>Imagem inteira</button></div>
 <div class="actions"><button class="action" id="gif" type="button">Baixar GIF</button><button class="action primary" id="webp" type="button">Exportar WebP</button></div>
 <div class="hint" id="gif-info" aria-live="polite"></div>
-<section class="whatsapp-panel" aria-labelledby="whatsapp-heading">
-<div class="section-head"><h2 id="whatsapp-heading">WhatsApp</h2></div>
-<div class="option"><label for="whatsapp-format">Formato para enviar</label><select id="whatsapp-format"><option value="webp" selected>WebP animado</option><option value="gif">GIF animado</option></select></div>
-<div class="actions"><button class="action primary" id="whatsapp-prepare" type="button">Enviar no WhatsApp</button></div>
-<div class="whatsapp-actions">
-<button type="button" class="action primary" id="whatsapp-share" hidden>Compartilhar arquivo</button>
-<a class="action" id="whatsapp-web" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" hidden>Baixar e abrir WhatsApp Web ↗</a>
-</div>
-<div class="hint" id="whatsapp-status" role="status" aria-live="polite"></div>
-<p class="hint" style="margin:0">No PC, anexe o arquivo baixado como Documento para preservar a animação original. O envio como figurinha depende do WhatsApp; criar uma figurinha pelo editor pode deixá-la estática.</p>
-</section>
 </div>
 </div>
 </section>
@@ -546,33 +529,12 @@ function gifFrame(w,h,pixels,pal,delayMs){
 }
 const gifDelay=$("#gif-delay"),gifSize=$("#gif-size"),gifFit=$("#gif-fit"),gifLoop=$("#gif-loop"),gifButton=$("#gif"),gifPreview=$("#gif-preview"),gifStatic=$("#gif-static"),gifInfo=$("#gif-info"),webpButton=$("#webp"),webpQuality=$("#webp-quality");
 let gifFrames=[],gifIndex=0,gifMode=false,gifPlaying=false,gifTimer=null,gifBusy=false,gifError="";
-const whatsappFormat=$("#whatsapp-format"),whatsappPrepare=$("#whatsapp-prepare"),whatsappShare=$("#whatsapp-share"),whatsappWeb=$("#whatsapp-web"),whatsappStatus=$("#whatsapp-status");
-let shareFile=null, shareRevision=0, shareGenerating=false, sharing=false;
-function canShareFile(file){
- if(!file||typeof navigator.share!=="function"||typeof navigator.canShare!=="function")return false;
- try{return navigator.canShare({files:[file]})}catch(e){return false}
-}
-function updateShareButtons(){
- whatsappPrepare.disabled=gifBusy||sharing||!gifFrames.length||!!gifError;
- whatsappFormat.disabled=shareGenerating||sharing;
- whatsappShare.hidden=!canShareFile(shareFile);
- whatsappShare.disabled=gifBusy||sharing;
- whatsappWeb.hidden=!shareFile;
- whatsappPrepare.textContent=shareGenerating?"Preparando animação…":"Enviar no WhatsApp";
-
-}
-function invalidateShare(){
- shareRevision++;shareFile=null;
- if(!shareGenerating&&!sharing)whatsappStatus.textContent="";
- updateShareButtons();
-}
 const delayValue=()=>Number.isFinite(Number(gifDelay.value))?Math.max(20,Math.min(5000,Math.round(Number(gifDelay.value)/10)*10)):250;
 const gifOptions=()=>({mode:layoutMode.value,balance:Number(balance.value)});
 function stopGifTimer(){if(gifTimer!==null){clearInterval(gifTimer);gifTimer=null}}
 function updateGifButtons(){
  gifButton.disabled=gifBusy||!gifFrames.length||!!gifError;
  webpButton.disabled=gifButton.disabled;
- updateShareButtons();
  gifPreview.disabled=!gifFrames.length||!!gifError;
  gifStatic.disabled=!gifMode;
  gifPreview.textContent=gifMode?(gifPlaying?"Pausar":"Reproduzir"):"Ver animação";
@@ -604,7 +566,6 @@ function syncAnimation(){
  gifIndex=0;
  if(gifMode&&gifFrames.length&&!gifError){if(resume)playGif();else showGifFrame()}
  else gifMode=false;
- invalidateShare();
  updateGifButtons();
 }
 gifPreview.addEventListener("click",()=>{
@@ -629,6 +590,26 @@ async function rasterizeGifFrame(source,canvas){
   return ctx.getImageData(0,0,canvas.width,canvas.height).data;
  }finally{URL.revokeObjectURL(url)}
 }
+gifButton.addEventListener("click",async()=>{
+ if(gifBusy||!gifFrames.length||gifError)return;
+ const frames=gifFrames.slice(),size=Number(gifSize.value),delay=delayValue(),color=ink.value,bg=background.value,fit=gifFit.value,loop=gifLoop.value==="repeat";
+ const pal=makeGifPalette(color,bg),chunks=gifHeader(size,size,pal,loop);
+ gifBusy=true;updateGifButtons();
+ try{
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=size;
+  for(let i=0;i<frames.length;i++){
+   gifInfo.textContent=`Gerando quadro ${i+1}/${frames.length}…`;
+   await new Promise(resolve=>setTimeout(resolve,0));
+   const src=animationSVG(frames[i],frames,color,bg,size,fit);
+   const rgba=await rasterizeGifFrame(src,canvas),pixels=quantizeGif(rgba,pal);
+   chunks.push(...gifFrame(size,size,pixels,pal,delay));
+  }
+  chunks.push(Uint8Array.of(0x3b));
+  download(new Blob(chunks,{type:"image/gif"}),"sigilos-estrangeiro.gif");
+  gifBusy=false;updateGifButtons();gifInfo.textContent="GIF gerado com sucesso.";
+ }catch(e){gifBusy=false;updateGifButtons();gifInfo.textContent="Não foi possível exportar o GIF. Tente uma resolução menor."}
+});
+
 // Mux WebP animado: monta os chunks RIFF de cada frame codificado pelo navegador.
 // VP8X: alpha (0x10) + animação (0x02); ANMF usa substituição integral do quadro.
 const le24=n=>[n&255,(n>>>8)&255,(n>>>16)&255];
@@ -678,88 +659,25 @@ function animatedWebP(w,h,frames,delayMs,loop,bg){
  if(length>0xffffffff)throw Error("Arquivo WebP grande demais.");
  return [Uint8Array.from([...ascii("RIFF"),...le32(length),...ascii("WEBP")]),...chunks];
 }
-// Os downloads e o compartilhamento usam o mesmo codificador e as mesmas opções.
-function animationSnapshot(){
- return {frames:gifFrames.slice(),size:Number(gifSize.value),delay:delayValue(),color:ink.value,bg:background.value,fit:gifFit.value,loop:gifLoop.value==="repeat",quality:Number(webpQuality.value)};
-}
-async function encodeAnimation(format,settings,progress){
- const {frames,size,delay,color,bg,fit,loop,quality}=settings;
- if(!frames.length)throw Error("Escreva pelo menos uma expressão.");
- const canvas=document.createElement("canvas");canvas.width=canvas.height=size;
- const isWebP=format==="webp";
- const pal=isWebP?null:makeGifPalette(color,bg);
- const chunks=isWebP?[]:gifHeader(size,size,pal,loop);
- const encoded=[];
- for(let i=0;i<frames.length;i++){
-  progress((isWebP?"Codificando WebP":"Gerando GIF")+": quadro "+(i+1)+"/"+frames.length+"…");
-  await new Promise(resolve=>setTimeout(resolve,0));
-  const rgba=await rasterizeGifFrame(animationSVG(frames[i],frames,color,bg,size,fit),canvas);
-  if(isWebP){
+webpButton.addEventListener("click",async()=>{
+ if(gifBusy||!gifFrames.length||gifError)return;
+ const frames=gifFrames.slice(),size=Number(gifSize.value),delay=delayValue(),color=ink.value,bg=background.value,fit=gifFit.value,loop=gifLoop.value==="repeat",quality=Number(webpQuality.value);
+ gifBusy=true;updateGifButtons();
+ try{
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=size;
+  const encoded=[];
+  for(let i=0;i<frames.length;i++){
+   gifInfo.textContent="Codificando WebP: quadro "+(i+1)+"/"+frames.length+"…";
+   await new Promise(resolve=>setTimeout(resolve,0));
+   await rasterizeGifFrame(animationSVG(frames[i],frames,color,bg,size,fit),canvas);
    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
    if(!blob||blob.type!=="image/webp")throw Error("Este navegador não permite exportar WebP. Use outro navegador ou GIF.");
    encoded.push(new Uint8Array(await blob.arrayBuffer()));
-  }else{
-   chunks.push(...gifFrame(size,size,quantizeGif(rgba,pal),pal,delay));
   }
- }
- if(isWebP)return new Blob(animatedWebP(size,size,encoded,delay,loop,bg),{type:"image/webp"});
- chunks.push(Uint8Array.of(0x3b));
- return new Blob(chunks,{type:"image/gif"});
-}
-const formatLabel=format=>format==="webp"?"WebP":"GIF";
-const fileSizeLabel=blob=>(blob.size/1024).toLocaleString("pt-BR",{maximumFractionDigits:1})+" KB";
-async function downloadAnimation(format){
- if(gifBusy||!gifFrames.length||gifError)return;
- const settings=animationSnapshot();
- gifBusy=true;updateGifButtons();
- let message="";
- try{
-  const blob=await encodeAnimation(format,settings,text=>{gifInfo.textContent=text});
-  download(blob,"sigilos-estrangeiro."+format);
-  message=formatLabel(format)+" exportado · "+fileSizeLabel(blob);
- }catch(e){message=e.message||"Não foi possível exportar "+formatLabel(format)+"."}
- finally{gifBusy=false;updateGifButtons();gifInfo.textContent=message}
-}
-gifButton.addEventListener("click",()=>downloadAnimation("gif"));
-webpButton.addEventListener("click",()=>downloadAnimation("webp"));
-
-// O sistema de compartilhamento exige um clique real após a preparação assíncrona.
-// No desktop sem Web Share, o arquivo é baixado e a navegação para o WhatsApp é explícita.
-whatsappFormat.addEventListener("change",invalidateShare);
-webpQuality.addEventListener("change",invalidateShare);
-gifDelay.addEventListener("input",invalidateShare);
-whatsappPrepare.addEventListener("click",async()=>{
- if(gifBusy||sharing||!gifFrames.length||gifError)return;
- const format=whatsappFormat.value,settings=animationSnapshot(),revision=shareRevision;
- shareFile=null;shareGenerating=true;gifBusy=true;
- whatsappStatus.textContent="Preparando arquivo…";updateGifButtons();
- try{
-  const blob=await encodeAnimation(format,settings,text=>{whatsappStatus.textContent=text});
-  if(revision!==shareRevision){
-   whatsappStatus.textContent="A composição foi alterada. Prepare o envio novamente.";return;
-  }
-  shareFile=new File([blob],"sigilos-estrangeiro."+format,{type:blob.type});
-  const summary=formatLabel(format)+" · "+(settings.frames.length===1?"1 quadro (imagem estática)":settings.frames.length+" quadros")+" · "+fileSizeLabel(blob);
-  whatsappStatus.textContent=summary+(canShareFile(shareFile)?" — escolha Compartilhar arquivo e selecione o WhatsApp, se disponível, ou baixe para enviar manualmente.":" — pronto. Baixe e abra o WhatsApp Web.");
- }catch(e){whatsappStatus.textContent=e.message||"Não foi possível preparar o arquivo."}
- finally{shareGenerating=false;gifBusy=false;updateGifButtons()}
-});
-whatsappShare.addEventListener("click",async()=>{
- const file=shareFile, revision=shareRevision;
- if(gifBusy||sharing||!canShareFile(file))return;
- sharing=true;updateShareButtons();
- try{
-  await navigator.share({files:[file]});
-  if(revision===shareRevision)whatsappStatus.textContent="Arquivo entregue ao menu de compartilhamento.";
- }catch(e){
-  if(revision===shareRevision)whatsappStatus.textContent=e.name==="AbortError"?"Compartilhamento cancelado.":"Não foi possível abrir o compartilhamento. Use Baixar e abrir WhatsApp Web.";
- }finally{sharing=false;updateShareButtons()}
-});
-whatsappWeb.addEventListener("click",event=>{
- if(!shareFile||sharing||gifBusy){event.preventDefault();return}
- // A âncora abre o WhatsApp Web por ação direta do usuário; o download usa os bytes originais.
- download(shareFile,shareFile.name);
- whatsappStatus.textContent="Arquivo preparado para download. No WhatsApp Web, selecione a conversa → + → Documento e anexe-o.";
+  const blob=new Blob(animatedWebP(size,size,encoded,delay,loop,bg),{type:"image/webp"});
+  download(blob,"sigilos-estrangeiro.webp");
+  gifBusy=false;updateGifButtons();gifInfo.textContent="WebP exportado · "+(blob.size/1024).toLocaleString("pt-BR",{maximumFractionDigits:1})+" KB";
+ }catch(e){gifBusy=false;updateGifButtons();gifInfo.textContent=e.message||"Não foi possível exportar WebP."}
 });
 
 expression.addEventListener("input",refresh);
